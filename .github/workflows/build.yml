@@ -1,6 +1,14 @@
 name: build
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -18,3 +26,12 @@ jobs:
         with:
           name: resonite_shield
           path: build/libs/*.jar
+      # v로 시작하는 태그를 올리면 릴리스를 만들고 jar 를 붙인다 (-sources 제외)
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Resonite Shield ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            build/libs/resonite_shield-*[0-9].jar
