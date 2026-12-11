@@ -350,14 +350,19 @@ public class ResoniteShieldEntity extends ProjectileEntity {
         double dist = to.length();
         double speed = Math.min(ShieldConfig.RETURN_MAX_SPEED, ShieldConfig.RETURN_SPEED + returnTicks * ShieldConfig.RETURN_ACCEL);
 
-        if (dist < ShieldConfig.CATCH_DISTANCE || dist < speed || returnTicks > ShieldConfig.RETURN_TIMEOUT) {
+        // 한 틱에 닿을 거리면 바로 받는다 (속도보다 조금 넉넉하게 잡아 지나쳐 버리는 일을 막는다)
+        if (dist < ShieldConfig.CATCH_DISTANCE || dist < speed * 1.25 || returnTicks > ShieldConfig.RETURN_TIMEOUT) {
             ShieldActions.catchShield(owner, this);
             this.discard();
             return;
         }
 
         Vec3d desired = to.multiply(speed / dist);
-        Vec3d v = getVelocity().lerp(desired, ShieldConfig.RETURN_STEER);
+        // 멀리서는 부드럽게 휘어 돌아오지만, 가까워지거나 오래 걸리면 곧장 날아온다.
+        // (1.1.1 수정: 실내처럼 바로 앞 벽에 튕겨 가까이서 귀환이 시작되면, 회전 반경 때문에 시전자 둘레를 계속 맴돌았다)
+        double steer = dist < ShieldConfig.RETURN_DIRECT_DISTANCE || returnTicks > ShieldConfig.RETURN_DIRECT_AFTER
+                ? 1.0 : ShieldConfig.RETURN_STEER;
+        Vec3d v = getVelocity().lerp(desired, steer);
         if (v.lengthSquared() < 1.0E-6) v = desired;
         v = v.normalize().multiply(speed);
 

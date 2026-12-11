@@ -29,6 +29,8 @@ public final class ShieldConfig {
     public static final double RETURN_MAX_SPEED = 2.8;
     public static final double RETURN_STEER = 0.38;        // 0~1, 클수록 직선으로 꺾여 돌아옴
     public static final double CATCH_DISTANCE = 1.7;
+    public static final double RETURN_DIRECT_DISTANCE = 7.0; // 이 거리 안이면 곧장 날아옴 (맴돌기 방지)
+    public static final int RETURN_DIRECT_AFTER = 30;        // 귀환이 1.5초 넘게 걸리면 곧장 날아옴
     public static final int RETURN_TIMEOUT = 160;          // 그래도 못 오면 강제 회수
 
     // ── 쉴드 배시 ──
