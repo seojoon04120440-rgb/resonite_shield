@@ -23,5 +23,13 @@
   "subtitles.resonite_shield.shield.catch": "Shield caught",
   "subtitles.resonite_shield.shield.perfect_catch": "Shield caught into guard",
   "subtitles.resonite_shield.shield.bash": "Shield bash",
-  "subtitles.resonite_shield.shield.land": "Shield landing impact"
+  "subtitles.resonite_shield.shield.land": "Shield landing impact",
+  "key.resonite_shield.aim_assist": "Toggle Aim Assist",
+  "message.resonite_shield.aim_on": "Resonite Shield aim assist: ON",
+  "message.resonite_shield.aim_off": "Resonite Shield aim assist: OFF",
+  "hud.resonite_shield.hits": "Expected hits %s",
+  "hud.resonite_shield.best": "Best aim! Hits %s",
+  "hud.resonite_shield.better": "Now %s → aim at the gold mark for %s",
+  "hud.resonite_shield.aim_here": "Aim here · %s chain",
+  "tooltip.resonite_shield.aim": "While guarding: shows flight path and best aim point (toggle with H)"
 }

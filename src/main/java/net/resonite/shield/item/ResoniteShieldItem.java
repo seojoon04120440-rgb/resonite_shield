@@ -131,6 +131,7 @@ public class ResoniteShieldItem extends Item {
         tooltip.add(Text.translatable("tooltip.resonite_shield.bash").formatted(Formatting.GRAY));
         tooltip.add(Text.translatable("tooltip.resonite_shield.recall").formatted(Formatting.GRAY));
         tooltip.add(Text.translatable("tooltip.resonite_shield.catch").formatted(Formatting.DARK_AQUA));
+        tooltip.add(Text.translatable("tooltip.resonite_shield.aim").formatted(Formatting.GOLD));
     }
 
     /** 이 엔티티가 지금 레조나이트 방패로 방어 자세인가 (던진 상태 제외). */

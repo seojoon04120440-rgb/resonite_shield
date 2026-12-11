@@ -23,5 +23,13 @@
   "subtitles.resonite_shield.shield.catch": "방패를 받음",
   "subtitles.resonite_shield.shield.perfect_catch": "방패를 받아 바로 막음",
   "subtitles.resonite_shield.shield.bash": "쉴드 배시",
-  "subtitles.resonite_shield.shield.land": "방패 착지 충격"
+  "subtitles.resonite_shield.shield.land": "방패 착지 충격",
+  "key.resonite_shield.aim_assist": "조준 보조 켜기/끄기",
+  "message.resonite_shield.aim_on": "레조나이트 방패 조준 보조: 켜짐",
+  "message.resonite_shield.aim_off": "레조나이트 방패 조준 보조: 꺼짐",
+  "hud.resonite_shield.hits": "예상 적중 %s",
+  "hud.resonite_shield.best": "최적 조준! 적중 %s",
+  "hud.resonite_shield.better": "지금 %s → 금색 표적에 맞추면 %s",
+  "hud.resonite_shield.aim_here": "여기 조준 · %s연쇄",
+  "tooltip.resonite_shield.aim": "방어 중: 비행 경로와 최적 조준점 표시 (H로 켜기/끄기)"
 }

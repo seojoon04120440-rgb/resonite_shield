@@ -7,7 +7,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
@@ -18,10 +20,13 @@ import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.Entity;
 import net.minecraft.network.PacketByteBuf;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.resonite.shield.ShieldConfig;
+import net.resonite.shield.client.aim.AimAssist;
+import net.resonite.shield.client.aim.AimAssistRenderer;
 import net.resonite.shield.client.anim.ShieldAnimations;
 import net.resonite.shield.client.render.ResoniteShieldEntityRenderer;
 import net.resonite.shield.client.render.ResoniteShieldItemRenderer;
@@ -39,6 +44,7 @@ import java.util.Set;
 public class ResoniteShieldClient implements ClientModInitializer {
     public static KeyBinding throwKey;
     public static KeyBinding bashKey;
+    public static KeyBinding aimKey;
 
     /** 서버가 알려 준 "등에 방패를 멘" 플레이어 엔티티 id. */
     public static final Set<Integer> STOWED_PLAYERS = new HashSet<>();
@@ -62,6 +68,12 @@ public class ResoniteShieldClient implements ClientModInitializer {
                 "key.resonite_shield.throw", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_R, "category.resonite_shield"));
         bashKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.resonite_shield.bash", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.resonite_shield"));
+        aimKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.resonite_shield.aim_assist", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_H, "category.resonite_shield"));
+
+        // ── 조준 보조 ──
+        WorldRenderEvents.LAST.register(AimAssistRenderer::renderWorld);
+        HudRenderCallback.EVENT.register(AimAssistRenderer::renderHud);
 
         // ── 모션 ──
         ShieldAnimations.init();
@@ -117,7 +129,13 @@ public class ResoniteShieldClient implements ClientModInitializer {
         if (client.player != null) {
             while (throwKey.wasPressed()) sendAction(ShieldActions.ACTION_THROW_OR_RECALL);
             while (bashKey.wasPressed()) sendAction(ShieldActions.ACTION_BASH);
+            while (aimKey.wasPressed()) {
+                AimAssist.enabled = !AimAssist.enabled;
+                client.player.sendMessage(Text.translatable(AimAssist.enabled
+                        ? "message.resonite_shield.aim_on" : "message.resonite_shield.aim_off"), true);
+            }
         }
+        AimAssist.tick(client);
         if (client.world != null) {
             for (AbstractClientPlayerEntity p : client.world.getPlayers()) {
                 ShieldAnimations.updateGuard(p);

@@ -57,7 +57,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-    withSourcesJar()
+    // -sources jar 는 만들지 않는다 (mods 폴더에 같이 넣는 실수 방지)
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
 }

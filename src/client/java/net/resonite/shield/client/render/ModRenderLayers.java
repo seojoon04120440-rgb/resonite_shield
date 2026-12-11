@@ -31,4 +31,20 @@ public final class ModRenderLayers extends RenderLayer {
                     .writeMaskState(COLOR_MASK)
                     .depthTest(LEQUAL_DEPTH_TEST)
                     .build(false));
+
+    /** 같은 가산 합성이지만 깊이 검사 없이 항상 보인다 (조준 보조의 적 표시·조준점). */
+    public static final RenderLayer ENERGY_RIBBON_XRAY = RenderLayer.of(
+            "resonite_shield_energy_ribbon_xray",
+            VertexFormats.POSITION_COLOR,
+            VertexFormat.DrawMode.QUADS,
+            2048,
+            false,
+            true,
+            RenderLayer.MultiPhaseParameters.builder()
+                    .program(LIGHTNING_PROGRAM)
+                    .transparency(LIGHTNING_TRANSPARENCY)
+                    .cull(DISABLE_CULLING)
+                    .writeMaskState(COLOR_MASK)
+                    .depthTest(ALWAYS_DEPTH_TEST)
+                    .build(false));
 }

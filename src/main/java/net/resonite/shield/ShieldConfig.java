@@ -9,9 +9,9 @@ public final class ShieldConfig {
     public static final int THROW_COOLDOWN = 6;
     public static final int MAX_OUT_TICKS = 30;            // 이 시간이 지나면 귀환
     public static final double MAX_RANGE = 36.0;           // 시전자와 이 거리 이상 멀어지면 귀환
-    public static final float HIT_DAMAGE = 9.0f;           // 첫 타격
-    public static final float CHAIN_FALLOFF = 0.85f;       // 연쇄 1회마다 피해 배율
-    public static final float RETURN_HIT_DAMAGE = 4.5f;    // 돌아오는 길에 스치는 적
+    public static final float HIT_DAMAGE = 11.0f;          // 첫 타격 (1.1.0: 9 → 11)
+    public static final float CHAIN_FALLOFF = 0.9f;        // 연쇄 1회마다 피해 배율 (1.1.0: 0.85 → 0.9)
+    public static final float RETURN_HIT_DAMAGE = 6.0f;    // 돌아오는 길에 스치는 적 (1.1.0: 4.5 → 6)
     public static final double HIT_KNOCKBACK = 0.55;
 
     // ── 도탄 & 연쇄 ──
@@ -32,7 +32,7 @@ public final class ShieldConfig {
     public static final int RETURN_TIMEOUT = 160;          // 그래도 못 오면 강제 회수
 
     // ── 쉴드 배시 ──
-    public static final float BASH_DAMAGE = 5.0f;
+    public static final float BASH_DAMAGE = 6.5f;          // 1.1.0: 5 → 6.5
     public static final double BASH_RANGE = 3.2;
     public static final double BASH_CONE_COS = 0.35;       // 약 70도
     public static final double BASH_KNOCKBACK = 1.35;
@@ -44,4 +44,13 @@ public final class ShieldConfig {
     public static final float LANDING_SHOCK_MIN_FALL = 5.0f;
     public static final double LANDING_SHOCK_RADIUS = 3.5;
     public static final double BLOCK_REPEL = 0.45;         // 막은 근접 공격자를 살짝 밀어냄
+    public static final float LANDING_SHOCK_MAX_DAMAGE = 14.0f; // 1.1.0: 12 → 14
+
+    // ── 조준 보조 (방어 자세에서 표시) ──
+    public static final double AIM_SCAN_RANGE = 40.0;      // 이 안의 생물만 계산
+    public static final int AIM_YAW_STEPS = 6;             // 좌우 ±6칸
+    public static final float AIM_YAW_STEP_DEG = 6f;       // → ±36도
+    public static final int AIM_PITCH_STEPS = 3;           // 위아래 ±3칸
+    public static final float AIM_PITCH_STEP_DEG = 5f;     // → ±15도
+    public static final int AIM_INTERVAL_TICKS = 3;        // 최적 지점 다시 찾는 간격
 }

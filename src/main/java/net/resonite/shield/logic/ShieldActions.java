@@ -115,8 +115,7 @@ public final class ShieldActions {
         ServerWorld world = player.getServerWorld();
         ResoniteShieldEntity shield = new ResoniteShieldEntity(world, player, stack);
         Vec3d look = player.getRotationVec(1.0f);
-        Vec3d side = new Vec3d(-look.z, 0, look.x).normalize().multiply(isLeftArm(player, hand) ? -0.25 : 0.25);
-        Vec3d start = player.getEyePos().add(0, -0.35, 0).add(look.multiply(0.7)).add(side);
+        Vec3d start = ShieldTrajectory.throwStart(player, look, isLeftArm(player, hand));
         shield.setPosition(start.x, start.y - ResoniteShieldEntity.CENTER_Y, start.z);
         shield.setVelocity(look.multiply(ShieldConfig.THROW_SPEED));
         world.spawnEntity(shield);
@@ -237,7 +236,7 @@ public final class ShieldActions {
         world.spawnParticles(ParticleTypes.CLOUD, self.getX(), self.getY() + 0.1, self.getZ(), 16, 0.9, 0.05, 0.9, 0.05);
 
         if (fallDistance < ShieldConfig.LANDING_SHOCK_MIN_FALL || !(self instanceof PlayerEntity player)) return;
-        float damage = Math.min(fallDistance * 0.6f, 12.0f);
+        float damage = Math.min(fallDistance * 0.7f, ShieldConfig.LANDING_SHOCK_MAX_DAMAGE);
         Box area = self.getBoundingBox().expand(ShieldConfig.LANDING_SHOCK_RADIUS, 1.0, ShieldConfig.LANDING_SHOCK_RADIUS);
         for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, area, t -> t != self && t.isAlive())) {
             if (!ResoniteShieldEntity.isEnemyOf(e, player)) continue;
