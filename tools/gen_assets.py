@@ -519,8 +519,26 @@ ANIMS = {
 ARM_PARTS = {"rightArm", "leftArm"}
 
 
+# 바닐라는 웅크리면 몸통을 0.5 숙이고 두 팔 pitch 에 +0.4 를 더한다 (BipedEntityModel.setAngles).
+# 모션이 팔 pitch 를 덮어쓰면 이 +0.4 가 사라져 몸에 비해 팔이 0.4(23도) 들려 "어깨가 올라가" 보인다 (1.1.5 사용자 보고).
+SNEAK_ARM_PITCH = 0.4
+
+
 def arms_only(moves):
-    return [m for m in moves if any(k in ARM_PARTS for k in m)]
+    """웅크리기용: 팔 키프레임만 남기고, 바닐라 웅크리기 보정(+0.4)을 팔 pitch 에 더한다."""
+    out = []
+    for m in moves:
+        if not any(k in ARM_PARTS for k in m):
+            continue
+        nm = {}
+        for k, v in m.items():
+            if k in ARM_PARTS and isinstance(v, dict):
+                v = dict(v)
+                if "pitch" in v:
+                    v["pitch"] = round(v["pitch"] + SNEAK_ARM_PITCH, 4)
+            nm[k] = v
+        out.append(nm)
+    return out
 
 
 def make_animations():
