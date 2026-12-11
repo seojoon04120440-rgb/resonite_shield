@@ -133,28 +133,32 @@ public final class AimAssistRenderer {
 
     // ───────────────────────── 도형 ─────────────────────────
 
+    /**
+     * 점선 경로. 1.1.3: 예전 방식(남은 거리만큼 t 를 더하기)은 부동소수점 오차로 t 가 더 이상 늘지 않는 경우가 있어
+     * 렌더 스레드가 무한 루프에 빠져 게임이 멈췄다. 이제는 점선 칸 번호(k)를 정수로 세서 반드시 끝난다.
+     */
     private static void dashedPath(VertexConsumer vc, Matrix4f mat, List<Vec3d> path, Vec3d cam, double halfWidth,
                                    float[] rgb, float alpha, float time) {
-        double dash = 0.55, gap = 0.3, offset = (time * 0.08) % (dash + gap);
-        double travelled = -offset;
+        final double dash = 0.55, period = 0.85;
+        double offset = (time * 0.08) % period;
+        double start = 0;
         for (int i = 0; i < path.size() - 1; i++) {
             Vec3d a = path.get(i), b = path.get(i + 1);
             double len = a.distanceTo(b);
-            if (len < 1.0E-4) continue;
+            if (!(len > 1.0E-4) || len > 1000) continue;
             Vec3d dir = b.subtract(a).multiply(1.0 / len);
-            double t = 0;
-            while (t < len) {
-                double phase = ((travelled + t) % (dash + gap) + (dash + gap)) % (dash + gap);
-                if (phase < dash) {
-                    double segEnd = Math.min(len, t + (dash - phase));
-                    float fade = alpha * (float) Math.max(0.25, 1.0 - (i / (double) path.size()) * 0.6);
-                    strip(vc, mat, a.add(dir.multiply(t)), a.add(dir.multiply(segEnd)), cam, halfWidth, rgb, fade);
-                    t = segEnd;
-                } else {
-                    t += (dash + gap) - phase;
+            double end = start + len;
+            float fade = alpha * (float) Math.max(0.25, 1.0 - (i / (double) path.size()) * 0.6);
+            long k = (long) Math.floor((start + offset) / period);
+            for (int guard = 0; guard < 4096; guard++, k++) {
+                double ds = k * period - offset;   // 이 점선 칸의 시작 (경로 누적 거리)
+                if (ds >= end) break;
+                double s0 = Math.max(ds, start), s1 = Math.min(ds + dash, end);
+                if (s1 > s0) {
+                    strip(vc, mat, a.add(dir.multiply(s0 - start)), a.add(dir.multiply(s1 - start)), cam, halfWidth, rgb, fade);
                 }
             }
-            travelled += len;
+            start = end;
         }
     }
 
