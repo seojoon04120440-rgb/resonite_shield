@@ -550,9 +550,11 @@ def make_animations():
     names = []
     for key, (end, loop, ret, spec) in ANIMS.items():
         moves = frames(spec)
-        for crouch in (False, True):
-            base = arms_only(moves) if crouch else moves
-            suffix = "_c" if crouch else ""
+        # 1.1.6: 웅크리기용(_c)은 만들지 않는다. playerAnimator 는 한 부위의 축 하나만 움직여도 그 부위의 위치까지
+        # 서 있는 자세 기본값으로 덮어써서, 웅크릴 때 팔 어깨 높이가 3.2px 올라갔다. 웅크리면 모션을 끄고 바닐라 자세를 쓴다.
+        for crouch in (False,):
+            base = moves
+            suffix = ""
             stop = end if loop else None
             right = emote(f"resonite_{key}{suffix}", end, base, loop=loop, ret=ret, stop=stop)
             left = emote(f"resonite_{key}{suffix}_l", end, [mirror_move(m) for m in base], loop=loop, ret=ret, stop=stop)

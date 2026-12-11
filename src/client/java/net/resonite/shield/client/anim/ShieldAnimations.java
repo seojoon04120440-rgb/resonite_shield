@@ -19,8 +19,10 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * playerAnimator 3인칭 전신 모션.
- * 모션은 오른팔 기준(resonite_*)과 좌우를 뒤집은 왼팔용(*_l), 그리고 웅크릴 때 쓰는 팔 전용판(*_c, *_c_l)이 있다.
- * (1.1.4: 웅크린 채 방어하면 몸통 모션이 바닐라 웅크리기 자세를 덮어써 머리와 몸이 떨어져 보였다)
+ * 모션은 오른팔 기준(resonite_*)과 좌우를 뒤집은 왼팔용(*_l)이 있다.
+ * 웅크린 동안에는 모션을 끈다 (1.1.6). playerAnimator 는 팔의 각도만 지정해도 팔 위치(어깨 높이)를
+ * 서 있는 자세 기본값으로 덮어쓰기 때문에, 웅크리면 머리·몸이 떨어지거나 어깨가 들려 보였다.
+ * 웅크린 방어는 바닐라 방패 자세(ArmPose.BLOCK)를 그대로 쓰고, 웅크린 채 던지기/배시는 바닐라 팔 휘두르기로 보여 준다.
  * 레이어 2개: 방어 1100, 동작 1200 → 동작이 방어 자세 위에 덮인다.
  * 모션 파일: assets/resonite_shield/player_animation/*.json (이름은 파일 안의 "name")
  */
@@ -45,8 +47,8 @@ public final class ShieldAnimations {
         });
     }
 
-    private static Identifier anim(String name, boolean leftArm, boolean crouch) {
-        return ResoniteShieldMod.id("resonite_" + name + (crouch ? "_c" : "") + (leftArm ? "_l" : ""));
+    private static Identifier anim(String name, boolean leftArm) {
+        return ResoniteShieldMod.id("resonite_" + name + (leftArm ? "_l" : ""));
     }
 
     @SuppressWarnings("unchecked")
@@ -67,6 +69,15 @@ public final class ShieldAnimations {
         ModifierLayer<IAnimation> guard = layer(p, GUARD_LAYER);
         if (guard == null) return;
 
+        if (p.isInSneakingPose()) {
+            // 웅크리면 모든 모션을 빠르게 끄고 바닐라 자세에 맡긴다
+            GUARD_STATE.remove(p.getId());
+            fadeOut(guard, 2);
+            ModifierLayer<IAnimation> action = layer(p, ACTION_LAYER);
+            if (action != null && action.getAnimation() != null && action.getAnimation().isActive()) fadeOut(action, 2);
+            return;
+        }
+
         if (!ResoniteShieldItem.isGuarding(p)) {
             GUARD_STATE.remove(p.getId());
             fadeOut(guard, 4);
@@ -74,11 +85,10 @@ public final class ShieldAnimations {
         }
         Arm arm = p.getActiveHand() == Hand.MAIN_HAND ? p.getMainArm() : p.getMainArm().getOpposite();
         boolean left = arm == Arm.LEFT;
-        boolean crouch = p.isInSneakingPose();
-        int state = (left ? 1 : 0) | (crouch ? 2 : 0);
+        int state = left ? 1 : 0;
         Integer current = GUARD_STATE.get(p.getId());
         if (guard.getAnimation() == null || current == null || current != state) {
-            KeyframeAnimationPlayer pose = player(anim("guard", left, crouch));
+            KeyframeAnimationPlayer pose = player(anim("guard", left));
             if (pose != null) {
                 guard.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(3, Ease.OUTCUBIC), pose);
                 GUARD_STATE.put(p.getId(), state);
@@ -103,9 +113,16 @@ public final class ShieldAnimations {
             default -> null;
         };
         if (name == null) return;
+        if (p.isInSneakingPose()) {
+            // 웅크린 채: 바닐라 팔 휘두르기로 대신 (이 클라이언트에서만, 서버로 보내지 않음)
+            Arm mainArm = p.getMainArm();
+            Hand hand = (leftArm == (mainArm == Arm.LEFT)) ? Hand.MAIN_HAND : Hand.OFF_HAND;
+            if (animation != ModPackets.ANIM_PERFECT_CATCH) p.swingHand(hand, false);
+            return;
+        }
         ModifierLayer<IAnimation> action = layer(p, ACTION_LAYER);
         if (action == null) return;
-        KeyframeAnimationPlayer anim = player(anim(name, leftArm, p.isInSneakingPose()));
+        KeyframeAnimationPlayer anim = player(anim(name, leftArm));
         if (anim == null) return;
         action.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(2, Ease.OUTQUAD), anim);
     }

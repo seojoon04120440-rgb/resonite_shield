@@ -45,7 +45,7 @@ Create 가 없으면 Create 레시피 3개는 조용히 빠진다(`fabric:load_c
 
 ## 빌드
 - 윈도우: `BUILD.bat` 더블클릭 (JDK 17 이상 필요)
-- 그 밖: `./gradlew build` → `build/libs/resonite_shield-1.1.5.jar`
+- 그 밖: `./gradlew build` → `build/libs/resonite_shield-1.1.6.jar`
 - GitHub: 폴더째 올리면 `.github/workflows/build.yml` 이 jar 를 만들어 Artifacts 에 올린다
 - playerAnimator 는 jar 안에 들어 있다. 설치할 것: Fabric API, Create Fabric(1.20.1), 이 jar
 
