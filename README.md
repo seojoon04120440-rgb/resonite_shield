@@ -17,7 +17,8 @@
 - 청록 점선: 지금 던지면 날아갈 경로 (가장 많이 맞히는 방향이면 초록), 흰 마름모: 벽에 튕기는 곳
 - 보라 고리와 숫자: 맞힐 적과 순서
 - 금색 표적: 화면 가운데 ±36°×±15° 안에서 가장 많이 맞히는 조준 지점. 십자선을 맞추고 좌클릭하면 된다 (벽 너머로도 보임)
-- 십자선 아래: 예상 적중 수
+- 핫바 오른쪽 옆: 예상 적중 수 (1.1.2부터 화면 가운데에서 옮김)
+- 던진 방패는 주민·떠돌이 상인·철/눈 골렘·알레이·갑옷 거치대를 맞히지 않는다 (1.1.2)
 - 클라이언트는 몹이 누구를 노리는지 모르므로, 연쇄 예측은 적대적인 몹만 센다. 움직이는 적은 예측과 달라질 수 있다.
 
 키는 설정 → 조작 → "레조나이트 방패"에서 바꿀 수 있다. 수치는 `ShieldConfig.java` 한 곳에 모여 있다.
@@ -44,7 +45,7 @@ Create 가 없으면 Create 레시피 3개는 조용히 빠진다(`fabric:load_c
 
 ## 빌드
 - 윈도우: `BUILD.bat` 더블클릭 (JDK 17 이상 필요)
-- 그 밖: `./gradlew build` → `build/libs/resonite_shield-1.1.1.jar`
+- 그 밖: `./gradlew build` → `build/libs/resonite_shield-1.1.2.jar`
 - GitHub: 폴더째 올리면 `.github/workflows/build.yml` 이 jar 를 만들어 Artifacts 에 올린다
 - playerAnimator 는 jar 안에 들어 있다. 설치할 것: Fabric API, Create Fabric(1.20.1), 이 jar
 

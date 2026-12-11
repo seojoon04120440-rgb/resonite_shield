@@ -10,6 +10,10 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.Angerable;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.Monster;
+import net.minecraft.entity.decoration.ArmorStandEntity;
+import net.minecraft.entity.passive.AllayEntity;
+import net.minecraft.entity.passive.GolemEntity;
+import net.minecraft.entity.passive.MerchantEntity;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
@@ -319,9 +323,21 @@ public class ResoniteShieldEntity extends ProjectileEntity {
         return e instanceof Angerable angry && owner.getUuid().equals(angry.getAngryAt());
     }
 
+    /**
+     * 던진 방패가 맞히지 않는 대상: 주민·떠돌이 상인, 철/눈 골렘, 알레이, 갑옷 거치대.
+     * (1.1.2: 마을에서 던지면 주민이 맞아 죽는 일이 있었다. 쉴드 배시는 바닐라 근접처럼 그대로 맞는다.)
+     */
+    public static boolean isProtected(Entity e) {
+        return e instanceof MerchantEntity
+                || (e instanceof GolemEntity && !(e instanceof Monster))
+                || e instanceof AllayEntity
+                || e instanceof ArmorStandEntity;
+    }
+
     @Override
     protected boolean canHit(Entity entity) {
         if (!(entity instanceof LivingEntity living) || !living.isAlive() || entity.isSpectator()) return false;
+        if (isProtected(entity)) return false;
         Entity owner = this.getOwner();
         if (entity == owner) return false;
         if (hitIds.contains(entity.getId())) return false;

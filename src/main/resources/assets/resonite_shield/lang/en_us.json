@@ -27,9 +27,9 @@
   "key.resonite_shield.aim_assist": "Toggle Aim Assist",
   "message.resonite_shield.aim_on": "Resonite Shield aim assist: ON",
   "message.resonite_shield.aim_off": "Resonite Shield aim assist: OFF",
-  "hud.resonite_shield.hits": "Expected hits %s",
-  "hud.resonite_shield.best": "Best aim! Hits %s",
-  "hud.resonite_shield.better": "Now %s → aim at the gold mark for %s",
-  "hud.resonite_shield.aim_here": "Aim here · %s chain",
+  "hud.resonite_shield.hits": "Hits %s",
+  "hud.resonite_shield.best": "Best! Hits %s",
+  "hud.resonite_shield.better": "Hits %s → gold %s",
+  "hud.resonite_shield.aim_here": "×%s",
   "tooltip.resonite_shield.aim": "While guarding: shows flight path and best aim point (toggle with H)"
 }

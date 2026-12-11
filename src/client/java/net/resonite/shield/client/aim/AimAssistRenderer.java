@@ -90,11 +90,13 @@ public final class AimAssistRenderer {
         for (int i = 0; i < hits.size(); i++) {
             LivingEntity e = hits.get(i);
             Vec3d top = e.getLerpedPos(context.tickDelta()).add(0, e.getHeight() + 0.45, 0);
-            label(matrices, immediate, font, context, top, String.valueOf(i + 1), 0xFFC08CFF);
+            label(matrices, immediate, font, context, top, String.valueOf(i + 1), 0xFFC08CFF, 1.0f);
         }
         if (showBest && AimAssist.bestAimPoint != null) {
-            label(matrices, immediate, font, context, AimAssist.bestAimPoint.add(0, 0.55, 0),
-                    Text.translatable("hud.resonite_shield.aim_here", best.hitCount()).getString(), 0xFFFFC840);
+            Vec3d p = AimAssist.bestAimPoint;
+            double lift = 0.35 + 0.035 * p.distanceTo(context.camera().getPos()); // 표적 고리 바깥 위쪽
+            label(matrices, immediate, font, context, p.add(0, lift, 0),
+                    Text.translatable("hud.resonite_shield.aim_here", best.hitCount()).getString(), 0xFFFFC840, 0.7f);
         }
         immediate.draw();
     }
@@ -104,8 +106,9 @@ public final class AimAssistRenderer {
         ShieldTrajectory.Result current = AimAssist.current;
         if (current == null || !AimAssist.isActive(client.player) || client.options.hudHidden) return;
 
-        int cx = draw.getScaledWindowWidth() / 2;
-        int y = draw.getScaledWindowHeight() / 2 + 12;
+        // 1.1.2: 십자선 바로 밑은 시야를 가려서 핫바 오른쪽 옆으로 옮겼다
+        int x = draw.getScaledWindowWidth() / 2 + 98;
+        int y = draw.getScaledWindowHeight() - 15;
         TextRenderer font = client.textRenderer;
         Text line;
         int color;
@@ -120,7 +123,12 @@ public final class AimAssistRenderer {
             line = Text.translatable("hud.resonite_shield.hits", current.hitCount());
             color = 0x7FDFFF;
         }
-        draw.drawTextWithShadow(font, line, cx - font.getWidth(line) / 2, y, color);
+        if (x + font.getWidth(line) > draw.getScaledWindowWidth() - 2) {
+            // 창이 좁으면 핫바 위 오른쪽으로
+            x = draw.getScaledWindowWidth() - font.getWidth(line) - 4;
+            y = draw.getScaledWindowHeight() - 52;
+        }
+        draw.drawTextWithShadow(font, line, x, y, color);
     }
 
     // ───────────────────────── 도형 ─────────────────────────
@@ -220,10 +228,10 @@ public final class AimAssistRenderer {
 
     /** 이름표처럼 항상 카메라를 보는 글자 (벽 너머로도 보임). */
     private static void label(MatrixStack matrices, VertexConsumerProvider vcp, TextRenderer font, WorldRenderContext context,
-                              Vec3d pos, String text, int argb) {
+                              Vec3d pos, String text, int argb, float size) {
         Vec3d cam = context.camera().getPos();
         double dist = pos.distanceTo(cam);
-        float scale = (float) (0.025 * Math.max(1.0, dist / 8.0));
+        float scale = (float) (0.025 * size * Math.max(1.0, dist / 8.0));
         matrices.push();
         matrices.translate(pos.x - cam.x, pos.y - cam.y, pos.z - cam.z);
         matrices.multiply(context.camera().getRotation());

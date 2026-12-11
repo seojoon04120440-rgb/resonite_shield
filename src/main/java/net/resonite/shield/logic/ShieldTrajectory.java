@@ -42,6 +42,7 @@ public final class ShieldTrajectory {
     public static List<LivingEntity> candidates(World world, PlayerEntity owner, double range) {
         return world.getEntitiesByClass(LivingEntity.class, owner.getBoundingBox().expand(range),
                 e -> e.isAlive() && e != owner && !e.isSpectator() && !(e instanceof PlayerEntity)
+                        && !ResoniteShieldEntity.isProtected(e)
                         && !(e instanceof TameableEntity t && t.isTamed()));
     }
 
