@@ -1,0 +1,28 @@
+package net.resonite.shield;
+
+import net.fabricmc.api.ModInitializer;
+import net.minecraft.util.Identifier;
+import net.resonite.shield.network.ModPackets;
+import net.resonite.shield.registry.ModEntities;
+import net.resonite.shield.registry.ModItems;
+import net.resonite.shield.registry.ModSounds;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class ResoniteShieldMod implements ModInitializer {
+    public static final String MOD_ID = "resonite_shield";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+    public static Identifier id(String path) {
+        return new Identifier(MOD_ID, path);
+    }
+
+    @Override
+    public void onInitialize() {
+        ModSounds.init();
+        ModItems.init();
+        ModEntities.init();
+        ModPackets.registerServer();
+        LOGGER.info("Resonite Shield loaded");
+    }
+}

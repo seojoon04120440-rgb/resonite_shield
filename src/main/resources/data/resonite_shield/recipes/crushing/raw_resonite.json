@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:ancient_debris"
+    }
+  ],
+  "processingTime": 400,
+  "results": [
+    {
+      "item": "resonite_shield:raw_resonite",
+      "count": 2
+    },
+    {
+      "item": "resonite_shield:raw_resonite",
+      "chance": 0.35
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:netherrack",
+      "chance": 0.25
+    }
+  ]
+}

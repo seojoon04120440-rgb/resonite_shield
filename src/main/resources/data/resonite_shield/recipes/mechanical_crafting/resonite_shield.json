@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    " SSS ",
+    "SLALS",
+    "SAPAS",
+    "SLALS",
+    " SSS "
+  ],
+  "key": {
+    "S": {
+      "item": "resonite_shield:resonite_sheet"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "item": "resonite_shield:resonite_shield",
+    "count": 1
+  }
+}

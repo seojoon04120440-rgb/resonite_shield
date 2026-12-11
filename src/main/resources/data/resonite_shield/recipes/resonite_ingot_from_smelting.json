@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "resonite_shield:raw_resonite"
+  },
+  "result": "resonite_shield:resonite_ingot",
+  "experience": 1.5,
+  "cookingtime": 300
+}

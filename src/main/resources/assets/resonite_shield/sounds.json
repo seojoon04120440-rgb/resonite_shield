@@ -1,0 +1,66 @@
+{
+  "shield.block": {
+    "subtitle": "subtitles.resonite_shield.shield.block",
+    "sounds": [
+      "resonite_shield:shield/block1",
+      "resonite_shield:shield/block2"
+    ]
+  },
+  "shield.throw": {
+    "subtitle": "subtitles.resonite_shield.shield.throw",
+    "sounds": [
+      "resonite_shield:shield/throw1",
+      "resonite_shield:shield/throw2"
+    ]
+  },
+  "shield.fly": {
+    "subtitle": "subtitles.resonite_shield.shield.fly",
+    "sounds": [
+      "resonite_shield:shield/fly1"
+    ]
+  },
+  "shield.ricochet": {
+    "subtitle": "subtitles.resonite_shield.shield.ricochet",
+    "sounds": [
+      "resonite_shield:shield/ricochet1",
+      "resonite_shield:shield/ricochet2"
+    ]
+  },
+  "shield.impact": {
+    "subtitle": "subtitles.resonite_shield.shield.impact",
+    "sounds": [
+      "resonite_shield:shield/impact1",
+      "resonite_shield:shield/impact2"
+    ]
+  },
+  "shield.recall": {
+    "subtitle": "subtitles.resonite_shield.shield.recall",
+    "sounds": [
+      "resonite_shield:shield/recall1"
+    ]
+  },
+  "shield.catch": {
+    "subtitle": "subtitles.resonite_shield.shield.catch",
+    "sounds": [
+      "resonite_shield:shield/catch1"
+    ]
+  },
+  "shield.perfect_catch": {
+    "subtitle": "subtitles.resonite_shield.shield.perfect_catch",
+    "sounds": [
+      "resonite_shield:shield/perfect_catch1"
+    ]
+  },
+  "shield.bash": {
+    "subtitle": "subtitles.resonite_shield.shield.bash",
+    "sounds": [
+      "resonite_shield:shield/bash1"
+    ]
+  },
+  "shield.land": {
+    "subtitle": "subtitles.resonite_shield.shield.land",
+    "sounds": [
+      "resonite_shield:shield/land1"
+    ]
+  }
+}

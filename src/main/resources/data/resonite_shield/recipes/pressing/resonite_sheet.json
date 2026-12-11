@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "resonite_shield:resonite_ingot"
+    }
+  ],
+  "results": [
+    {
+      "item": "resonite_shield:resonite_sheet"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "resonite_shield",
+  "version": "${version}",
+  "name": "Resonite Shield",
+  "description": "충격을 흡수하고 되튕기는 공명 금속 방패. 방어, 쉴드 배시, 도탄 연쇄 투척, 부메랑 회수. Create 가공 레시피 연동.",
+  "authors": ["resonite_shield"],
+  "license": "MIT",
+  "icon": "assets/resonite_shield/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.resonite.shield.ResoniteShieldMod"],
+    "client": ["net.resonite.shield.client.ResoniteShieldClient"]
+  },
+  "mixins": ["resonite_shield.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "create": "*"
+  }
+}

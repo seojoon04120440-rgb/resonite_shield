@@ -1,0 +1,47 @@
+package net.resonite.shield.registry;
+
+import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.text.Text;
+import net.minecraft.util.Rarity;
+import net.resonite.shield.ResoniteShieldMod;
+import net.resonite.shield.item.ResoniteShieldItem;
+
+public final class ModItems {
+    private ModItems() {}
+
+    public static final Item RAW_RESONITE = register("raw_resonite",
+            new Item(new FabricItemSettings().fireproof()));
+    public static final Item RESONITE_INGOT = register("resonite_ingot",
+            new Item(new FabricItemSettings().fireproof().rarity(Rarity.UNCOMMON)));
+    public static final Item RESONITE_SHEET = register("resonite_sheet",
+            new Item(new FabricItemSettings().fireproof().rarity(Rarity.UNCOMMON)));
+    public static final ResoniteShieldItem RESONITE_SHIELD = register("resonite_shield",
+            new ResoniteShieldItem(new FabricItemSettings().maxCount(1).fireproof().rarity(Rarity.EPIC)));
+
+    public static final RegistryKey<ItemGroup> GROUP = RegistryKey.of(RegistryKeys.ITEM_GROUP, ResoniteShieldMod.id("main"));
+
+    private static <T extends Item> T register(String name, T item) {
+        return Registry.register(Registries.ITEM, ResoniteShieldMod.id(name), item);
+    }
+
+    public static void init() {
+        Registry.register(Registries.ITEM_GROUP, GROUP, FabricItemGroup.builder()
+                .icon(() -> new ItemStack(RESONITE_SHIELD))
+                .displayName(Text.translatable("itemGroup.resonite_shield.main"))
+                .entries((context, entries) -> {
+                    entries.add(RESONITE_SHIELD);
+                    entries.add(RAW_RESONITE);
+                    entries.add(RESONITE_INGOT);
+                    entries.add(RESONITE_SHEET);
+                })
+                .build());
+    }
+}
