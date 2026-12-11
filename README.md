@@ -45,7 +45,7 @@ Create 가 없으면 Create 레시피 3개는 조용히 빠진다(`fabric:load_c
 
 ## 빌드
 - 윈도우: `BUILD.bat` 더블클릭 (JDK 17 이상 필요)
-- 그 밖: `./gradlew build` → `build/libs/resonite_shield-1.1.3.jar`
+- 그 밖: `./gradlew build` → `build/libs/resonite_shield-1.1.4.jar`
 - GitHub: 폴더째 올리면 `.github/workflows/build.yml` 이 jar 를 만들어 Artifacts 에 올린다
 - playerAnimator 는 jar 안에 들어 있다. 설치할 것: Fabric API, Create Fabric(1.20.1), 이 jar
 
@@ -63,6 +63,7 @@ Create 가 없으면 Create 레시피 3개는 조용히 빠진다(`fabric:load_c
 | `client/ResoniteShieldClient` | 클라 진입점, 키, 방어 중 좌클릭 가로채기 |
 | `logic/ShieldTrajectory` | 비행 예측 (서버 이동 규칙과 같은 계산) |
 | `client/aim/AimAssist`, `AimAssistRenderer` | 최적 조준 탐색, 경로·표적·HUD 그리기 |
+| `client/anim/FirstPersonFx`, `client/mixin/HeldItemRendererMixin` | 1인칭 배시·캐치 움직임 |
 | `client/anim/ShieldAnimations` | playerAnimator 레이어(방어 1100 / 동작 1200) |
 | `client/render/ShieldMesh` | 단면 회전(lathe)으로 만든 진짜 원형 3D 메시 + 손잡이·끈 |
 | `client/render/EnergyRibbonRenderer` | 청록·보라 나선 리본 + 흰 심선 |

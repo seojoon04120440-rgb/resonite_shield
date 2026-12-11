@@ -456,84 +456,100 @@ def frames(spec):
 
 # 방패 팔: 바닐라 방어 자세(팔 pitch -0.94, yaw -0.52)에 맞춰야 방패 표시 변환과 어긋나지 않는다.
 GUARD_ARM = {"pitch": -0.94, "yaw": -0.52, "roll": 0.0}
+SUPPORT_ARM = {"pitch": -0.35, "yaw": 0.22, "roll": 0.05}
 
+# 1.1.4 모션 규칙 (사용자 피드백 · 분석 결과)
+#  - head 는 절대 건드리지 않는다: 머리가 시선을 따라가지 않게 되고, 웅크리기에서 몸과 분리된다.
+#  - torso 는 yaw(비틀기)만, pitch 는 동작 모션에서 ±0.14(8도) 이하. 방어 루프는 pitch 0.
+#  - 다리는 방어 루프에서 쓰지 않는다: 걷는 동안 다리가 굳어 미끄러지듯 보였다. 동작 모션에서만 ±0.12 이하.
+#  - 웅크리기용(_c)은 팔만 남긴 판을 자동으로 만든다 (바닐라 웅크리기 자세를 그대로 살림).
+#  - 서버가 이미 방패를 날린 뒤에 모션이 도착하므로, 투척은 감은 자세에서 바로 시작해 2틱 만에 놓는다.
 ANIMS = {
     "guard": (20, True, 0, [
-        (0, "EASEINOUTSINE", {"rightArm": GUARD_ARM, "leftArm": {"pitch": -0.35, "yaw": 0.22, "roll": 0.05},
-                              "torso": {"pitch": 0.10, "yaw": -0.12}, "head": {"pitch": 0.05},
-                              "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.10}}),
+        (0, "EASEINOUTSINE", {"rightArm": GUARD_ARM, "leftArm": SUPPORT_ARM, "torso": {"yaw": -0.12}}),
         (10, "EASEINOUTSINE", {"rightArm": {"pitch": -0.98, "yaw": -0.52, "roll": 0.0},
-                               "leftArm": {"pitch": -0.38, "yaw": 0.22, "roll": 0.05},
-                               "torso": {"pitch": 0.12, "yaw": -0.12}}),
-        (20, "EASEINOUTSINE", {"rightArm": GUARD_ARM, "leftArm": {"pitch": -0.35, "yaw": 0.22, "roll": 0.05},
-                               "torso": {"pitch": 0.10, "yaw": -0.12}}),
+                               "leftArm": {"pitch": -0.38, "yaw": 0.22, "roll": 0.05}, "torso": {"yaw": -0.14}}),
+        (20, "EASEINOUTSINE", {"rightArm": GUARD_ARM, "leftArm": SUPPORT_ARM, "torso": {"yaw": -0.12}}),
     ]),
-    # 원반 던지기 백핸드: 몸통을 감으며 방패를 반대 어깨로 → 풀면서 팔을 뻗어 놓음
-    "throw": (14, False, 0, [
-        (0, "EASEOUTQUAD", {"rightArm": {"pitch": -0.9, "yaw": -0.5, "roll": 0.0}, "torso": {"yaw": 0.0, "pitch": 0.05},
-                            "leftArm": {"pitch": -0.2, "yaw": 0.0}}),
-        (4, "EASEINQUAD", {"rightArm": {"pitch": -1.25, "yaw": -1.25, "roll": -0.25}, "torso": {"yaw": -0.5, "pitch": 0.12},
-                           "leftArm": {"pitch": -0.5, "yaw": 0.35}, "rightLeg": {"pitch": 0.15}, "leftLeg": {"pitch": -0.18},
-                           "head": {"yaw": 0.25}}),
-        (7, "EASEOUTCUBIC", {"rightArm": {"pitch": -1.55, "yaw": 0.75, "roll": 0.15}, "torso": {"yaw": 0.38, "pitch": 0.1},
-                             "leftArm": {"pitch": 0.25, "yaw": -0.25}, "rightLeg": {"pitch": -0.15}, "leftLeg": {"pitch": 0.15},
-                             "head": {"yaw": -0.15}}),
-        (14, "EASEINOUTSINE", {"rightArm": {"pitch": -0.2, "yaw": 0.1, "roll": 0.0}, "torso": {"yaw": 0.0, "pitch": 0.0},
-                               "leftArm": {"pitch": 0.0, "yaw": 0.0}, "rightLeg": {"pitch": 0.0}, "leftLeg": {"pitch": 0.0},
-                               "head": {"yaw": 0.0}}),
+    # 원반 던지기 백핸드: 감은 자세에서 시작 → 2틱 만에 팔을 뻗어 놓음 → 천천히 돌아옴
+    "throw": (12, False, 0, [
+        (0, "LINEAR", {"rightArm": {"pitch": -1.2, "yaw": -1.15, "roll": -0.2}, "torso": {"yaw": -0.35, "pitch": 0.06},
+                       "leftArm": {"pitch": -0.45, "yaw": 0.3, "roll": 0.0}}),
+        (2, "EASEOUTCUBIC", {"rightArm": {"pitch": -1.55, "yaw": 0.7, "roll": 0.15}, "torso": {"yaw": 0.3, "pitch": 0.08},
+                             "leftArm": {"pitch": 0.2, "yaw": -0.2, "roll": 0.0},
+                             "rightLeg": {"pitch": -0.1}, "leftLeg": {"pitch": 0.1}}),
+        (5, "EASEINOUTQUAD", {"rightArm": {"pitch": -1.4, "yaw": 0.6, "roll": 0.1}, "torso": {"yaw": 0.25, "pitch": 0.06}}),
+        (12, "EASEINOUTSINE", {"rightArm": {"pitch": -0.15, "yaw": 0.05, "roll": 0.0}, "torso": {"yaw": 0.0, "pitch": 0.0},
+                               "leftArm": {"pitch": 0.0, "yaw": 0.0, "roll": 0.0},
+                               "rightLeg": {"pitch": 0.0}, "leftLeg": {"pitch": 0.0}}),
     ]),
-    # 쉴드 배시: 방어 자세에서 어깨로 밀어 찍기
-    "bash": (11, False, 0, [
-        (0, "EASEINQUAD", {"rightArm": GUARD_ARM, "torso": {"pitch": 0.1, "yaw": -0.12}}),
-        (2, "EASEOUTBACK", {"rightArm": {"pitch": -1.35, "yaw": -0.25, "roll": 0.0}, "torso": {"pitch": 0.28, "yaw": -0.3},
-                            "leftArm": {"pitch": 0.35, "yaw": 0.1}, "rightLeg": {"pitch": -0.3}, "leftLeg": {"pitch": 0.22},
-                            "head": {"pitch": 0.1}}),
-        (5, "EASEINOUTQUAD", {"rightArm": {"pitch": -1.3, "yaw": -0.28, "roll": 0.0}, "torso": {"pitch": 0.25, "yaw": -0.28}}),
-        (11, "EASEINOUTSINE", {"rightArm": GUARD_ARM, "torso": {"pitch": 0.1, "yaw": -0.12}, "leftArm": {"pitch": -0.35, "yaw": 0.22},
-                               "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.10}, "head": {"pitch": 0.05}}),
+    # 쉴드 배시: 방어 자세에서 어깨를 넣어 짧게 밀어 찍기
+    "bash": (10, False, 0, [
+        (0, "EASEINQUAD", {"rightArm": GUARD_ARM, "leftArm": SUPPORT_ARM, "torso": {"yaw": -0.12, "pitch": 0.0}}),
+        (2, "EASEOUTBACK", {"rightArm": {"pitch": -1.3, "yaw": -0.28, "roll": 0.0}, "torso": {"pitch": 0.14, "yaw": -0.3},
+                            "leftArm": {"pitch": 0.3, "yaw": 0.1, "roll": 0.0},
+                            "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.1}}),
+        (4, "EASEINOUTQUAD", {"rightArm": {"pitch": -1.25, "yaw": -0.3, "roll": 0.0}, "torso": {"pitch": 0.12, "yaw": -0.28}}),
+        (10, "EASEINOUTSINE", {"rightArm": GUARD_ARM, "leftArm": SUPPORT_ARM, "torso": {"pitch": 0.0, "yaw": -0.12},
+                               "rightLeg": {"pitch": 0.0}, "leftLeg": {"pitch": 0.0}}),
     ]),
     # 일반 캐치: 팔을 뻗어 받고 충격에 살짝 밀림
     "catch": (12, False, 0, [
-        (0, "EASEOUTQUAD", {"rightArm": {"pitch": -1.55, "yaw": 0.15, "roll": 0.0}, "torso": {"pitch": -0.02}}),
-        (2, "EASEOUTCUBIC", {"rightArm": {"pitch": -1.05, "yaw": -0.35, "roll": 0.0}, "torso": {"pitch": -0.1, "yaw": 0.12},
-                             "head": {"pitch": -0.06}}),
-        (12, "EASEINOUTSINE", {"rightArm": {"pitch": 0.0, "yaw": 0.0, "roll": 0.0}, "torso": {"pitch": 0.0, "yaw": 0.0},
-                               "head": {"pitch": 0.0}}),
+        (0, "EASEOUTQUAD", {"rightArm": {"pitch": -1.5, "yaw": 0.1, "roll": 0.0}, "torso": {"pitch": 0.0, "yaw": 0.0}}),
+        (2, "EASEOUTCUBIC", {"rightArm": {"pitch": -1.05, "yaw": -0.35, "roll": 0.0}, "torso": {"pitch": -0.08, "yaw": 0.12}}),
+        (12, "EASEINOUTSINE", {"rightArm": {"pitch": 0.0, "yaw": 0.0, "roll": 0.0}, "torso": {"pitch": 0.0, "yaw": 0.0}}),
     ]),
     # 노딜레이 방어 캐치: 받자마자 방어 자세로 꽂힘
     "perfect_catch": (10, False, 0, [
-        (0, "EASEOUTQUAD", {"rightArm": {"pitch": -1.3, "yaw": -0.2, "roll": 0.0}, "torso": {"pitch": -0.05}}),
-        (2, "EASEOUTBACK", {"rightArm": {"pitch": -0.85, "yaw": -0.58, "roll": 0.0}, "torso": {"pitch": 0.16, "yaw": -0.18},
-                            "rightLeg": {"pitch": -0.2}, "leftLeg": {"pitch": 0.16}}),
-        (10, "EASEINOUTSINE", {"rightArm": GUARD_ARM, "torso": {"pitch": 0.1, "yaw": -0.12},
-                               "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.10}}),
+        (0, "EASEOUTQUAD", {"rightArm": {"pitch": -1.3, "yaw": -0.2, "roll": 0.0}, "torso": {"pitch": 0.0, "yaw": 0.0}}),
+        (2, "EASEOUTBACK", {"rightArm": {"pitch": -0.85, "yaw": -0.58, "roll": 0.0}, "torso": {"pitch": 0.1, "yaw": -0.18},
+                            "rightLeg": {"pitch": -0.1}, "leftLeg": {"pitch": 0.08}}),
+        (10, "EASEINOUTSINE", {"rightArm": GUARD_ARM, "leftArm": SUPPORT_ARM, "torso": {"pitch": 0.0, "yaw": -0.12},
+                               "rightLeg": {"pitch": 0.0}, "leftLeg": {"pitch": 0.0}}),
     ]),
-    # 귀환 호출: 반대 손을 앞으로 뻗어 부름
+    # 귀환 호출: 방패를 받을 (빈) 손을 앞으로 뻗어 부름
     "recall": (12, False, 0, [
-        (0, "EASEOUTQUAD", {"leftArm": {"pitch": -0.3, "yaw": 0.0, "roll": 0.0}}),
-        (3, "EASEOUTBACK", {"leftArm": {"pitch": -1.55, "yaw": 0.1, "roll": 0.0}, "torso": {"yaw": 0.15}}),
-        (8, "EASEINOUTQUAD", {"leftArm": {"pitch": -1.45, "yaw": 0.08, "roll": 0.0}}),
-        (12, "EASEINOUTSINE", {"leftArm": {"pitch": 0.0, "yaw": 0.0, "roll": 0.0}, "torso": {"yaw": 0.0}}),
+        (0, "EASEOUTQUAD", {"rightArm": {"pitch": -0.4, "yaw": 0.0, "roll": 0.0}}),
+        (3, "EASEOUTBACK", {"rightArm": {"pitch": -1.6, "yaw": 0.05, "roll": 0.0}, "torso": {"yaw": -0.12}}),
+        (8, "EASEINOUTQUAD", {"rightArm": {"pitch": -1.5, "yaw": 0.05, "roll": 0.0}}),
+        (12, "EASEINOUTSINE", {"rightArm": {"pitch": 0.0, "yaw": 0.0, "roll": 0.0}, "torso": {"yaw": 0.0}}),
     ]),
 }
+
+ARM_PARTS = {"rightArm", "leftArm"}
+
+
+def arms_only(moves):
+    return [m for m in moves if any(k in ARM_PARTS for k in m)]
 
 
 def make_animations():
     out_dir = os.path.join(ASSETS, "player_animation")
     os.makedirs(out_dir, exist_ok=True)
+    for f in os.listdir(out_dir):
+        if f.endswith(".json"):
+            os.remove(os.path.join(out_dir, f))
     names = []
     for key, (end, loop, ret, spec) in ANIMS.items():
         moves = frames(spec)
-        right = emote(f"resonite_{key}", end, moves, loop=loop, ret=ret, stop=end if loop else None)
-        left = emote(f"resonite_{key}_l", end, [mirror_move(m) for m in moves], loop=loop, ret=ret, stop=end if loop else None)
-        for data in (right, left):
-            with open(os.path.join(out_dir, data["name"] + ".json"), "w") as f:
-                json.dump(data, f, indent=2)
-            names.append(data["name"])
+        for crouch in (False, True):
+            base = arms_only(moves) if crouch else moves
+            suffix = "_c" if crouch else ""
+            stop = end if loop else None
+            right = emote(f"resonite_{key}{suffix}", end, base, loop=loop, ret=ret, stop=stop)
+            left = emote(f"resonite_{key}{suffix}_l", end, [mirror_move(m) for m in base], loop=loop, ret=ret, stop=stop)
+            for data in (right, left):
+                with open(os.path.join(out_dir, data["name"] + ".json"), "w") as f:
+                    json.dump(data, f, indent=2)
+                names.append(data["name"])
     return names
 
 
 if __name__ == "__main__":
+    import sys
+    if "--anims" in sys.argv:
+        print("animations:", make_animations())
+        raise SystemExit
     front = front_texture()
     save(front, os.path.join(TEX, "entity/shield/resonite_front.png"))
     save(back_texture(), os.path.join(TEX, "entity/shield/resonite_back.png"))

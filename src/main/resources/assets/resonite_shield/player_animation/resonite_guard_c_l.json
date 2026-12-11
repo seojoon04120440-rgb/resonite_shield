@@ -1,0 +1,76 @@
+{
+  "name": "resonite_guard_c_l",
+  "author": "resonite_shield",
+  "description": "Resonite Shield motion",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 20,
+    "stopTick": 20,
+    "isLoop": true,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -0.94,
+          "yaw": 0.52,
+          "roll": -0.0
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -0.35,
+          "yaw": -0.22,
+          "roll": -0.05
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -0.98,
+          "yaw": 0.52,
+          "roll": -0.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -0.38,
+          "yaw": -0.22,
+          "roll": -0.05
+        }
+      },
+      {
+        "tick": 20,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -0.94,
+          "yaw": 0.52,
+          "roll": -0.0
+        }
+      },
+      {
+        "tick": 20,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -0.35,
+          "yaw": -0.22,
+          "roll": -0.05
+        }
+      }
+    ]
+  }
+}

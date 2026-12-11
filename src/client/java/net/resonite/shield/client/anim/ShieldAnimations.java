@@ -19,7 +19,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * playerAnimator 3인칭 전신 모션.
- * 모션은 오른팔 기준(resonite_*)과 좌우를 뒤집은 왼팔용(resonite_*_l) 두 벌이 있다.
+ * 모션은 오른팔 기준(resonite_*)과 좌우를 뒤집은 왼팔용(*_l), 그리고 웅크릴 때 쓰는 팔 전용판(*_c, *_c_l)이 있다.
+ * (1.1.4: 웅크린 채 방어하면 몸통 모션이 바닐라 웅크리기 자세를 덮어써 머리와 몸이 떨어져 보였다)
  * 레이어 2개: 방어 1100, 동작 1200 → 동작이 방어 자세 위에 덮인다.
  * 모션 파일: assets/resonite_shield/player_animation/*.json (이름은 파일 안의 "name")
  */
@@ -29,8 +30,8 @@ public final class ShieldAnimations {
     private static final Identifier GUARD_LAYER = ResoniteShieldMod.id("guard_layer");
     private static final Identifier ACTION_LAYER = ResoniteShieldMod.id("action_layer");
 
-    /** 방어 중인 팔을 기억해 두었다가 팔이 바뀌면 자세를 다시 건다. */
-    private static final java.util.Map<Integer, Boolean> GUARD_ARM = new java.util.HashMap<>();
+    /** 방어 자세의 종류(팔 좌우 × 웅크림)를 기억해 두었다가 바뀌면 다시 건다. */
+    private static final java.util.Map<Integer, Integer> GUARD_STATE = new java.util.HashMap<>();
 
     public static void init() {
         PlayerAnimationAccess.REGISTER_ANIMATION_EVENT.register((player, stack) -> {
@@ -44,8 +45,8 @@ public final class ShieldAnimations {
         });
     }
 
-    private static Identifier anim(String name, boolean leftArm) {
-        return ResoniteShieldMod.id(leftArm ? "resonite_" + name + "_l" : "resonite_" + name);
+    private static Identifier anim(String name, boolean leftArm, boolean crouch) {
+        return ResoniteShieldMod.id("resonite_" + name + (crouch ? "_c" : "") + (leftArm ? "_l" : ""));
     }
 
     @SuppressWarnings("unchecked")
@@ -67,18 +68,20 @@ public final class ShieldAnimations {
         if (guard == null) return;
 
         if (!ResoniteShieldItem.isGuarding(p)) {
-            GUARD_ARM.remove(p.getId());
+            GUARD_STATE.remove(p.getId());
             fadeOut(guard, 4);
             return;
         }
         Arm arm = p.getActiveHand() == Hand.MAIN_HAND ? p.getMainArm() : p.getMainArm().getOpposite();
         boolean left = arm == Arm.LEFT;
-        Boolean current = GUARD_ARM.get(p.getId());
-        if (guard.getAnimation() == null || current == null || current != left) {
-            KeyframeAnimationPlayer pose = player(anim("guard", left));
+        boolean crouch = p.isInSneakingPose();
+        int state = (left ? 1 : 0) | (crouch ? 2 : 0);
+        Integer current = GUARD_STATE.get(p.getId());
+        if (guard.getAnimation() == null || current == null || current != state) {
+            KeyframeAnimationPlayer pose = player(anim("guard", left, crouch));
             if (pose != null) {
                 guard.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(3, Ease.OUTCUBIC), pose);
-                GUARD_ARM.put(p.getId(), left);
+                GUARD_STATE.put(p.getId(), state);
             }
         }
     }
@@ -102,7 +105,7 @@ public final class ShieldAnimations {
         if (name == null) return;
         ModifierLayer<IAnimation> action = layer(p, ACTION_LAYER);
         if (action == null) return;
-        KeyframeAnimationPlayer anim = player(anim(name, leftArm));
+        KeyframeAnimationPlayer anim = player(anim(name, leftArm, p.isInSneakingPose()));
         if (anim == null) return;
         action.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(2, Ease.OUTQUAD), anim);
     }

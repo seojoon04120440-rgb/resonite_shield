@@ -27,6 +27,7 @@ import net.minecraft.util.hit.HitResult;
 import net.resonite.shield.ShieldConfig;
 import net.resonite.shield.client.aim.AimAssist;
 import net.resonite.shield.client.aim.AimAssistRenderer;
+import net.resonite.shield.client.anim.FirstPersonFx;
 import net.resonite.shield.client.anim.ShieldAnimations;
 import net.resonite.shield.client.render.ResoniteShieldEntityRenderer;
 import net.resonite.shield.client.render.ResoniteShieldItemRenderer;
@@ -88,6 +89,7 @@ public class ResoniteShieldClient implements ClientModInitializer {
                 Entity e = client.world.getEntityById(entityId);
                 if (e instanceof AbstractClientPlayerEntity player) {
                     ShieldAnimations.playAction(player, animation, leftArm);
+                    if (player == client.player) FirstPersonFx.onLocalAction(animation);
                 }
             });
         });

@@ -12,7 +12,10 @@
     "main": ["net.resonite.shield.ResoniteShieldMod"],
     "client": ["net.resonite.shield.client.ResoniteShieldClient"]
   },
-  "mixins": ["resonite_shield.mixins.json"],
+  "mixins": [
+    "resonite_shield.mixins.json",
+    {"config": "resonite_shield.client.mixins.json", "environment": "client"}
+  ],
   "depends": {
     "fabricloader": ">=0.15.0",
     "minecraft": "~1.20.1",
