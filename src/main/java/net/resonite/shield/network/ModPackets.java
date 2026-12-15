@@ -28,9 +28,9 @@ import java.util.UUID;
 public final class ModPackets {
     private ModPackets() {}
 
-    public static final Identifier C2S_ACTION = ResoniteShieldMod.id("action");
-    public static final Identifier S2C_ANIMATION = ResoniteShieldMod.id("animation");
-    public static final Identifier S2C_STOWED = ResoniteShieldMod.id("stowed");
+    public static final Identifier C2S_ACTION = ResoniteShieldMod.id("shield_action");
+    public static final Identifier S2C_ANIMATION = ResoniteShieldMod.id("shield_animation");
+    public static final Identifier S2C_STOWED = ResoniteShieldMod.id("shield_stowed");
 
     public static final int ANIM_THROW = 0;
     public static final int ANIM_BASH = 1;

@@ -1,20 +1,28 @@
 {
   "schemaVersion": 1,
-  "id": "resonite_shield",
+  "id": "hero_arsenal",
   "version": "${version}",
-  "name": "Resonite Shield",
-  "description": "충격을 흡수하고 되튕기는 공명 금속 방패. 방어, 쉴드 배시, 도탄 연쇄 투척, 부메랑 회수. Create 가공 레시피 연동.",
-  "authors": ["resonite_shield"],
+  "name": "Hero Arsenal",
+  "description": "영웅 무기고: 레조나이트 방패와 궤도 고리. 투척·도탄·연쇄·부메랑, 연사·채찍·그래플·공중 발판·회전 방어·일제 사격. Create 가공 레시피 연동.",
+  "authors": ["hero_arsenal"],
   "license": "MIT",
-  "icon": "assets/resonite_shield/icon.png",
+  "icon": "assets/hero_arsenal/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["net.resonite.shield.ResoniteShieldMod"],
-    "client": ["net.resonite.shield.client.ResoniteShieldClient"]
+    "main": [
+      "net.resonite.shield.ResoniteShieldMod",
+      "net.orbitbands.OrbitBandsMod"
+    ],
+    "client": [
+      "net.resonite.shield.client.ResoniteShieldClient",
+      "net.orbitbands.client.OrbitBandsClient"
+    ]
   },
   "mixins": [
     "resonite_shield.mixins.json",
-    {"config": "resonite_shield.client.mixins.json", "environment": "client"}
+    {"config": "resonite_shield.client.mixins.json", "environment": "client"},
+    "orbit_bands.mixins.json",
+    {"config": "orbit_bands.client.mixins.json", "environment": "client"}
   ],
   "depends": {
     "fabricloader": ">=0.15.0",
@@ -24,5 +32,9 @@
   },
   "recommends": {
     "create": "*"
+  },
+  "breaks": {
+    "resonite_shield": "*",
+    "orbit_bands": "*"
   }
 }

@@ -1,0 +1,164 @@
+{
+  "shield.block": {
+    "subtitle": "subtitles.resonite_shield.shield.block",
+    "sounds": [
+      "hero_arsenal:shield/block1",
+      "hero_arsenal:shield/block2"
+    ]
+  },
+  "shield.throw": {
+    "subtitle": "subtitles.resonite_shield.shield.throw",
+    "sounds": [
+      "hero_arsenal:shield/throw1",
+      "hero_arsenal:shield/throw2"
+    ]
+  },
+  "shield.fly": {
+    "subtitle": "subtitles.resonite_shield.shield.fly",
+    "sounds": [
+      "hero_arsenal:shield/fly1"
+    ]
+  },
+  "shield.ricochet": {
+    "subtitle": "subtitles.resonite_shield.shield.ricochet",
+    "sounds": [
+      "hero_arsenal:shield/ricochet1",
+      "hero_arsenal:shield/ricochet2"
+    ]
+  },
+  "shield.impact": {
+    "subtitle": "subtitles.resonite_shield.shield.impact",
+    "sounds": [
+      "hero_arsenal:shield/impact1",
+      "hero_arsenal:shield/impact2"
+    ]
+  },
+  "shield.recall": {
+    "subtitle": "subtitles.resonite_shield.shield.recall",
+    "sounds": [
+      "hero_arsenal:shield/recall1"
+    ]
+  },
+  "shield.catch": {
+    "subtitle": "subtitles.resonite_shield.shield.catch",
+    "sounds": [
+      "hero_arsenal:shield/catch1"
+    ]
+  },
+  "shield.perfect_catch": {
+    "subtitle": "subtitles.resonite_shield.shield.perfect_catch",
+    "sounds": [
+      "hero_arsenal:shield/perfect_catch1"
+    ]
+  },
+  "shield.bash": {
+    "subtitle": "subtitles.resonite_shield.shield.bash",
+    "sounds": [
+      "hero_arsenal:shield/bash1"
+    ]
+  },
+  "shield.land": {
+    "subtitle": "subtitles.resonite_shield.shield.land",
+    "sounds": [
+      "hero_arsenal:shield/land1"
+    ]
+  },
+  "ring.fire": {
+    "subtitle": "subtitles.orbit_bands.ring.fire",
+    "sounds": [
+      "hero_arsenal:ring_fire1",
+      "hero_arsenal:ring_fire2"
+    ]
+  },
+  "ring.hit": {
+    "subtitle": "subtitles.orbit_bands.ring.hit",
+    "sounds": [
+      "hero_arsenal:ring_hit1",
+      "hero_arsenal:ring_hit2"
+    ]
+  },
+  "ring.fly": {
+    "subtitle": "subtitles.orbit_bands.ring.fly",
+    "sounds": [
+      "hero_arsenal:ring_fly1"
+    ]
+  },
+  "ring.return": {
+    "subtitle": "subtitles.orbit_bands.ring.return",
+    "sounds": [
+      "hero_arsenal:ring_return1"
+    ]
+  },
+  "whip.crack": {
+    "subtitle": "subtitles.orbit_bands.whip.crack",
+    "sounds": [
+      "hero_arsenal:whip_crack1"
+    ]
+  },
+  "whip.latch": {
+    "subtitle": "subtitles.orbit_bands.whip.latch",
+    "sounds": [
+      "hero_arsenal:whip_latch1"
+    ]
+  },
+  "grapple.zip": {
+    "subtitle": "subtitles.orbit_bands.grapple.zip",
+    "sounds": [
+      "hero_arsenal:grapple_zip1"
+    ]
+  },
+  "air_step": {
+    "subtitle": "subtitles.orbit_bands.air_step",
+    "sounds": [
+      "hero_arsenal:air_step1"
+    ]
+  },
+  "guard.hum": {
+    "subtitle": "subtitles.orbit_bands.guard.hum",
+    "sounds": [
+      "hero_arsenal:guard_hum1"
+    ]
+  },
+  "guard.deflect": {
+    "subtitle": "subtitles.orbit_bands.guard.deflect",
+    "sounds": [
+      "hero_arsenal:guard_deflect1"
+    ]
+  },
+  "guard.block": {
+    "subtitle": "subtitles.orbit_bands.guard.block",
+    "sounds": [
+      "hero_arsenal:guard_block1"
+    ]
+  },
+  "form.switch": {
+    "subtitle": "subtitles.orbit_bands.form.switch",
+    "sounds": [
+      "hero_arsenal:form_switch1"
+    ]
+  },
+  "tint.switch": {
+    "subtitle": "subtitles.orbit_bands.tint.switch",
+    "sounds": [
+      "hero_arsenal:tint_switch1"
+    ]
+  },
+  "volley.charge": {
+    "subtitle": "subtitles.orbit_bands.volley.charge",
+    "sounds": [
+      "hero_arsenal:volley_charge1"
+    ]
+  },
+  "volley.fire": {
+    "subtitle": "subtitles.orbit_bands.volley.fire",
+    "sounds": [
+      "hero_arsenal:volley_fire1"
+    ]
+  },
+  "shockwave": {
+    "subtitle": "subtitles.orbit_bands.shockwave",
+    "sounds": [
+      "hero_arsenal:shockwave1"
+    ]
+  }
+}

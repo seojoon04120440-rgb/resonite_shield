@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hero_arsenal:emberite_dust"
+  },
+  "result": "hero_arsenal:emberite_ingot",
+  "experience": 0.7,
+  "cookingtime": 200
+}

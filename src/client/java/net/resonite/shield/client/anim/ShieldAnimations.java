@@ -29,8 +29,8 @@ import org.jetbrains.annotations.Nullable;
 public final class ShieldAnimations {
     private ShieldAnimations() {}
 
-    private static final Identifier GUARD_LAYER = ResoniteShieldMod.id("guard_layer");
-    private static final Identifier ACTION_LAYER = ResoniteShieldMod.id("action_layer");
+    private static final Identifier GUARD_LAYER = ResoniteShieldMod.id("shield_guard_layer");
+    private static final Identifier ACTION_LAYER = ResoniteShieldMod.id("shield_action_layer");
 
     /** 방어 자세의 종류(팔 좌우 × 웅크림)를 기억해 두었다가 바뀌면 다시 건다. */
     private static final java.util.Map<Integer, Integer> GUARD_STATE = new java.util.HashMap<>();

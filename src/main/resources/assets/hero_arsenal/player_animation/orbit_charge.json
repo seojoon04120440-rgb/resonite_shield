@@ -1,0 +1,76 @@
+{
+  "name": "orbit_charge",
+  "author": "orbit_bands",
+  "description": "Orbit Bands motion",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 16,
+    "stopTick": 16,
+    "isLoop": true,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.45,
+          "yaw": 0.5,
+          "roll": 0.15
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.45,
+          "yaw": -0.5,
+          "roll": -0.15
+        }
+      },
+      {
+        "tick": 8,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.5,
+          "yaw": 0.42,
+          "roll": 0.12
+        }
+      },
+      {
+        "tick": 8,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.5,
+          "yaw": -0.42,
+          "roll": -0.12
+        }
+      },
+      {
+        "tick": 16,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.45,
+          "yaw": 0.5,
+          "roll": 0.15
+        }
+      },
+      {
+        "tick": 16,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.45,
+          "yaw": -0.5,
+          "roll": -0.15
+        }
+      }
+    ]
+  }
+}

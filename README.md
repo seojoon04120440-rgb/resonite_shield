@@ -1,8 +1,15 @@
-# 레조나이트 방패 (Resonite Shield) – Fabric 1.20.1 + Create
+# 영웅 무기고 (Hero Arsenal) – Fabric 1.20.1 + Create
 
-충격을 흡수해 되튕기는 공명 금속으로 만든 원형 방패. 막고, 밀치고, 던지면 벽과 적 사이를 튕겨 다니다 손으로 돌아온다.
+모드 하나(jar 하나)에 무기 두 가지: **레조나이트 방패**와 **궤도 고리**. 모드 id `hero_arsenal`.
+영화 속 무기를 바탕으로 했지만 이름·생김새는 오리지널로 바꿨다.
 
-## 조작
+> 2.0.0 에서 레조나이트 방패(resonite_shield)와 궤도 고리(orbit_bands) 두 모드를 합쳤다. 예전 jar 두 개는 mods 폴더에서 지워야 한다(같이 있으면 게임이 안내 메시지를 띄우고 켜지지 않음). 예전 월드의 방패·고리 아이템은 사라진다.
+
+## 설치
+mods 폴더에 Fabric API(1.20.1), Create Fabric(1.20.1), `hero_arsenal-*.jar` (playerAnimator 포함).
+
+# 1. 레조나이트 방패
+## 방패 – 조작
 | 조작 | 효과 |
 |---|---|
 | 우클릭 꾹 | 방어. 드는 즉시 막음(바닐라 5틱 지연 없음). 도끼에도 풀리지 않음. 막을 때 공명음 + 근접 공격자 밀어냄 |
@@ -23,7 +30,7 @@
 
 키는 설정 → 조작 → "레조나이트 방패"에서 바꿀 수 있다. 수치는 `ShieldConfig.java` 한 곳에 모여 있다.
 
-## Create 레시피
+## 방패 – Create 레시피
 | 단계 | 기계 | 입력 → 출력 |
 |---|---|---|
 | 1 | 분쇄 바퀴 (`create:crushing`) | 고대 잔해 → 레조나이트 원석 2 (+35% 1개, 경험치 조각 75%, 네더랙 25%) |
@@ -43,37 +50,65 @@ S 레조나이트 판 12, L 가죽 4, A 자수정 조각 4, P 정밀 기계장�
 
 Create 가 없으면 Create 레시피 3개는 조용히 빠진다(`fabric:load_conditions`).
 
-## 빌드
-- 윈도우: `BUILD.bat` 더블클릭 (JDK 17 이상 필요)
-- 그 밖: `./gradlew build` → `build/libs/resonite_shield-1.1.6.jar`
-- GitHub: 폴더째 올리면 `.github/workflows/build.yml` 이 jar 를 만들어 Artifacts 에 올린다
-- playerAnimator 는 jar 안에 들어 있다. 설치할 것: Fabric API, Create Fabric(1.20.1), 이 jar
+# 2. 궤도 고리
+## 고리 – 조작
+README 아래 표와 같음. 키는 설정 → 조작 → "궤도 고리" 에서 바꾼다. 같은 모드팩의 레조나이트 방패(R·G·H)와 겹치지 않게 Z·B·V·N 을 골랐다.
 
-## 파일 지도
+| 조작 | 효과 |
+|---|---|
+| 좌클릭 (꾹 = 연사) | 고리 사출 (0.2초 간격, 좌우 번갈아, S 자로 엇갈리는 궤적). 6 피해, 근처 적 2체 더 연쇄(타마다 85%) 뒤 손목/궤도로 귀환 |
+| 우클릭 꾹 | 회전 방어: 바로 막음, 앞쪽 투사체를 시선 방향으로 반사(1.15배), 0.5초마다 앞 2.8블록 적에게 4 피해 + 밀치기 |
+| 방어 중 좌클릭 / N | 십환 일제 사격: 1초 충전(진형이 점점 빨리 돎) → 남은 고리 전부 조준점으로 사격(각 8 피해) + 전방 120° 8블록 충격파(최대 10 피해, 띄우기). 재사용 8초 |
+| V | 에너지 채찍: 고리 5개가 일렬로 22블록까지 뻗음. 적 = 7 피해 + 내 앞으로 끌어오기, 블록 = 그래플(다시 V 또는 웅크리면 놓기) |
+| 공중에서 점프 | 공중 발판: 발밑에 고리 발판 → 다시 도약 (착지 전까지 3번), 낙하 거리 초기화 |
+| Z | 손목 착용(양 팔에 5개씩) ↔ 공중 부유(등 뒤 원형 궤도) |
+| B | 금빛: 적에게 불 2초 / 푸른빛: 더 빠른 고리, 둔화 + 넉백. 고리 발광·잔상·파티클·충격파 색이 모두 바뀜 |
+
+- 날아간 고리 수만큼 손목/궤도에서 빠지고, 핫바 왼쪽에 남은 고리 10칸이 보인다.
+- 던진 고리·충격파는 주민·떠돌이 상인·철/눈 골렘·알레이·갑옷 거치대를 맞히지 않는다.
+- 고리 엔티티는 아이템을 가져가지 않아 복제·분실이 없다. 수치는 `BandsConfig.java`.
+
+## 고리 – Create 레시피
+| 단계 | 기계 | 입력 → 출력 |
+|---|---|---|
+| 1 | 분쇄 바퀴 | 도금된 흑암 → 불씨 광물 가루 2 (+50% 1, 금 조각, 경험치 조각) |
+| 2 | 화로 / 용광로 | 가루 → 불씨 합금 주괴 |
+| 3 | 기계식 프레스 | 주괴 → 불씨 합금 고리 띠 |
+| 4 | 기계식 조합기 5x5 | 아래 패턴 → 궤도 고리 |
+
+```
+. B . B .
+B . R . B
+B . C . B
+B . R . B
+. B . B .
+```
+(실제 패턴: `" B B "`, `"B R B"`, `"B C B"`, `"B R B"`, `" B B "`) B 고리 띠 10, R 블레이즈 막대 2, C 정밀 기계장치
+
+## 고리 – 파일 지도
 | 파일 | 내용 |
 |---|---|
-| `ResoniteShieldMod` | 메인 진입점, 등록 |
-| `ShieldConfig` | 모든 수치 |
-| `item/ResoniteShieldItem` | 방어(UseAction.BLOCK), 던진 상태 NBT, 자가 복구 |
-| `entity/ResoniteShieldEntity` | 비행 물리: 선분 스윕, 반사 벡터, 연쇄 대상 탐색, 부메랑 귀환 |
-| `logic/ShieldActions` | 투척/귀환/캐치/배시/착지 충격/방어 반발 |
-| `network/ModPackets` | C2S 동작, S2C 모션·등 뒤 방패 동기화 |
-| `mixin/LivingEntityMixin` | 즉시 방어, 낙하 경감, 막을 때 훅 |
-| `mixin/PlayerEntityMixin` | 도끼에 방어 풀림 방지 |
-| `client/ResoniteShieldClient` | 클라 진입점, 키, 방어 중 좌클릭 가로채기 |
-| `logic/ShieldTrajectory` | 비행 예측 (서버 이동 규칙과 같은 계산) |
-| `client/aim/AimAssist`, `AimAssistRenderer` | 최적 조준 탐색, 경로·표적·HUD 그리기 |
-| `client/anim/FirstPersonFx`, `client/mixin/HeldItemRendererMixin` | 1인칭 배시·캐치 움직임 |
-| `client/anim/ShieldAnimations` | playerAnimator 레이어(방어 1100 / 동작 1200) |
-| `client/render/ShieldMesh` | 단면 회전(lathe)으로 만든 진짜 원형 3D 메시 + 손잡이·끈 |
-| `client/render/EnergyRibbonRenderer` | 청록·보라 나선 리본 + 흰 심선 |
-| `client/render/ModRenderLayers` | 가산 합성 렌더 레이어 (SRC_ALPHA, ONE) |
-| `client/render/ResoniteShieldEntityRenderer` | 회전 비행 렌더 |
-| `client/render/ResoniteShieldItemRenderer` | 손·인벤토리 렌더(builtin/entity) |
-| `client/render/ShieldBackFeatureRenderer` | 손에 없을 때 등에 멘 모습 |
-| `tools/gen_assets.py` | 텍스처·효과음·모션 JSON 생성기 |
-| `tools/preview_mesh.py` | 메시 미리보기 그림 (게임 밖 자체 렌더러) |
+| `BandsConfig` | 모든 수치 |
+| `item/OrbitBandsItem` | 상태 NBT (형태·빛깔·날아간 수·충전 시작), 회전 방어 사용 |
+| `entity/RingProjectileEntity` | 고리 비행: S 자 곡선, 연쇄, 휘어 귀환 |
+| `entity/RingWhipEntity` | 채찍 뻗기 → 적 끌어오기 / 블록 그래플 → 거둬들이기 |
+| `entity/RingPulseEntity` | 보이기만 하는 파동 (공중 발판·충격파·전환·반사) |
+| `logic/BandsLogic` | 서버 동작 전부, 날아간 고리 추적, 방어·충전 틱 |
+| `logic/Targets` | 맞힐 대상 판정, 금빛/푸른빛 색 |
+| `client/render/RingMesh` | 각진 단면을 돌려 만든 고리 3D 메시 + 발광 문양(색 입힘) |
+| `client/render/WornBands` | 손목 고리 (3인칭 + 1인칭 팔) |
+| `client/render/FormationRenderer` | 등 뒤 궤도, 회전 방어진, 일제 사격 진형 |
+| `client/render/RingProjectileRenderer`, `RingWhipRenderer`, `RingPulseRenderer` | 비행 고리·잔상, 채찍, 파동 |
+| `client/render/ModRenderLayers`, `Fx` | 가산 합성 레이어와 도형 |
+| `client/anim/BandsAnimations` | playerAnimator (지속 자세 1100, 동작 1200), 웅크리면 끔 |
+| `client/mixin/*` | 1인칭 맨팔 + 손목 고리, 좌클릭 연사 중 블록 캐기 막기 |
+| `tools/gen_assets.py` | 텍스처·효과음·모션 생성기 |
+| `tools/preview_rings.py` | 고리 모양 미리보기 (게임 밖 자체 렌더러) |
 
-## 확인하지 못한 것
-이 프로젝트는 작성 환경에서 Fabric/Mojang 저장소에 접속할 수 없어 **컴파일과 게임 실행을 하지 못했다.** 자바 구문 검사와 JSON 검사만 통과했다.
-처음 빌드에서 이름이 다른 메서드가 나오면 오류 줄을 알려 주면 된다. 게임 안에서 확인할 것: 손에 든 각도(바닐라 방패 표시 변환을 그대로 씀), 3인칭 모션, 리본 밝기, 효과음 크기, 밸런스.
+## 빌드
+`BUILD.bat` 또는 `./gradlew build` → `build/libs/hero_arsenal-2.0.0.jar`. GitHub 에 올리면 Actions 가 빌드해 Artifacts 에 올린다.
+
+## 생성기
+- `tools/gen_shield_assets.py`: 방패 텍스처·효과음·모션 (`--anims` 모션만)
+- `tools/gen_bands_assets.py`: 고리 텍스처·효과음·모션
+- `tools/preview_mesh.py`, `tools/preview_rings.py`: 게임 밖 모양 미리보기

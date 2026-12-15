@@ -35,12 +35,16 @@ public final class ModItems {
     public static void init() {
         Registry.register(Registries.ITEM_GROUP, GROUP, FabricItemGroup.builder()
                 .icon(() -> new ItemStack(RESONITE_SHIELD))
-                .displayName(Text.translatable("itemGroup.resonite_shield.main"))
+                .displayName(Text.translatable("itemGroup.hero_arsenal.main"))
                 .entries((context, entries) -> {
                     entries.add(RESONITE_SHIELD);
                     entries.add(RAW_RESONITE);
                     entries.add(RESONITE_INGOT);
                     entries.add(RESONITE_SHEET);
+                    entries.add(net.orbitbands.registry.ModItems.ORBIT_BANDS);
+                    entries.add(net.orbitbands.registry.ModItems.EMBERITE_DUST);
+                    entries.add(net.orbitbands.registry.ModItems.EMBERITE_INGOT);
+                    entries.add(net.orbitbands.registry.ModItems.EMBERITE_BAND);
                 })
                 .build());
     }

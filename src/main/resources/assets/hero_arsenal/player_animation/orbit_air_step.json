@@ -1,0 +1,108 @@
+{
+  "name": "orbit_air_step",
+  "author": "orbit_bands",
+  "description": "Orbit Bands motion",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 10,
+    "stopTick": 13,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": 0.35,
+          "yaw": 0,
+          "roll": 0.1
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0.35,
+          "yaw": 0,
+          "roll": -0.1
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -0.9,
+          "yaw": 0,
+          "roll": 0.55
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -0.9,
+          "yaw": 0,
+          "roll": -0.55
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": -0.12
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.1
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightArm": {
+          "pitch": 0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.0
+        }
+      }
+    ]
+  }
+}

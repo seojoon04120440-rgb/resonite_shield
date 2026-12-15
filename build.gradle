@@ -22,7 +22,7 @@ loom {
     splitEnvironmentSourceSets()
 
     mods {
-        "resonite_shield" {
+        "hero_arsenal" {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }

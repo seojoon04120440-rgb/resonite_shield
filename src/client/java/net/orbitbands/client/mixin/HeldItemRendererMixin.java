@@ -1,0 +1,37 @@
+package net.orbitbands.client.mixin;
+
+import net.minecraft.client.network.AbstractClientPlayerEntity;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.item.HeldItemRenderer;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.Arm;
+import net.minecraft.util.Hand;
+import net.orbitbands.item.OrbitBandsItem;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * 1인칭: 고리를 든 손은 아이템 대신 맨팔을 그린다 (팔 위 고리는 PlayerEntityRendererMixin 이 그림).
+ * 주 손에 고리를 들고 보조 손이 비어 있으면 보조 팔도 그려서 양손목의 고리가 다 보이게 한다.
+ */
+@Mixin(HeldItemRenderer.class)
+public abstract class HeldItemRendererMixin {
+
+    @Inject(method = "renderFirstPersonItem", at = @At("HEAD"), cancellable = true, require = 0)
+    private void orbitBands$bareArms(AbstractClientPlayerEntity player, float tickDelta, float pitch, Hand hand,
+                                     float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices,
+                                     VertexConsumerProvider vertexConsumers, int light, CallbackInfo ci) {
+        if (player.isInvisible() || player.isUsingSpyglass()) return;
+        boolean bandsHere = OrbitBandsItem.isBands(item);
+        boolean bareOffhand = hand == Hand.OFF_HAND && item.isEmpty() && OrbitBandsItem.isBands(player.getMainHandStack());
+        if (!bandsHere && !bareOffhand) return;
+        Arm arm = hand == Hand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
+        matrices.push();
+        ((HeldItemRendererInvoker) (Object) this).orbitBands$renderArmHoldingItem(matrices, vertexConsumers, light, equipProgress, swingProgress, arm);
+        matrices.pop();
+        ci.cancel();
+    }
+}

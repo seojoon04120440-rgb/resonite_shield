@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "hero_arsenal:resonite_ingot"
+    }
+  ],
+  "results": [
+    {
+      "item": "hero_arsenal:resonite_sheet"
+    }
+  ]
+}

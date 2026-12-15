@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "hero_arsenal:raw_resonite"
+  },
+  "result": "hero_arsenal:resonite_ingot",
+  "experience": 1.5,
+  "cookingtime": 150
+}
