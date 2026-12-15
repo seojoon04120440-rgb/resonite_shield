@@ -73,7 +73,7 @@ public class RingWhipEntity extends ProjectileEntity {
         BlockHitResult block = world.raycast(new RaycastContext(eye, far, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, owner));
         Vec3d end = block.getType() == HitResult.Type.MISS ? far : block.getPos();
         EntityHitResult eh = ProjectileUtil.raycast(owner, eye, end, owner.getBoundingBox().stretch(end.subtract(eye)).expand(1.0),
-                e -> e instanceof LivingEntity le && le.isAlive() && !e.isSpectator() && !Targets.isProtected(e)
+                e -> e instanceof LivingEntity le && le.isAlive() && !e.isSpectator() && !Targets.isProtected(e) && !Targets.isFriendly(e, owner)
                         && !(e instanceof PlayerEntity p && !owner.shouldDamagePlayer(p)), end.squaredDistanceTo(eye));
         Vec3d tip;
         if (eh != null) {
@@ -140,6 +140,7 @@ public class RingWhipEntity extends ProjectileEntity {
         }
         setPosition(owner.getX(), owner.getY(), owner.getZ());
         stateTicks++;
+        if (getState() == LATCHED_BLOCK) BandsLogic.grantSafeFall(owner);
         float p = getProgress();
 
         switch (getState()) {
@@ -171,6 +172,7 @@ public class RingWhipEntity extends ProjectileEntity {
                 double d = to.length();
                 if (d < BandsConfig.GRAPPLE_ARRIVE || stateTicks > BandsConfig.GRAPPLE_MAX_TICKS || owner.isSneaking()) {
                     owner.fallDistance = 0f;
+                    BandsLogic.grantSafeFall(owner);   // 공중에서 놓아도 착지할 때까지 낙하 피해 없음
                     // 도착하면 살짝 위로 튕겨 올라 벽/턱에 올라서기 쉽게
                     if (d < BandsConfig.GRAPPLE_ARRIVE) {
                         owner.setVelocity(owner.getVelocity().multiply(0.35).add(0, 0.42, 0));

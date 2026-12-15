@@ -48,6 +48,15 @@ public final class Targets {
                 || e instanceof ArmorStandEntity;
     }
 
+    /** 내 편: 내가 길들인 동물, 내가 탄 말·탈것, 내 위에 탄 것. 어떤 기술로도 맞히지 않는다. */
+    public static boolean isFriendly(Entity e, PlayerEntity owner) {
+        if (e == owner) return true;
+        if (e == owner.getVehicle() || e.getVehicle() == owner || owner.hasPassenger(e)) return true;
+        if (e instanceof TameableEntity t && t.isOwner(owner)) return true;
+        return e instanceof net.minecraft.entity.passive.AbstractHorseEntity h && h.isTame()
+                && owner.getUuid().equals(h.getOwnerUuid());
+    }
+
     /** 연쇄·방어 펄스·충격파가 노리는 적. */
     public static boolean isEnemyOf(LivingEntity e, PlayerEntity owner) {
         if (e == owner || !e.isAlive() || isProtected(e)) return false;

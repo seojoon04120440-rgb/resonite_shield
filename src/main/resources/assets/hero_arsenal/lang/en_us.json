@@ -47,7 +47,7 @@
   "tooltip.orbit_bands.tint.ember": "Ember · Flow",
   "tooltip.orbit_bands.tint.azure": "Azure · Storm",
   "tooltip.orbit_bands.rings": "Rings left %s / %s",
-  "tooltip.orbit_bands.ctrl.air": "Jump in mid-air: air step (3 per jump)",
+  "tooltip.orbit_bands.ctrl.air": "Jump in midair: air step (3 times before landing, no fall damage on that landing)",
   "tooltip.orbit_bands.ctrl.form": "Z: worn ↔ orbiting",
   "tooltip.orbit_bands.ctrl.tint": "J: Ember Flow / Azure Storm (changes your skills)",
   "message.orbit_bands.form.orbit": "Rings lift into orbit",

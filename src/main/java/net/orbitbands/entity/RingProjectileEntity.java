@@ -228,6 +228,7 @@ public class RingProjectileEntity extends ProjectileEntity {
         if (owner instanceof PlayerEntity p) {
             if (entity instanceof PlayerEntity other && !p.shouldDamagePlayer(other)) return false;
             if (entity instanceof TameableEntity t && t.isOwner(p)) return false;
+            if (Targets.isFriendly(entity, p)) return false;
         }
         return super.canHit(entity);
     }

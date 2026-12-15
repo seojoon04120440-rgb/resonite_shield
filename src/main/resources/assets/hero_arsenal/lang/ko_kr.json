@@ -47,7 +47,7 @@
   "tooltip.orbit_bands.tint.ember": "금빛 · 유수",
   "tooltip.orbit_bands.tint.azure": "푸른빛 · 뇌광",
   "tooltip.orbit_bands.rings": "남은 고리 %s / %s",
-  "tooltip.orbit_bands.ctrl.air": "공중에서 점프: 공중 발판 (착지 전까지 3번)",
+  "tooltip.orbit_bands.ctrl.air": "공중에서 점프: 공중 발판 (착지 전까지 3번, 쓰고 나면 착지할 때 낙하 피해 없음)",
   "tooltip.orbit_bands.ctrl.form": "Z: 손목 착용 ↔ 공중 부유",
   "tooltip.orbit_bands.ctrl.tint": "J: 금빛(유수) ↔ 푸른빛(뇌광), 스킬도 함께 바뀜",
   "message.orbit_bands.form.orbit": "고리를 띄워 등 뒤 궤도로",

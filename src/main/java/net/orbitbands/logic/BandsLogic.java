@@ -78,6 +78,18 @@ public final class BandsLogic {
     private static final Map<UUID, long[]> SLAM = new HashMap<>();
     /** 착지 직후 낙하 피해를 없애는 기한. */
     private static final Map<UUID, Long> NO_FALL_UNTIL = new HashMap<>();
+    /**
+     * 공중 발판·뇌격 강하·그래플을 쓴 뒤 "다음 착지까지" 낙하 피해 없음. 값은 등록한 시각.
+     * 쓰자마자(아직 땅을 떠나기 전) 지워지지 않게 5틱 유예를 둔다. 착지 판정(낙하 피해 계산)은 이동 패킷 처리 중에
+     * 일어나고 지우는 건 틱 끝이라, 착지하는 그 순간에는 아직 등록되어 있다.
+     */
+    private static final Map<UUID, Long> SAFE_FALL = new HashMap<>();
+    private static final Set<UUID> DOME_UP = new HashSet<>();
+
+    /** 다음 착지까지 낙하 피해를 없앤다 (그래플 등에서도 부름). */
+    public static void grantSafeFall(PlayerEntity p) {
+        SAFE_FALL.put(p.getUuid(), p.getWorld().getTime());
+    }
 
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(BandsLogic::tick);
@@ -89,6 +101,8 @@ public final class BandsLogic {
             AIR_STEPS.remove(id);
             SLAM.remove(id);
             NO_FALL_UNTIL.remove(id);
+            SAFE_FALL.remove(id);
+            DOME_UP.remove(id);
         });
     }
 
@@ -140,7 +154,7 @@ public final class BandsLogic {
     /** 뇌격 강하 중이거나 막 착지했으면 낙하 피해가 없다 (믹스인에서 호출). */
     public static boolean ignoresFall(LivingEntity e) {
         if (!(e instanceof PlayerEntity p)) return false;
-        if (SLAM.containsKey(p.getUuid())) return true;
+        if (SLAM.containsKey(p.getUuid()) || SAFE_FALL.containsKey(p.getUuid())) return true;
         Long until = NO_FALL_UNTIL.get(p.getUuid());
         return until != null && p.getWorld().getTime() <= until;
     }
@@ -276,7 +290,7 @@ public final class BandsLogic {
     }
 
     private static void airStep(ServerPlayerEntity p, ItemStack stack) {
-        if (p.isOnGround() || p.isTouchingWater() || p.getAbilities().flying || p.hasVehicle() || p.isFallFlying()) return;
+        if (p.isOnGround() || p.isTouchingWater() || p.getAbilities().flying || p.hasVehicle() || p.isFallFlying() || isSlamming(p)) return;
         int used = AIR_STEPS.getOrDefault(p.getUuid(), 0);
         if (used >= BandsConfig.AIR_STEPS) return;
         AIR_STEPS.put(p.getUuid(), used + 1);
@@ -288,6 +302,7 @@ public final class BandsLogic {
         p.setVelocity(v.x * 0.6 + flat.x * BandsConfig.AIR_STEP_FORWARD, BandsConfig.AIR_STEP_UP, v.z * 0.6 + flat.z * BandsConfig.AIR_STEP_FORWARD);
         p.velocityModified = true;
         p.fallDistance = 0f;
+        grantSafeFall(p);   // 공중 발판을 쓴 뒤에는 착지할 때까지 낙하 피해 없음
 
         ServerWorld world = p.getServerWorld();
         int tint = OrbitBandsItem.getTint(stack);
@@ -330,7 +345,7 @@ public final class BandsLogic {
         if (block.getType() != HitResult.Type.MISS) end = block.getPos();
         EntityHitResult eh = ProjectileUtil.raycast(p, eye, end, p.getBoundingBox().stretch(end.subtract(eye)).expand(1.0),
                 e -> e instanceof LivingEntity le && le.isAlive() && !e.isSpectator() && !Targets.isProtected(e)
-                        && !(e instanceof PlayerEntity o && !p.shouldDamagePlayer(o)), end.squaredDistanceTo(eye));
+                        && !Targets.isFriendly(e, p) && !(e instanceof PlayerEntity o && !p.shouldDamagePlayer(o)), end.squaredDistanceTo(eye));
         if (eh == null) return false;
         Long last = LAST_PUNCH.get(p.getUuid());
         if (last != null && now - last < BandsConfig.PUNCH_INTERVAL && now >= last) return true; // 주먹 쿨 중엔 사출도 안 함
@@ -377,7 +392,13 @@ public final class BandsLogic {
     private static void startSlam(ServerPlayerEntity p, ItemStack stack) {
         ServerWorld world = p.getServerWorld();
         long now = world.getTime();
-        if (isCharging(p) || isSlamming(p)) return;
+        long[] st = SLAM.get(p.getUuid());
+        if (st != null) {
+            // 도약 중에 한 번 더 누르면 바로 내리꽂는다
+            if (st[0] == OrbitBandsItem.SLAM_LEAP && now - st[1] >= 2) beginDive(p, stack, now);
+            return;
+        }
+        if (isCharging(p)) return;
         if (p.getAbilities().flying || p.hasVehicle() || p.isFallFlying() || p.isTouchingWater()) return;
         Long ready = SLAM_READY.get(p.getUuid());
         if (ready != null && now < ready) {
@@ -385,6 +406,7 @@ public final class BandsLogic {
             return;
         }
         SLAM_READY.put(p.getUuid(), now + BandsConfig.SLAM_COOLDOWN);
+        grantSafeFall(p);
         if (p.isOnGround()) {
             Vec3d look = p.getRotationVec(1.0f);
             Vec3d flat = new Vec3d(look.x, 0, look.z);
@@ -420,7 +442,7 @@ public final class BandsLogic {
         long t = now - st[1];
         p.fallDistance = 0f;
         if (st[0] == OrbitBandsItem.SLAM_LEAP) {
-            if (t >= 3 && p.isOnGround()) {          // 천장에 막혀 바로 내려왔다
+            if (t >= 6 && p.isOnGround()) {          // 천장에 막혀 바로 내려왔다 (클라이언트가 뜰 시간을 준다)
                 slamImpact(p, stack, 0.6f);
             } else if (t >= BandsConfig.SLAM_LEAP_TICKS || (t >= 4 && p.getVelocity().y < 0.05)) {
                 beginDive(p, stack, now);
@@ -452,7 +474,7 @@ public final class BandsLogic {
         double radius = BandsConfig.SLAM_RADIUS * (0.6 + 0.4 * power);
 
         for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, p.getBoundingBox().expand(radius, 3.0, radius),
-                le -> le != p && le.isAlive() && !Targets.isProtected(le))) {
+                le -> le != p && le.isAlive() && !Targets.isProtected(le) && !Targets.isFriendly(le, p))) {
             Vec3d to = e.getPos().subtract(c);
             double d = Math.sqrt(to.x * to.x + to.z * to.z);
             if (d > radius) continue;
@@ -501,8 +523,7 @@ public final class BandsLogic {
         Vec3d center = p.getPos();
         long now = world.getTime();
         double r = BandsConfig.DOME_RADIUS;
-        int used = p.getItemUseTime();
-        if (used == 1) {
+        if (DOME_UP.add(p.getUuid())) {
             world.playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.DOME, SoundCategory.PLAYERS, 1.0f, 1.0f);
             world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, p.getX(), p.getY() + 0.2, p.getZ(), 30, r * 0.5, 0.1, r * 0.5, 0.3);
         }
@@ -590,7 +611,14 @@ public final class BandsLogic {
 
     private static void tick(MinecraftServer server) {
         for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
-            if (p.isOnGround() || p.isTouchingWater() || p.isClimbing()) AIR_STEPS.remove(p.getUuid());
+            if (p.isOnGround() || p.isTouchingWater() || p.isClimbing()) {
+                AIR_STEPS.remove(p.getUuid());
+                Long since = SAFE_FALL.get(p.getUuid());
+                if (since != null && p.getWorld().getTime() - since >= 5 && !SLAM.containsKey(p.getUuid())) {
+                    SAFE_FALL.remove(p.getUuid());
+                }
+            }
+            if (!OrbitBandsItem.isGuarding(p)) DOME_UP.remove(p.getUuid());
 
             ItemStack stack = OrbitBandsItem.held(p);
             Long chargeStart = CHARGING.get(p.getUuid());
@@ -605,6 +633,7 @@ public final class BandsLogic {
             if (slam != null) {
                 if (stack.isEmpty() || !p.isAlive() || p.hasVehicle()) {
                     SLAM.remove(p.getUuid());
+                    grantSafeFall(p);
                     if (!stack.isEmpty()) OrbitBandsItem.setSlam(stack, OrbitBandsItem.SLAM_NONE);
                 } else {
                     tickSlam(p, stack, slam);

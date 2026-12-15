@@ -139,7 +139,7 @@ public class RingLashEntity extends ProjectileEntity {
         for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class,
                 owner.getBoundingBox().expand(BandsConfig.LASH_RANGE + 1.0), le -> le != owner && le.isAlive())) {
             if (hit.contains(e.getId())) continue;
-            if (Targets.isProtected(e)) continue;
+            if (Targets.isProtected(e) || Targets.isFriendly(e, owner)) continue;
             if (e instanceof PlayerEntity pl && (!owner.shouldDamagePlayer(pl) || pl.isSpectator())) continue;
             Vec3d c = e.getBoundingBox().getCenter();
             double d = distToSegment(c, origin, end);
