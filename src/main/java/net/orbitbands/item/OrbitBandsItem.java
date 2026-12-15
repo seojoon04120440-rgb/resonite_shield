@@ -27,6 +27,7 @@ import java.util.List;
  *  - Tint  : 0 금빛(주황/금색), 1 푸른빛(각성)
  *  - Out   : 지금 날아가 있는 고리 수 (서버가 실제 엔티티 수로 계속 맞춘다)
  *  - ChargeStart : 일제 사격 충전을 시작한 월드 시간 (0 이면 충전 중 아님)
+ *  - Slam  : 뇌격 강하 단계 (0 없음, 1 도약, 2 내리꽂기) — 다른 사람 화면의 연출용
  * 고리 엔티티는 아이템을 들고 가지 않으므로 복제·분실이 생기지 않는다.
  */
 public class OrbitBandsItem extends Item {
@@ -34,6 +35,8 @@ public class OrbitBandsItem extends Item {
     public static final String NBT_TINT = "Tint";
     public static final String NBT_OUT = "Out";
     public static final String NBT_CHARGE = "ChargeStart";
+    public static final String NBT_SLAM = "Slam";
+    public static final int SLAM_NONE = 0, SLAM_LEAP = 1, SLAM_DIVE = 2;
 
     public static final int FORM_WORN = 0, FORM_ORBIT = 1;
     public static final int TINT_EMBER = 0, TINT_AZURE = 1;
@@ -69,6 +72,9 @@ public class OrbitBandsItem extends Item {
     public static int getOut(ItemStack s) { return Math.max(0, Math.min(BandsConfig.RING_COUNT, getInt(s, NBT_OUT))); }
     public static void setOut(ItemStack s, int v) { setInt(s, NBT_OUT, Math.max(0, Math.min(BandsConfig.RING_COUNT, v))); }
     public static int available(ItemStack s) { return BandsConfig.RING_COUNT - getOut(s); }
+    public static int getSlam(ItemStack s) { return getInt(s, NBT_SLAM); }
+    public static void setSlam(ItemStack s, int v) { setInt(s, NBT_SLAM, v); }
+    public static boolean isAzure(ItemStack s) { return getTint(s) == TINT_AZURE; }
 
     public static long getChargeStart(ItemStack s) {
         NbtCompound n = s.getNbt();
@@ -150,6 +156,7 @@ public class OrbitBandsItem extends Item {
         int out = BandsLogic.ringsOut(player);
         if (getOut(stack) != out) setOut(stack, out);
         if (getChargeStart(stack) != 0L && !BandsLogic.isCharging(player)) setChargeStart(stack, 0L);
+        if (getSlam(stack) != SLAM_NONE && !BandsLogic.isSlamming(player)) setSlam(stack, SLAM_NONE);
     }
 
     // ───────────────────────── 툴팁 ─────────────────────────
@@ -161,7 +168,13 @@ public class OrbitBandsItem extends Item {
                 .append(Text.translatable(getTint(stack) == TINT_AZURE ? "tooltip.orbit_bands.tint.azure" : "tooltip.orbit_bands.tint.ember"))
                 .formatted(getTint(stack) == TINT_AZURE ? Formatting.AQUA : Formatting.GOLD));
         tooltip.add(Text.translatable("tooltip.orbit_bands.rings", available(stack), BandsConfig.RING_COUNT).formatted(Formatting.GRAY));
-        for (String k : new String[]{"fire", "guard", "volley", "whip", "air", "form", "tint"}) {
+        boolean azure = getTint(stack) == TINT_AZURE;
+        String set = azure ? "azure" : "ember";
+        tooltip.add(Text.translatable("tooltip.orbit_bands.set." + set).formatted(azure ? Formatting.AQUA : Formatting.GOLD));
+        for (String k : new String[]{"fire", "guard", "volley", "whip"}) {
+            tooltip.add(Text.translatable("tooltip.orbit_bands.ctrl." + set + "." + k).formatted(Formatting.DARK_GRAY));
+        }
+        for (String k : new String[]{"air", "form", "tint"}) {
             tooltip.add(Text.translatable("tooltip.orbit_bands.ctrl." + k).formatted(Formatting.DARK_GRAY));
         }
     }

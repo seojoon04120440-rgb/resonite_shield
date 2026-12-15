@@ -1,0 +1,133 @@
+{
+  "name": "orbit_slam",
+  "author": "orbit_bands",
+  "description": "Orbit Bands motion",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 18,
+    "stopTick": 21,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "LINEAR",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -2.9,
+          "yaw": 0.1,
+          "roll": 0.2
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "LINEAR",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -2.9,
+          "yaw": -0.1,
+          "roll": -0.2
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "LINEAR",
+        "turn": 0,
+        "torso": {
+          "pitch": -0.08,
+          "yaw": 0.0
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINCUBIC",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -0.75,
+          "yaw": 0.12,
+          "roll": 0.1
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINCUBIC",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -0.75,
+          "yaw": -0.12,
+          "roll": -0.1
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINCUBIC",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.14
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINCUBIC",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": -0.12
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINCUBIC",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.12
+        }
+      },
+      {
+        "tick": 18,
+        "easing": "LINEAR",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -0.8,
+          "yaw": 0.12,
+          "roll": 0.1
+        }
+      },
+      {
+        "tick": 18,
+        "easing": "LINEAR",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -0.8,
+          "yaw": -0.12,
+          "roll": -0.1
+        }
+      },
+      {
+        "tick": 18,
+        "easing": "LINEAR",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.14
+        }
+      },
+      {
+        "tick": 18,
+        "easing": "LINEAR",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": -0.12
+        }
+      },
+      {
+        "tick": 18,
+        "easing": "LINEAR",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.12
+        }
+      }
+    ]
+  }
+}

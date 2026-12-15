@@ -78,7 +78,7 @@ public final class BandsAnimations {
         if (!stack.isEmpty() && !p.isInSneakingPose()) {
             if (grappling) want = "grapple";
             else if (FormationRenderer.isCharging(p, stack)) want = "charge";
-            else if (OrbitBandsItem.isGuarding(p)) want = "guard";
+            else if (OrbitBandsItem.isGuarding(p)) want = OrbitBandsItem.isAzure(stack) ? "dome" : "guard";
         }
         if (p.isInSneakingPose()) {
             ModifierLayer<IAnimation> action = layer(p, ACTION_LAYER);
@@ -110,11 +110,18 @@ public final class BandsAnimations {
             case ModPackets.ANIM_VOLLEY -> "volley";
             case ModPackets.ANIM_FORM -> "form";
             case ModPackets.ANIM_TINT -> "tint";
+            case ModPackets.ANIM_LASH -> "lash";
+            case ModPackets.ANIM_LASH_BACK -> "lash_back";
+            case ModPackets.ANIM_LEAP -> "leap";
+            case ModPackets.ANIM_SLAM -> "slam";
+            case ModPackets.ANIM_SLAM_LAND -> "slam_land";
+            case ModPackets.ANIM_PUNCH_RIGHT -> "punch_r";
+            case ModPackets.ANIM_PUNCH_LEFT -> "punch_l";
             default -> null;
         };
         if (name == null) return;
         if (p.isInSneakingPose()) {
-            boolean leftArm = animation == ModPackets.ANIM_FIRE_LEFT;
+            boolean leftArm = animation == ModPackets.ANIM_FIRE_LEFT || animation == ModPackets.ANIM_PUNCH_LEFT;
             Hand hand = leftArm == (p.getMainArm() == Arm.LEFT) ? Hand.MAIN_HAND : Hand.OFF_HAND;
             p.swingHand(hand, false);
             return;

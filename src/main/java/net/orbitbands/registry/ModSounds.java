@@ -25,6 +25,11 @@ public final class ModSounds {
     public static final SoundEvent VOLLEY_CHARGE = register("volley.charge");
     public static final SoundEvent VOLLEY_FIRE = register("volley.fire");
     public static final SoundEvent SHOCKWAVE = register("shockwave");
+    // 푸른빛 (뇌광)
+    public static final SoundEvent LASH = register("lash");
+    public static final SoundEvent DOME = register("dome");
+    public static final SoundEvent SLAM = register("slam");
+    public static final SoundEvent PUNCH = register("punch");
 
     private static SoundEvent register(String name) {
         Identifier id = OrbitBandsMod.id(name);

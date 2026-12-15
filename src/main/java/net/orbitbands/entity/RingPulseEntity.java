@@ -18,10 +18,12 @@ import net.orbitbands.registry.ModEntities;
  *  - SHOCKWAVE : 일제 사격 충격파. 시선 방향으로 커지는 거대한 고리
  *  - SWITCH    : 형태/색 전환. 몸 둘레로 퍼지는 고리
  *  - DEFLECT   : 방어로 튕겨낸 자리의 작은 고리
+ *  - SLAM      : 뇌격 강하 착지. 땅을 따라 퍼지는 번개 고리 + 사방으로 갈라지는 번개 줄기
+ *  - PUNCH     : 고리 주먹. 주먹 앞으로 고리 세 겹이 겹쳐 터져 나감
  * 방향은 yaw/pitch (고리의 축 방향).
  */
 public class RingPulseEntity extends Entity {
-    public static final byte STEP = 0, SHOCKWAVE = 1, SWITCH = 2, DEFLECT = 3;
+    public static final byte STEP = 0, SHOCKWAVE = 1, SWITCH = 2, DEFLECT = 3, SLAM = 4, PUNCH = 5;
 
     private static final TrackedData<Byte> KIND = DataTracker.registerData(RingPulseEntity.class, TrackedDataHandlerRegistry.BYTE);
     private static final TrackedData<Byte> TINT = DataTracker.registerData(RingPulseEntity.class, TrackedDataHandlerRegistry.BYTE);
@@ -66,6 +68,8 @@ public class RingPulseEntity extends Entity {
             case SHOCKWAVE -> 14;
             case SWITCH -> 12;
             case DEFLECT -> 8;
+            case SLAM -> 18;
+            case PUNCH -> 9;
             default -> 12;
         };
     }

@@ -40,13 +40,13 @@ import java.util.Set;
 
 /**
  * 조작 (기본 키, 설정 → 조작 → 궤도 고리 에서 변경):
- *  좌클릭      : 고리 사출 (꾹 누르면 좌우 번갈아 연사)
- *  우클릭 꾹   : 회전 방어 (투사체 반사, 근접 펄스)
- *  방어 중 좌클릭 / N : 십환 일제 사격 (1초 충전 → 사격 + 충격파)
- *  V          : 에너지 채찍 (적 = 끌어오기, 블록 = 그래플). 그래플 중 다시 V 또는 웅크리기 = 놓기
+ *  J          : 금빛(유수) ↔ 푸른빛(뇌광). 빛깔마다 스킬이 바뀐다
+ *  좌클릭      : 고리 사출 (꾹 누르면 좌우 번갈아 연사). 푸른빛은 코앞의 적에게 고리 주먹
+ *  우클릭 꾹   : 금빛 = 앞쪽 회전 방어 / 푸른빛 = 사방 번개 돔
+ *  방어 중 좌클릭 / N : 금빛 = 십환 일제 사격 / 푸른빛 = 뇌격 강하
+ *  V          : 금빛 = 흐르는 채찍 (적 = 끌어오기, 블록 = 그래플) / 푸른빛 = 번개 사슬 휩쓸기
  *  공중에서 점프 : 공중 발판 (착지 전까지 3번)
  *  Z          : 손목 착용 ↔ 공중 부유
- *  B          : 금빛 ↔ 푸른빛
  * 이 모드팩의 레조나이트 방패(R, G, H)와 겹치지 않는 키를 골랐다 (같은 키를 두 모드가 쓰면 한쪽만 동작).
  */
 public class OrbitBandsClient implements ClientModInitializer {
@@ -60,6 +60,7 @@ public class OrbitBandsClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.RING, RingProjectileRenderer::new);
         EntityRendererRegistry.register(ModEntities.WHIP, RingWhipRenderer::new);
         EntityRendererRegistry.register(ModEntities.PULSE, RingPulseRenderer::new);
+        EntityRendererRegistry.register(ModEntities.LASH, net.orbitbands.client.render.RingLashRenderer::new);
         BuiltinItemRendererRegistry.INSTANCE.register(ModItems.ORBIT_BANDS, new BandsItemRenderer());
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
             if (renderer instanceof PlayerEntityRenderer pr) helper.register(new WornBands(pr));
@@ -71,7 +72,8 @@ public class OrbitBandsClient implements ClientModInitializer {
         whipKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.orbit_bands.whip", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, cat));
         volleyKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.orbit_bands.volley", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_N, cat));
         formKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.orbit_bands.form", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_Z, cat));
-        tintKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.orbit_bands.tint", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_B, cat));
+        // 2.1.0: 빛깔 = 스킬 세트 전환. 예전 B 설정이 남지 않도록 키 이름을 바꿨다.
+        tintKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.orbit_bands.stance", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_J, cat));
 
         BandsAnimations.init();
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.S2C_ANIMATION, (client, handler, buf, sender) -> {
@@ -149,16 +151,23 @@ public class OrbitBandsClient implements ClientModInitializer {
         for (Entity e : client.world.getEntities()) {
             if (e instanceof RingWhipEntity w && w.isGrappling() && w.getOwner() != null) GRAPPLING.add(w.getOwner().getId());
         }
+        Set<Integer> alive = new HashSet<>();
         for (AbstractClientPlayerEntity pl : client.world.getPlayers()) {
             BandsAnimations.updateLoop(pl, GRAPPLING.contains(pl.getId()));
+            net.orbitbands.client.render.Trails.tick(pl);
+            alive.add(pl.getId());
         }
+        net.orbitbands.client.render.Trails.prune(alive);
     }
 
     private static void onLocalAction(AbstractClientPlayerEntity p, int anim) {
         if (anim == ModPackets.ANIM_VOLLEY) BandsHud.onVolley();
+        if (anim == ModPackets.ANIM_LEAP || anim == ModPackets.ANIM_SLAM) BandsHud.onSlam();
         // 1인칭 주먹: 사출한 팔을 휘두른다 (이 클라이언트에서만)
-        if (anim == ModPackets.ANIM_FIRE_RIGHT || anim == ModPackets.ANIM_FIRE_LEFT || anim == ModPackets.ANIM_WHIP) {
-            boolean leftArm = anim == ModPackets.ANIM_FIRE_LEFT;
+        if (anim == ModPackets.ANIM_FIRE_RIGHT || anim == ModPackets.ANIM_FIRE_LEFT || anim == ModPackets.ANIM_WHIP
+                || anim == ModPackets.ANIM_PUNCH_RIGHT || anim == ModPackets.ANIM_PUNCH_LEFT
+                || anim == ModPackets.ANIM_LASH || anim == ModPackets.ANIM_LASH_BACK) {
+            boolean leftArm = anim == ModPackets.ANIM_FIRE_LEFT || anim == ModPackets.ANIM_PUNCH_LEFT;
             boolean mainIsLeft = p.getMainArm() == net.minecraft.util.Arm.LEFT;
             p.swingHand(leftArm == mainIsLeft ? net.minecraft.util.Hand.MAIN_HAND : net.minecraft.util.Hand.OFF_HAND, false);
         }

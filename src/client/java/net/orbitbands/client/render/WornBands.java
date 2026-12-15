@@ -48,6 +48,50 @@ public class WornBands extends FeatureRenderer<AbstractClientPlayerEntity, Playe
         return !FormationRenderer.isCharging(p, stack);              // 일제 사격 진형으로 나가 있다
     }
 
+    /**
+     * 팔에 감긴 고리 사이의 기운 (영상 클로즈업처럼).
+     *  - 푸른빛: 고리와 고리 사이를 번개가 잇고, 바깥으로 가는 번개 가지가 튄다 (2틱마다 모양 바뀜)
+     *  - 금빛: 고리 가장자리에서 불씨 같은 가는 빛이 피어올랐다 꺼진다
+     * 좌표는 팔 모델 좌표 (블록 단위, +Y 가 손 쪽).
+     */
+    private static void crackle(MatrixStack matrices, VertexConsumerProvider vcp, AbstractClientPlayerEntity player, int n,
+                                float cx, float radius, int tint, float time, boolean leftArm) {
+        float[] core = Targets.core(tint), edge = Targets.edge(tint);
+        net.minecraft.client.render.VertexConsumer vc = vcp.getBuffer(ModRenderLayers.ENERGY_RIBBON);
+        org.joml.Matrix4f mat = matrices.peek().getPositionMatrix();
+        long seed = (long) (time / 2) * 97L + player.getId() * 13L + (leftArm ? 5 : 0);
+        java.util.Random r = new java.util.Random(seed);
+        double rad = radius * 1.05;
+        if (tint == OrbitBandsItem.TINT_AZURE) {
+            for (int i = 0; i < n - 1; i++) {
+                double a0 = r.nextDouble() * Math.PI * 2, a1 = a0 + (r.nextDouble() - 0.5) * 2.0;
+                net.minecraft.util.math.Vec3d p0 = new net.minecraft.util.math.Vec3d(cx + Math.cos(a0) * rad, SLOTS_Y[i] / 16f, Math.sin(a0) * rad);
+                net.minecraft.util.math.Vec3d p1 = new net.minecraft.util.math.Vec3d(cx + Math.cos(a1) * rad, SLOTS_Y[i + 1] / 16f, Math.sin(a1) * rad);
+                Fx.lightning(vc, mat, p0, p1, null, 0.03, 0.006, Fx.WHITE_HOT, edge, 0.95f, seed + i, 3);
+            }
+            int branches = 1 + r.nextInt(3);
+            for (int k = 0; k < branches && n > 0; k++) {
+                int i = r.nextInt(n);
+                double a = r.nextDouble() * Math.PI * 2;
+                net.minecraft.util.math.Vec3d p0 = new net.minecraft.util.math.Vec3d(cx + Math.cos(a) * rad, SLOTS_Y[i] / 16f, Math.sin(a) * rad);
+                double out = 0.12 + r.nextDouble() * 0.22;
+                net.minecraft.util.math.Vec3d p1 = p0.add(Math.cos(a) * out, (r.nextDouble() - 0.3) * 0.25, Math.sin(a) * out);
+                Fx.lightning(vc, mat, p0, p1, null, 0.04, 0.005, Fx.WHITE_HOT, edge, 0.85f, seed * 3 + k, 3);
+            }
+        } else {
+            for (int k = 0; k < 3 && n > 0; k++) {
+                int i = r.nextInt(n);
+                double a = r.nextDouble() * Math.PI * 2;
+                float life = (float) ((time * 0.25 + k * 0.33) % 1.0);
+                net.minecraft.util.math.Vec3d p0 = new net.minecraft.util.math.Vec3d(cx + Math.cos(a) * rad, SLOTS_Y[i] / 16f, Math.sin(a) * rad);
+                // 팔 좌표에서 -Y 가 어깨 쪽 → 어깨 쪽 + 바깥으로 피어오름
+                net.minecraft.util.math.Vec3d p1 = p0.add(Math.cos(a) * 0.08, -0.1 - 0.12 * life, Math.sin(a) * 0.08);
+                Fx.crossStrip(vc, mat, p0, p1, 0.02, edge, 0.7f * (1f - life), 0f);
+                Fx.crossStrip(vc, mat, p0, p1, 0.007, core, 0.9f * (1f - life), 0f);
+            }
+        }
+    }
+
     public static void renderOnArm(MatrixStack matrices, VertexConsumerProvider vcp, int light,
                                    AbstractClientPlayerEntity player, ModelPart arm, boolean leftArm) {
         if (player.isInvisible()) return;
@@ -78,6 +122,7 @@ public class WornBands extends FeatureRenderer<AbstractClientPlayerEntity, Playe
             RingMesh.render(matrices, vcp, light, rgb, pulse, 24);
             matrices.pop();
         }
+        crackle(matrices, vcp, player, n, cx / 16f, radiusPx / 16f, tint, time, leftArm);
         matrices.pop();
     }
 }

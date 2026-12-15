@@ -15,11 +15,19 @@ import net.orbitbands.logic.Targets;
 public final class BandsHud {
     private BandsHud() {}
 
-    private static long volleyReadyAt;
+    private static long volleyReadyAt, slamReadyAt;
 
     public static void onVolley() {
         MinecraftClient c = MinecraftClient.getInstance();
         if (c.world != null) volleyReadyAt = c.world.getTime() + BandsConfig.VOLLEY_COOLDOWN;
+    }
+
+    public static void onSlam() {
+        MinecraftClient c = MinecraftClient.getInstance();
+        if (c.world == null) return;
+        long now = c.world.getTime();
+        // 도약(LEAP) 뒤에 내리꽂기(SLAM)가 이어 와도 재사용 시간은 처음 한 번만 잡는다
+        if (now >= slamReadyAt - BandsConfig.SLAM_COOLDOWN + 40 || now >= slamReadyAt) slamReadyAt = now + BandsConfig.SLAM_COOLDOWN;
     }
 
     public static void render(DrawContext draw, float tickDelta) {
@@ -50,13 +58,17 @@ public final class BandsHud {
             draw.fill(x + 4, y0 + 1, x + 5, y0 + 4, ring);
             if (on) draw.fill(x + 2, y0 + 2, x + 3, y0 + 3, 0x80FFFFFF);
         }
+        boolean azure = OrbitBandsItem.isAzure(stack);
         Text label = Text.translatable(OrbitBandsItem.getForm(stack) == OrbitBandsItem.FORM_ORBIT
-                ? "hud.orbit_bands.orbit" : "hud.orbit_bands.worn");
+                ? "hud.orbit_bands.orbit" : "hud.orbit_bands.worn")
+                .append(" · ").append(Text.translatable(azure ? "hud.orbit_bands.azure" : "hud.orbit_bands.ember"));
         draw.drawTextWithShadow(client.textRenderer, label, x0, y0 - 11, color & 0xFFFFFF);
 
         long now = client.world.getTime();
-        if (now < volleyReadyAt) {
-            float f = (volleyReadyAt - now) / (float) BandsConfig.VOLLEY_COOLDOWN;
+        long readyAt = azure ? slamReadyAt : volleyReadyAt;
+        int cooldown = azure ? BandsConfig.SLAM_COOLDOWN : BandsConfig.VOLLEY_COOLDOWN;
+        if (now < readyAt) {
+            float f = (readyAt - now) / (float) cooldown;
             draw.fill(x0, y0 + 7, x0 + width - 2, y0 + 8, 0x60FFFFFF);
             draw.fill(x0, y0 + 7, x0 + (int) ((width - 2) * (1 - f)), y0 + 8, color);
         }

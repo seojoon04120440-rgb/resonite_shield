@@ -50,8 +50,10 @@ public class RingWhipRenderer extends EntityRenderer<RingWhipEntity> {
         Vec3d[] b = Fx.basis(dir);
         float time = e.age + td;
         boolean taut = e.getState() == RingWhipEntity.LATCHED_BLOCK || e.getState() == RingWhipEntity.LATCHED_ENTITY;
-        double amp = taut ? 0.05 : 0.45 * (1.0 - prog) + 0.08;
         int tint = e.getTint();
+        // 금빛 채찍은 물결처럼 크게 너울대며 흐르고, 팽팽해져도 살짝 일렁인다
+        boolean ember = tint != net.orbitbands.item.OrbitBandsItem.TINT_AZURE;
+        double amp = taut ? (ember ? 0.12 : 0.05) : (ember ? 0.75 : 0.45) * (1.0 - prog) + (ember ? 0.18 : 0.08);
         float[] core = Targets.core(tint), edge = Targets.edge(tint);
 
         // 체인 경로 (물결)
@@ -71,6 +73,7 @@ public class RingWhipRenderer extends EntityRenderer<RingWhipEntity> {
             Vec3d a = pts[i].subtract(origin), c = pts[i + 1].subtract(origin);
             Fx.strip(vc, mat, a, c, camRel, 0.11, core, 0.55f, 0.55f);
             Fx.strip(vc, mat, a, c, camRel, 0.04, edge, 0.85f, 0.85f);
+            if (ember) Fx.strip(vc, mat, a, c, camRel, 0.32, core, 0.18f, 0.18f);   // 불꽃 같은 넓은 번짐
         }
         Fx.glowBall(vc, mat, end.subtract(origin), camRel, 0.22, edge, 0.7f);
 

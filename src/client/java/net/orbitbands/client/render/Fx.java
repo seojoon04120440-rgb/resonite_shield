@@ -56,6 +56,57 @@ public final class Fx {
         annulus(vc, m, c, view.normalize(), r, r, rgb, a, 0f, 10, 0);
     }
 
+    /** 카메라를 모르는 곳(팔 좌표 등)에서 쓰는 십자 띠: 서로 수직인 두 장을 겹쳐 어느 쪽에서 봐도 보인다. */
+    public static void crossStrip(VertexConsumer vc, Matrix4f m, Vec3d a, Vec3d b, double hw, float[] rgb, float aA, float aB) {
+        Vec3d dir = b.subtract(a);
+        if (dir.lengthSquared() < 1.0E-10) return;
+        Vec3d[] bs = basis(dir);
+        for (Vec3d side0 : bs) {
+            Vec3d side = side0.multiply(hw);
+            v(vc, m, a.subtract(side), rgb, 0f); v(vc, m, a, rgb, aA); v(vc, m, b, rgb, aB); v(vc, m, b.subtract(side), rgb, 0f);
+            v(vc, m, a, rgb, aA); v(vc, m, a.add(side), rgb, 0f); v(vc, m, b.add(side), rgb, 0f); v(vc, m, b, rgb, aB);
+        }
+    }
+
+    /**
+     * a→b 번개 줄기 (지그재그). seed 가 같으면 같은 모양 → 몇 틱마다 seed 를 바꿔 지직거리게 한다.
+     * cam 이 null 이면 십자 띠로 그린다. 가는 곁가지도 한두 개 친다.
+     */
+    public static void lightning(VertexConsumer vc, Matrix4f m, Vec3d a, Vec3d b, Vec3d cam, double jitter, double hw,
+                                 float[] core, float[] glow, float alpha, long seed, int segs) {
+        java.util.Random r = new java.util.Random(seed * 341873128712L + 132897987541L);
+        Vec3d d = b.subtract(a);
+        double len = d.length();
+        if (len < 1.0E-4 || segs < 1) return;
+        Vec3d[] bs = basis(d);
+        Vec3d prev = a;
+        for (int i = 1; i <= segs; i++) {
+            double f = i / (double) segs;
+            Vec3d p = a.add(d.multiply(f));
+            if (i < segs) {
+                double j = jitter * Math.sin(f * Math.PI);
+                p = p.add(bs[0].multiply((r.nextDouble() - 0.5) * 2 * j)).add(bs[1].multiply((r.nextDouble() - 0.5) * 2 * j));
+            }
+            if (cam != null) {
+                strip(vc, m, prev, p, cam, hw * 3.2, glow, alpha * 0.35f, alpha * 0.35f);
+                strip(vc, m, prev, p, cam, hw, core, alpha, alpha);
+            } else {
+                crossStrip(vc, m, prev, p, hw * 3.2, glow, alpha * 0.35f, alpha * 0.35f);
+                crossStrip(vc, m, prev, p, hw, core, alpha, alpha);
+            }
+            if (i < segs && r.nextFloat() < 0.22f) {
+                Vec3d br = p.add(d.multiply(0.15 + r.nextDouble() * 0.15))
+                        .add(bs[0].multiply((r.nextDouble() - 0.5) * jitter * 3)).add(bs[1].multiply((r.nextDouble() - 0.5) * jitter * 3));
+                if (cam != null) strip(vc, m, p, br, cam, hw * 0.7, core, alpha * 0.7f, 0f);
+                else crossStrip(vc, m, p, br, hw * 0.7, core, alpha * 0.7f, 0f);
+            }
+            prev = p;
+        }
+    }
+
+    /** 흰빛에 가까운 번개 심 색. */
+    public static final float[] WHITE_HOT = {0.85f, 0.95f, 1.0f};
+
     /** 축에 수직인 두 단위 벡터. */
     public static Vec3d[] basis(Vec3d axis) {
         Vec3d n = axis.normalize();

@@ -65,4 +65,45 @@ public final class BandsConfig {
     public static final double SHOCKWAVE_CONE_COS = 0.5;   // 120도 부채꼴
     public static final float SHOCKWAVE_DAMAGE = 10.0f;
     public static final double SHOCKWAVE_KNOCKBACK = 1.6;
+
+    // ════════ 푸른빛 (뇌광) 전용 스킬 ════════
+    // ── 번개 사슬 휩쓸기 (V) : 고리 다섯 개를 번개로 이어 앞쪽을 크게 휩쓴다 ──
+    public static final double LASH_RANGE = 10.0;
+    public static final float LASH_ARC_DEG = 150f;         // 휩쓰는 각도
+    public static final int LASH_SWEEP_TICKS = 7;          // 휩쓰는 시간
+    public static final int LASH_EXTEND_TICKS = 2;
+    public static final int LASH_RETRACT_TICKS = 4;
+    public static final float LASH_DAMAGE = 9.0f;
+    public static final double LASH_KNOCKBACK = 1.0;
+    public static final int LASH_SLOW_TICKS = 30;
+    public static final double LASH_HIT_WIDTH = 0.9;       // 사슬 굵기 판정
+
+    // ── 번개 돔 (우클릭 꾹) : 사방에서 막는 반구 방어막 ──
+    public static final double DOME_RADIUS = 3.2;
+    public static final int DOME_GROW_TICKS = 5;
+    public static final double DOME_REFLECT_SPEEDUP = 1.1;
+    public static final int DOME_PULSE_INTERVAL = 10;
+    public static final float DOME_PULSE_DAMAGE = 4.0f;
+    public static final double DOME_PUSH = 0.9;
+
+    // ── 뇌격 강하 (N, 또는 방어 중 좌클릭) : 뛰어올랐다가 내리꽂아 번개 충격파 ──
+    public static final double SLAM_LEAP_UP = 1.05;
+    public static final double SLAM_LEAP_FORWARD = 0.55;
+    public static final int SLAM_LEAP_TICKS = 8;           // 이만큼 오른 뒤 내리꽂음
+    public static final double SLAM_DIVE_SPEED = 2.2;
+    public static final int SLAM_MAX_DIVE_TICKS = 60;
+    public static final double SLAM_RADIUS = 6.5;
+    public static final float SLAM_DAMAGE = 13.0f;
+    public static final double SLAM_KNOCKBACK = 1.4;
+    public static final int SLAM_COOLDOWN = 140;
+
+    // ── 고리 주먹 (좌클릭, 적이 코앞에 있을 때) : 고리를 주먹에 겹쳐 감아 날리는 강타 ──
+    public static final double PUNCH_RANGE = 3.6;
+    public static final float PUNCH_DAMAGE = 10.0f;
+    public static final double PUNCH_KNOCKBACK = 2.2;
+    public static final double PUNCH_LIFT = 0.45;
+    public static final int PUNCH_INTERVAL = 8;
+
+    /** 푸른빛 사출은 거의 곧게, 금빛은 크게 휘어 흐르듯 날아간다. */
+    public static final double AZURE_CURVE_SCALE = 0.3;
 }

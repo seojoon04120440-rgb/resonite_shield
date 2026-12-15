@@ -271,6 +271,26 @@ def make_sounds():
         + 0.7 * fit(chime(0.8, [990, 1480, 2220], 0.3), 0.8)
     s["shockwave1"] = 1.6 * fit(thump(1.0, 110, 35, 0.25), 1.1) + 0.9 * fit(noise_burst(0.7, 0.15, lp=10), 1.1) \
         + 0.4 * fit(partials(1.1, [220, 440, 880], [0.6, 0.4, 0.25], [1, 0.5, 0.3]), 1.1)
+    # 푸른빛 (뇌광): 번개 소리 — 짧은 잡음 터짐 여러 번 + 낮은 우르릉
+    def crackle(dur, n, seed):
+        rr = np.random.default_rng(seed)
+        x = np.zeros(int(SR * dur))
+        for _ in range(n):
+            st = int(rr.uniform(0, 0.6) * len(x))
+            b = noise_burst(rr.uniform(0.02, 0.07), rr.uniform(0.004, 0.012), hp=4) * rr.uniform(0.4, 1.0)
+            x[st:st + len(b)] += b[:len(x) - st]
+        return x
+    s["lash1"] = 1.2 * crackle(0.7, 14, 5) + 0.9 * fit(noise_burst(0.15, 0.02, hp=2), 0.7) \
+        + 0.7 * fit(thump(0.7, 90, 40, 0.25), 0.7) + 0.6 * whoosh(0.7, False)
+    s["dome1"] = 0.6 * fit(sweep_tone(0.9, 120, 420, 0.6), 0.9) + 0.4 * fit(sweep_tone(0.9, 180, 630, 0.5), 0.9) \
+        + 0.8 * crackle(0.9, 10, 9) + 0.5 * whoosh(0.9, True)
+    s["slam1"] = 1.8 * fit(thump(1.4, 95, 28, 0.4), 1.4) + 1.0 * fit(noise_burst(1.2, 0.3, lp=8), 1.4) \
+        + 1.1 * crackle(1.4, 22, 13) + 0.4 * fit(partials(1.4, [110, 165, 220], [0.8, 0.6, 0.4], [1, 0.5, 0.3]), 1.4)
+    s["punch1"] = 1.4 * fit(thump(0.5, 160, 50, 0.08), 0.5) + 0.9 * fit(noise_burst(0.08, 0.01, hp=3), 0.5) \
+        + 0.8 * crackle(0.5, 7, 17) + 0.4 * fit(partials(0.5, [700, 1500, 2600], [0.12, 0.08, 0.05], [1, 0.6, 0.3]), 0.5)
+    only = os.environ.get("ONLY_SOUNDS")
+    if only:
+        s = {k: v for k, v in s.items() if k in only.split(",")}
 
     out_dir = os.path.join(ASSETS, "sounds")
     os.makedirs(out_dir, exist_ok=True)
@@ -319,8 +339,59 @@ FIRE_R = [
     (9, "EASEINOUTSINE", {**NEUTRAL, "rightLeg": {"pitch": 0.0}, "leftLeg": {"pitch": 0.0}}),
 ]
 
+LASH = [
+    # 번개 사슬 휩쓸기: 2틱 뻗고 7틱 동안 왼쪽 끝 → 오른쪽 끝으로 크게 휩쓴다
+    (0, "EASEOUTQUAD", {"rightArm": A(-1.45, 0.95, 0.1), "leftArm": A(-0.5, 0.3), "torso": {"yaw": 0.35, "pitch": 0.0}}),
+    (2, "EASEINOUTQUAD", {"rightArm": A(-1.55, 0.85, 0.1), "torso": {"yaw": 0.32, "pitch": 0.03},
+                          "rightLeg": {"pitch": -0.06}, "leftLeg": {"pitch": 0.06}}),
+    (9, "EASEINOUTSINE", {"rightArm": A(-1.5, -1.05, -0.1), "leftArm": A(-0.3, 0.1), "torso": {"yaw": -0.42, "pitch": 0.06},
+                          "rightLeg": {"pitch": 0.08}, "leftLeg": {"pitch": -0.08}}),
+    (15, "EASEINOUTSINE", {**NEUTRAL, "rightLeg": {"pitch": 0.0}, "leftLeg": {"pitch": 0.0}}),
+]
+LASH_BACK = [
+    (0, "EASEOUTQUAD", {"rightArm": A(-1.45, -1.05, -0.1), "leftArm": A(-0.5, 0.3), "torso": {"yaw": -0.4, "pitch": 0.0}}),
+    (2, "EASEINOUTQUAD", {"rightArm": A(-1.55, -0.95, -0.1), "torso": {"yaw": -0.36, "pitch": 0.03},
+                          "rightLeg": {"pitch": 0.06}, "leftLeg": {"pitch": -0.06}}),
+    (9, "EASEINOUTSINE", {"rightArm": A(-1.5, 0.95, 0.15), "leftArm": A(-0.3, 0.1), "torso": {"yaw": 0.38, "pitch": 0.06},
+                          "rightLeg": {"pitch": -0.08}, "leftLeg": {"pitch": 0.08}}),
+    (15, "EASEINOUTSINE", {**NEUTRAL, "rightLeg": {"pitch": 0.0}, "leftLeg": {"pitch": 0.0}}),
+]
+PUNCH_R = [
+    # 고리 주먹: 뒤로 당겼다가 몸통을 틀며 곧게 내지른다 (사출보다 크고 무겁게)
+    (0, "EASEOUTQUAD", {"rightArm": A(-0.45, 0.45, 0.1), "leftArm": A(-1.2, 0.45), "torso": {"yaw": 0.32, "pitch": -0.02}}),
+    (2, "EASEOUTEXPO", {"rightArm": A(-1.66, -0.12), "leftArm": A(-0.4, 0.3), "torso": {"yaw": -0.45, "pitch": 0.1},
+                        "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.1}}),
+    (5, "EASEINOUTQUAD", {"rightArm": A(-1.6, -0.1), "torso": {"yaw": -0.4, "pitch": 0.08}}),
+    (12, "EASEINOUTSINE", {**NEUTRAL, "rightLeg": {"pitch": 0.0}, "leftLeg": {"pitch": 0.0}}),
+]
+
 ANIMS = {
     # 동작 (endTick, loop, spec)
+    "lash": (15, False, LASH),
+    "lash_back": (15, False, LASH_BACK),
+    "punch_r": (12, False, PUNCH_R),
+    "punch_l": (12, False, mirror(PUNCH_R)),
+    "leap": (12, False, [
+        (0, "EASEOUTQUAD", {"rightArm": A(0.45, 0, 0.25), "leftArm": A(0.45, 0, -0.25), "torso": {"pitch": 0.1, "yaw": 0.0},
+                            "rightLeg": {"pitch": -0.1}, "leftLeg": {"pitch": -0.1}}),
+        (4, "EASEOUTBACK", {"rightArm": A(-2.85, 0.1, 0.25), "leftArm": A(-2.85, -0.1, -0.25), "torso": {"pitch": -0.08},
+                            "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.1}}),
+        (12, "LINEAR", {"rightArm": A(-2.9, 0.1, 0.2), "leftArm": A(-2.9, -0.1, -0.2), "torso": {"pitch": -0.08},
+                        "rightLeg": {"pitch": -0.1}, "leftLeg": {"pitch": 0.08}}),
+    ]),
+    "slam": (18, False, [
+        (0, "LINEAR", {"rightArm": A(-2.9, 0.1, 0.2), "leftArm": A(-2.9, -0.1, -0.2), "torso": {"pitch": -0.08, "yaw": 0.0}}),
+        (3, "EASEINCUBIC", {"rightArm": A(-0.75, 0.12, 0.1), "leftArm": A(-0.75, -0.12, -0.1), "torso": {"pitch": 0.14},
+                            "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.12}}),
+        (18, "LINEAR", {"rightArm": A(-0.8, 0.12, 0.1), "leftArm": A(-0.8, -0.12, -0.1), "torso": {"pitch": 0.14},
+                        "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.12}}),
+    ]),
+    "slam_land": (12, False, [
+        (0, "EASEOUTQUAD", {"rightArm": A(-0.55, 0.1, 0.35), "leftArm": A(-0.55, -0.1, -0.35), "torso": {"pitch": 0.14, "yaw": 0.0},
+                            "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.12}}),
+        (4, "EASEOUTQUAD", {"rightArm": A(-0.35, 0, 0.6), "leftArm": A(-0.35, 0, -0.6), "torso": {"pitch": 0.1}}),
+        (12, "EASEINOUTSINE", {**NEUTRAL, "rightLeg": {"pitch": 0.0}, "leftLeg": {"pitch": 0.0}}),
+    ]),
     "fire_r": (9, False, FIRE_R),
     "fire_l": (9, False, mirror(FIRE_R)),
     "whip": (12, False, [
@@ -356,6 +427,12 @@ ANIMS = {
         (14, "EASEINOUTSINE", NEUTRAL),
     ]),
     # 지속 자세 (다리 없음)
+    "dome": (24, True, [
+        # 번개 돔: 두 팔을 옆으로 벌려 막을 떠받친다
+        (0, "EASEINOUTSINE", {"rightArm": A(-0.75, 0.1, 0.8), "leftArm": A(-0.75, -0.1, -0.8), "torso": {"pitch": -0.03}}),
+        (12, "EASEINOUTSINE", {"rightArm": A(-0.82, 0.1, 0.86), "leftArm": A(-0.82, -0.1, -0.86), "torso": {"pitch": -0.05}}),
+        (24, "EASEINOUTSINE", {"rightArm": A(-0.75, 0.1, 0.8), "leftArm": A(-0.75, -0.1, -0.8), "torso": {"pitch": -0.03}}),
+    ]),
     "guard": (20, True, [
         (0, "EASEINOUTSINE", {"rightArm": A(-1.4, -0.12), "leftArm": A(-1.15, 0.4), "torso": {"yaw": -0.08}}),
         (10, "EASEINOUTSINE", {"rightArm": A(-1.45, -0.12), "leftArm": A(-1.2, 0.4), "torso": {"yaw": -0.1}}),
@@ -378,7 +455,7 @@ def make_animations():
     out_dir = os.path.join(ASSETS, "player_animation")
     os.makedirs(out_dir, exist_ok=True)
     for f in os.listdir(out_dir):
-        if f.endswith(".json"):
+        if f.startswith("orbit_") and f.endswith(".json"):   # 방패 모션(resonite_*)은 건드리지 않는다
             os.remove(os.path.join(out_dir, f))
     names = []
     for key, (end, loop, spec) in ANIMS.items():
@@ -398,6 +475,9 @@ def make_animations():
 
 
 if __name__ == "__main__":
+    if "--sounds" in sys.argv:
+        print(make_sounds())
+        raise SystemExit
     if "--anims" in sys.argv:
         print(make_animations())
         raise SystemExit

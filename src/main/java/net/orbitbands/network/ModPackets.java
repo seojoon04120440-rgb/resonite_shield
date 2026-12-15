@@ -23,6 +23,14 @@ public final class ModPackets {
     public static final int ANIM_VOLLEY = 4;
     public static final int ANIM_FORM = 5;
     public static final int ANIM_TINT = 6;
+    // 푸른빛 (뇌광)
+    public static final int ANIM_LASH = 7;
+    public static final int ANIM_LASH_BACK = 8;
+    public static final int ANIM_LEAP = 9;
+    public static final int ANIM_SLAM = 10;
+    public static final int ANIM_SLAM_LAND = 11;
+    public static final int ANIM_PUNCH_RIGHT = 12;
+    public static final int ANIM_PUNCH_LEFT = 13;
 
     public static void registerServer() {
         ServerPlayNetworking.registerGlobalReceiver(C2S_ACTION, (server, player, handler, buf, sender) -> {

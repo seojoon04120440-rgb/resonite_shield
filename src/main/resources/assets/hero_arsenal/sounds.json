@@ -160,5 +160,29 @@
     "sounds": [
       "hero_arsenal:shockwave1"
     ]
+  },
+  "lash": {
+    "subtitle": "subtitles.orbit_bands.lash",
+    "sounds": [
+      "hero_arsenal:lash1"
+    ]
+  },
+  "dome": {
+    "subtitle": "subtitles.orbit_bands.dome",
+    "sounds": [
+      "hero_arsenal:dome1"
+    ]
+  },
+  "slam": {
+    "subtitle": "subtitles.orbit_bands.slam",
+    "sounds": [
+      "hero_arsenal:slam1"
+    ]
+  },
+  "punch": {
+    "subtitle": "subtitles.orbit_bands.punch",
+    "sounds": [
+      "hero_arsenal:punch1"
+    ]
   }
 }
