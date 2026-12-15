@@ -112,7 +112,7 @@
   "tooltip.tempest_maul.ctrl.throw": "우클릭 꾹 → 놓기: 회전 투척 (적 = 벼락·연쇄 후 귀환, 블록 = 박힘)",
   "tooltip.tempest_maul.ctrl.recall": "날아가 있거나 박혀 있을 때 우클릭: 즉시 귀환 (오는 길의 적도 친다)",
   "tooltip.tempest_maul.ctrl.thunder": "Y: 벼락 소환 (가리키는 곳에 벼락 + 주변 적에게 연쇄 번개)",
-  "tooltip.tempest_maul.ctrl.fly": "공중에서 점프: 망치 끌기 비행 (점프를 누르고 있는 동안 시선 방향으로)",
+  "tooltip.tempest_maul.ctrl.fly": "공중에서 점프: 망치 끌기 비행 (점프를 누르고 있는 동안, 한 번 뜬 동안 총 5초 · 착지하면 다시 참)",
   "tooltip.tempest_maul.ctrl.slam": "B / 비행 중 웅크리기: 공중 슬램 (착지 충격파 + 벼락, 낙하 피해 없음)",
   "message.tempest_maul.imprint": "폭풍추가 당신을 주인으로 받아들였다",
   "message.tempest_maul.unworthy": "폭풍추가 거부한다! 주인은 %s",
@@ -137,5 +137,6 @@
   "subtitles.tempest_maul.fly_loop": "바람을 가름",
   "subtitles.tempest_maul.slam": "공중 슬램",
   "subtitles.tempest_maul.unworthy": "망치가 거부함",
-  "subtitles.tempest_maul.imprint": "주인 각인"
+  "subtitles.tempest_maul.imprint": "주인 각인",
+  "message.tempest_maul.fly_empty": "비행 기운이 다했다 — 땅에 내려서면 다시 찬다"
 }

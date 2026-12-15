@@ -41,7 +41,7 @@ import java.util.Set;
  *  좌클릭           : 근접. 공격 게이지가 꽉 차 있으면 강타 (벼락 + 충격파 + 연쇄 번개)
  *  우클릭 꾹 → 놓기 : 투척 (오래 당길수록 빠름). 날아가 있거나 박혀 있을 때 우클릭 = 즉시 귀환
  *  Y               : 벼락 소환 (십자선이 가리키는 곳 + 연쇄 번개)
- *  공중에서 점프    : 망치 끌기 비행 시작, 점프를 누르고 있는 동안 시선 방향으로 비행
+ *  공중에서 점프    : 망치 끌기 비행 시작, 점프를 누르고 있는 동안 시선 방향으로 비행 (한 번 뜬 동안 총 5초, 착지하면 다시 참)
  *  B / 비행 중 웅크리기 : 공중 슬램
  * 방패(R·G·H), 고리(Z·J·V·N) 와 겹치지 않는 키를 골랐다.
  */
@@ -138,6 +138,7 @@ public class TempestMaulClient implements ClientModInitializer {
 
     private static void endTick(MinecraftClient client) {
         ClientPlayerEntity p = client.player;
+        MaulHud.tick();
         if (p != null) {
             boolean holding = !TempestMaulItem.held(p).isEmpty();
             while (thunderKey.wasPressed()) if (holding) send(MaulLogic.ACTION_THUNDER);

@@ -55,6 +55,14 @@ public final class MaulLogic {
     private static final Map<UUID, Long> SAFE_FALL = new HashMap<>();
     private static final Map<UUID, Long> THUNDER_READY = new HashMap<>();
     private static final Map<UUID, Long> SLAM_READY = new HashMap<>();
+    /** 이번 체공 중에 쓴 비행 시간(틱). 땅·물에 닿으면 지운다. 있으면 = 이미 한 번 이륙했다 (다시 떠도 솟구침 없음). */
+    private static final Map<UUID, Integer> FLY_USED = new HashMap<>();
+
+    /** 남은 비행 시간 비율 0~1 (HUD 용, 서버 기준). */
+    public static float flightLeft(PlayerEntity p) {
+        Integer used = FLY_USED.get(p.getUuid());
+        return used == null ? 1f : Math.max(0f, 1f - used / (float) MaulConfig.FLY_MAX_TICKS);
+    }
 
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(MaulLogic::tick);
@@ -63,6 +71,7 @@ public final class MaulLogic {
             FLYING.remove(id);
             SLAMMING.remove(id);
             SAFE_FALL.remove(id);
+            FLY_USED.remove(id);
         });
         AttackEntityCallback.EVENT.register(MaulLogic::onAttack);
     }
@@ -252,12 +261,21 @@ public final class MaulLogic {
     private static void startFlying(ServerPlayerEntity p, ItemStack stack) {
         if (isFlying(p) || isSlamming(p) || TempestMaulItem.isThrown(stack)) return;
         if (p.hasVehicle() || p.isFallFlying() || p.getAbilities().flying || p.isTouchingWater()) return;
+        Integer used = FLY_USED.get(p.getUuid());
+        if (used != null && used >= MaulConfig.FLY_MAX_TICKS) {
+            p.sendMessage(Text.translatable("message.tempest_maul.fly_empty"), true);
+            return;
+        }
+        boolean firstTakeoff = used == null;
+        FLY_USED.put(p.getUuid(), used == null ? 0 : used);
         long now = p.getWorld().getTime();
         FLYING.put(p.getUuid(), now);
         TempestMaulItem.setFlying(stack, true);
         Vec3d look = p.getRotationVec(1f);
         Vec3d v = p.getVelocity();
-        p.setVelocity(v.x * 0.5 + look.x * 0.6, Math.max(v.y, 0) + MaulConfig.FLY_START_BOOST, v.z * 0.5 + look.z * 0.6);
+        // 솟구침은 체공마다 처음 한 번만 (점프 연타로 계속 솟아오르는 것을 막는다)
+        double up = firstTakeoff ? Math.max(v.y, 0) + MaulConfig.FLY_START_BOOST : v.y;
+        p.setVelocity(v.x * 0.5 + look.x * 0.6, up, v.z * 0.5 + look.z * 0.6);
         p.velocityModified = true;
         p.fallDistance = 0f;
         ServerWorld world = p.getServerWorld();
@@ -278,6 +296,14 @@ public final class MaulLogic {
         if (stack.isEmpty() || TempestMaulItem.isThrown(stack) || p.hasVehicle() || p.isTouchingWater() || p.isFallFlying()
                 || (p.isOnGround() && t > 6)) {
             stopFlying(p, stack);
+            return;
+        }
+        int used = FLY_USED.merge(p.getUuid(), 1, Integer::sum);
+        if (used >= MaulConfig.FLY_MAX_TICKS) {
+            stopFlying(p, stack);
+            world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, p.getX(), p.getY() + 1, p.getZ(), 20, 0.4, 0.5, 0.4, 0.3);
+            world.playSound(null, p.getX(), p.getY(), p.getZ(), MaulSounds.FLY_LOOP, SoundCategory.PLAYERS, 0.8f, 0.6f);
+            p.sendMessage(Text.translatable("message.tempest_maul.fly_empty"), true);
             return;
         }
         Vec3d look = p.getRotationVec(1f);
@@ -407,6 +433,7 @@ public final class MaulLogic {
             if (fly != null) tickFlying(p, stack, fly);
             Long slam = SLAMMING.get(id);
             if (slam != null) tickSlam(p, stack, slam);
+            if ((p.isOnGround() || p.isTouchingWater() || p.isClimbing()) && !FLYING.containsKey(id)) FLY_USED.remove(id);
             if (p.isOnGround() || p.isTouchingWater() || p.isClimbing()) {
                 Long since = SAFE_FALL.get(id);
                 if (since != null && p.getWorld().getTime() - since >= 5 && !FLYING.containsKey(id) && !SLAMMING.containsKey(id)) {

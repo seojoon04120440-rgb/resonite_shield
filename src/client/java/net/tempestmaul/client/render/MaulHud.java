@@ -16,6 +16,16 @@ public final class MaulHud {
     private MaulHud() {}
 
     private static long thunderReadyAt;
+    /** 이번 체공 중 비행한 틱 (클라이언트 추정, 서버와 같은 규칙). */
+    private static int flyTicks;
+
+    public static void tick() {
+        MinecraftClient c = MinecraftClient.getInstance();
+        if (c.player == null) return;
+        ItemStack s = TempestMaulItem.held(c.player);
+        if (!s.isEmpty() && TempestMaulItem.isFlying(s)) flyTicks++;
+        else if (c.player.isOnGround() || c.player.isTouchingWater() || c.player.isClimbing()) flyTicks = 0;
+    }
 
     public static void onThunder() {
         MinecraftClient c = MinecraftClient.getInstance();
@@ -46,5 +56,9 @@ public final class MaulHud {
         draw.fill(x, y + 10, x + w, y + 11, 0x50FFFFFF);
         float f = now < thunderReadyAt ? 1f - (thunderReadyAt - now) / (float) MaulConfig.THUNDER_COOLDOWN : 1f;
         draw.fill(x, y + 10, x + (int) (w * f), y + 11, f >= 1f ? 0xFF8FE0FF : 0xFF4A7AA0);
+        // 비행 게이지 (한 번 뜬 동안 쓸 수 있는 시간, 땅에 닿으면 다시 참)
+        float fl = Math.max(0f, 1f - flyTicks / (float) MaulConfig.FLY_MAX_TICKS);
+        draw.fill(x, y + 13, x + w, y + 15, 0x50FFFFFF);
+        draw.fill(x, y + 13, x + (int) (w * fl), y + 15, fl > 0.25f ? 0xFFFFE14D : 0xFFFF6A4D);
     }
 }

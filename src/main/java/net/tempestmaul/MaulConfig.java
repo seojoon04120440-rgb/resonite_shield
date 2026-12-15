@@ -51,6 +51,7 @@ public final class MaulConfig {
     public static final double FLY_RESPONSE = 0.3;           // 방향 전환 반응 (0~1)
     public static final double FLY_START_BOOST = 0.75;
     public static final int FLY_SOUND_INTERVAL = 12;
+    public static final int FLY_MAX_TICKS = 100;             // 한 번 뜬 동안(착지 전까지) 날 수 있는 총 시간 = 5초. 땅에 닿으면 다시 참
 
     // ── 공중 슬램 (B, 또는 비행 중 웅크리기) ──
     public static final double SLAM_DIVE_SPEED = 2.6;

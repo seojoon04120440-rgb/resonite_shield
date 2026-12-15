@@ -112,7 +112,7 @@
   "tooltip.tempest_maul.ctrl.throw": "Hold right click, release: spinning throw (enemy = bolt and chain, then return; block = stick)",
   "tooltip.tempest_maul.ctrl.recall": "Right click while it is away: recall instantly (hits enemies on the way)",
   "tooltip.tempest_maul.ctrl.thunder": "Y: Call Lightning (bolt where you look + chain lightning)",
-  "tooltip.tempest_maul.ctrl.fly": "Jump in midair: hammer flight (fly where you look while holding jump)",
+  "tooltip.tempest_maul.ctrl.fly": "Jump in midair: hammer flight (while holding jump, 5 s per airtime, recharges on landing)",
   "tooltip.tempest_maul.ctrl.slam": "B / sneak while flying: Air Slam (landing shockwave + bolts, no fall damage)",
   "message.tempest_maul.imprint": "The Tempest Maul accepts you as its owner",
   "message.tempest_maul.unworthy": "The maul rejects you! It belongs to %s",
@@ -137,5 +137,6 @@
   "subtitles.tempest_maul.fly_loop": "Wind rushes",
   "subtitles.tempest_maul.slam": "Air slam",
   "subtitles.tempest_maul.unworthy": "Maul rejects",
-  "subtitles.tempest_maul.imprint": "Owner bound"
+  "subtitles.tempest_maul.imprint": "Owner bound",
+  "message.tempest_maul.fly_empty": "Flight spent — land to recharge"
 }
