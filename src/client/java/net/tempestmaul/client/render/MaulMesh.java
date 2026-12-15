@@ -41,13 +41,6 @@ public final class MaulMesh {
 
     private static final List<Quad> QUADS = new ArrayList<>();
 
-    static {
-        buildHead();
-        buildCaps();
-        buildHandle();
-        buildGem();
-    }
-
     // ───────────────────────── 머리 ─────────────────────────
 
     /** 머리 옆면 단면 (x, r). 왼쪽 끝 테 → 홈 → 몸통 → 가운데 띠 → 몸통 → 홈 → 오른쪽 끝 테. */
@@ -197,6 +190,14 @@ public final class MaulMesh {
         // hint 는 대략적인 바깥 방향 (머리 옆면은 축에서 바깥, 끝면은 ±X)
         if (n.dot(hint) < 0) n.negate();
         return n;
+    }
+
+    // 정적 초기화 순서: 위의 모든 static 필드(HEAD_PROFILE 등)가 채워진 뒤에 메시를 만든다
+    static {
+        buildHead();
+        buildCaps();
+        buildHandle();
+        buildGem();
     }
 
     /**
