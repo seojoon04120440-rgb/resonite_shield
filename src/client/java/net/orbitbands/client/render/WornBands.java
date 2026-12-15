@@ -67,27 +67,27 @@ public class WornBands extends FeatureRenderer<AbstractClientPlayerEntity, Playe
                 double a0 = r.nextDouble() * Math.PI * 2, a1 = a0 + (r.nextDouble() - 0.5) * 2.0;
                 net.minecraft.util.math.Vec3d p0 = new net.minecraft.util.math.Vec3d(cx + Math.cos(a0) * rad, SLOTS_Y[i] / 16f, Math.sin(a0) * rad);
                 net.minecraft.util.math.Vec3d p1 = new net.minecraft.util.math.Vec3d(cx + Math.cos(a1) * rad, SLOTS_Y[i + 1] / 16f, Math.sin(a1) * rad);
-                Fx.lightning(vc, mat, p0, p1, null, 0.03, 0.006, Fx.WHITE_HOT, edge, 0.95f, seed + i, 3);
+                Fx.lightning(vc, mat, p0, p1, null, 0.05, 0.012, Fx.WHITE_HOT, edge, 1.0f, seed + i, 3);
             }
-            int branches = 1 + r.nextInt(3);
+            int branches = 2 + r.nextInt(3);
             for (int k = 0; k < branches && n > 0; k++) {
                 int i = r.nextInt(n);
                 double a = r.nextDouble() * Math.PI * 2;
                 net.minecraft.util.math.Vec3d p0 = new net.minecraft.util.math.Vec3d(cx + Math.cos(a) * rad, SLOTS_Y[i] / 16f, Math.sin(a) * rad);
-                double out = 0.12 + r.nextDouble() * 0.22;
+                double out = 0.2 + r.nextDouble() * 0.35;
                 net.minecraft.util.math.Vec3d p1 = p0.add(Math.cos(a) * out, (r.nextDouble() - 0.3) * 0.25, Math.sin(a) * out);
-                Fx.lightning(vc, mat, p0, p1, null, 0.04, 0.005, Fx.WHITE_HOT, edge, 0.85f, seed * 3 + k, 3);
+                Fx.lightning(vc, mat, p0, p1, null, 0.07, 0.01, Fx.WHITE_HOT, edge, 0.95f, seed * 3 + k, 4);
             }
         } else {
-            for (int k = 0; k < 3 && n > 0; k++) {
+            for (int k = 0; k < 5 && n > 0; k++) {
                 int i = r.nextInt(n);
                 double a = r.nextDouble() * Math.PI * 2;
                 float life = (float) ((time * 0.25 + k * 0.33) % 1.0);
                 net.minecraft.util.math.Vec3d p0 = new net.minecraft.util.math.Vec3d(cx + Math.cos(a) * rad, SLOTS_Y[i] / 16f, Math.sin(a) * rad);
                 // 팔 좌표에서 -Y 가 어깨 쪽 → 어깨 쪽 + 바깥으로 피어오름
-                net.minecraft.util.math.Vec3d p1 = p0.add(Math.cos(a) * 0.08, -0.1 - 0.12 * life, Math.sin(a) * 0.08);
-                Fx.crossStrip(vc, mat, p0, p1, 0.02, edge, 0.7f * (1f - life), 0f);
-                Fx.crossStrip(vc, mat, p0, p1, 0.007, core, 0.9f * (1f - life), 0f);
+                net.minecraft.util.math.Vec3d p1 = p0.add(Math.cos(a) * 0.12, -0.15 - 0.25 * life, Math.sin(a) * 0.12);
+                Fx.crossStrip(vc, mat, p0, p1, 0.045, edge, 0.75f * (1f - life), 0f);
+                Fx.crossStrip(vc, mat, p0, p1, 0.014, core, 1.0f * (1f - life), 0f);
             }
         }
     }

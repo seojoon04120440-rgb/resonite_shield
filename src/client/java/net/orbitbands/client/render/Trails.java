@@ -67,25 +67,25 @@ public final class Trails {
             for (int k = 0; k < n - 1; k++) {
                 Vec3d a = pts[k], b = pts[k + 1];
                 double speed = a.distanceTo(b);
-                float strength = (float) MathHelper.clamp((speed - 0.12) / 0.5, 0.0, 1.0);
+                float strength = (float) MathHelper.clamp((speed - 0.04) / 0.22, 0.0, 1.0);   // 걷기만 해도 보이게
                 if (strength <= 0.01f) continue;
                 float fa = (1f - k / (float) (n - 1)), fb = (1f - (k + 1) / (float) (n - 1));
                 if (azure) {
-                    Fx.strip(vc, mat, a, b, cam, 0.09 * fa + 0.02, core, 0.55f * fa * strength, 0.55f * fb * strength);
+                    Fx.strip(vc, mat, a, b, cam, 0.16 * fa + 0.03, core, 0.75f * fa * strength, 0.75f * fb * strength);
                 } else {
                     float[] c = new float[]{MathHelper.lerp(1f - fa, core[0], edge[0]), MathHelper.lerp(1f - fa, core[1], edge[1]),
                             MathHelper.lerp(1f - fa, core[2], edge[2])};
-                    Fx.strip(vc, mat, a, b, cam, 0.2 * fa + 0.04, c, 0.5f * fa * strength, 0.5f * fb * strength);
+                    Fx.strip(vc, mat, a, b, cam, 0.3 * fa + 0.05, c, 0.7f * fa * strength, 0.7f * fb * strength);
                 }
             }
             if (azure) {
                 // 꼬리를 따라 달리는 번개 (빨리 움직일 때만)
                 double total = 0;
                 for (int k = 0; k < Math.min(5, n - 1); k++) total += pts[k].distanceTo(pts[k + 1]);
-                if (total > 0.8) {
+                if (total > 0.4) {
                     long seed = (long) (time / 2) * 53L + p.getId() * 7L + arm;
                     for (int k = 0; k < Math.min(5, n - 1); k++) {
-                        Fx.lightning(vc, mat, pts[k], pts[k + 1], cam, 0.12, 0.018, Fx.WHITE_HOT, edge,
+                        Fx.lightning(vc, mat, pts[k], pts[k + 1], cam, 0.18, 0.025, Fx.WHITE_HOT, edge,
                                 0.8f * (1f - k / 5f), seed + k, 3);
                     }
                 }

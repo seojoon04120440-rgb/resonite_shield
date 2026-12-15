@@ -95,9 +95,9 @@ public final class FormationRenderer {
             Vec3d c = center.add(right.multiply(Math.cos(a) * 0.75)).add(0, Math.sin(a) * 0.75 + bob, 0);
             if (ember) {
                 // 금빛: 고리들이 물에 뜬 듯 제각각 느리게 흘러다닌다 (영상에서 몸 주위를 떠도는 고리)
-                c = c.add(right.multiply(Math.sin(time * 0.05 + i * 1.7) * 0.14))
-                        .add(0, Math.cos(time * 0.043 + i * 1.3) * 0.12, 0)
-                        .add(fwd.multiply(Math.sin(time * 0.037 + i * 2.1) * 0.12));
+                c = c.add(right.multiply(Math.sin(time * 0.05 + i * 1.7) * 0.22))
+                        .add(0, Math.cos(time * 0.043 + i * 1.3) * 0.2, 0)
+                        .add(fwd.multiply(Math.sin(time * 0.037 + i * 2.1) * 0.18));
             }
             // 고리는 바깥(원의 바깥쪽)을 살짝 향하게 기울이고, 제자리에서 천천히 돈다
             Vec3d radial = right.multiply(Math.cos(a)).add(0, Math.sin(a), 0);
