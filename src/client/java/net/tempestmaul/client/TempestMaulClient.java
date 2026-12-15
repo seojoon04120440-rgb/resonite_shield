@@ -116,7 +116,11 @@ public class TempestMaulClient implements ClientModInitializer {
         if (!s.isEmpty()) {
             boolean airborne = !p.isOnGround() && !p.getAbilities().flying && !p.isTouchingWater() && !p.isClimbing()
                     && !p.hasVehicle() && !p.isFallFlying();
-            if (!flying && airborne && client.options.jumpKey.wasPressed()) {
+            // 눌린 점프는 매 틱 전부 소모한다. 땅에서 누른 점프가 남아 있다가 다음 틱(공중)에서
+            // "공중 점프"로 읽혀 점프할 때마다 비행이 켜지던 버그 (2.2.4 수정)
+            boolean jumpPressed = false;
+            while (client.options.jumpKey.wasPressed()) jumpPressed = true;
+            if (!flying && airborne && jumpPressed) {
                 send(MaulLogic.ACTION_FLY_START);
                 flySent = true;
             }

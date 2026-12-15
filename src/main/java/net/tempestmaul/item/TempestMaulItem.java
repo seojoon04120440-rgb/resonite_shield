@@ -234,10 +234,10 @@ public class TempestMaulItem extends Item {
         if (isThrown(stack) && world.getTime() % 10 == 0) {
             NbtCompound n = stack.getNbt();
             long at = n == null ? 0 : n.getLong(NBT_THROWN_AT);
-            if (world.getTime() >= at && world.getTime() - at < 20) return;
+            boolean justThrown = world.getTime() >= at && world.getTime() - at < 20;
             UUID id = getEntityId(stack);
             Entity e = id == null ? null : sw.getEntity(id);
-            if (!(e instanceof MaulEntity m) || !m.isAlive() || m.getOwner() != player) clearThrown(stack);
+            if (!justThrown && (!(e instanceof MaulEntity m) || !m.isAlive() || m.getOwner() != player)) clearThrown(stack);
         }
         if (isFlying(stack) && !MaulLogic.isFlying(player)) setFlying(stack, false);
     }

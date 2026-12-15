@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:ender_eye"
+    }
+  ],
+  "processingTime": 200,
+  "results": [
+    {
+      "item": "hero_arsenal:spark_shard",
+      "count": 2
+    },
+    {
+      "item": "hero_arsenal:spark_shard",
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "chance": 0.5
+    }
+  ]
+}

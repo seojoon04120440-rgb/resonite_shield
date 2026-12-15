@@ -49,6 +49,10 @@ public final class ModItems {
                     entries.add(net.tempestmaul.registry.MaulItems.STORM_DUST);
                     entries.add(net.tempestmaul.registry.MaulItems.STORMSTEEL_INGOT);
                     entries.add(net.tempestmaul.registry.MaulItems.STORMSTEEL_PLATE);
+                    entries.add(net.gatering.registry.GateItems.GATE_RING);
+                    entries.add(net.gatering.registry.GateItems.SPARK_SHARD);
+                    entries.add(net.gatering.registry.GateItems.MYSTIC_ALLOY_INGOT);
+                    entries.add(net.gatering.registry.GateItems.ASTRAL_PLATE);
                 })
                 .build());
     }

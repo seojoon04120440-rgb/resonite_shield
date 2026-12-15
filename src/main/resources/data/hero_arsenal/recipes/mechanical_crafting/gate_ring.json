@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    " PAP ",
+    "PSCSP",
+    " PAP "
+  ],
+  "key": {
+    "P": {
+      "item": "hero_arsenal:astral_plate"
+    },
+    "A": {
+      "item": "create:brass_ingot"
+    },
+    "S": {
+      "item": "hero_arsenal:spark_shard"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "item": "hero_arsenal:gate_ring",
+    "count": 1
+  }
+}

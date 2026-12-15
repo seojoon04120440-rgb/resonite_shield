@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hero_arsenal:spark_shard"
+  },
+  "result": "hero_arsenal:mystic_alloy_ingot",
+  "experience": 0.7,
+  "cookingtime": 200
+}

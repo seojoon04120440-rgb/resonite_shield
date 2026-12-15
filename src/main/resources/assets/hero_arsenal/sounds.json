@@ -274,5 +274,53 @@
     "sounds": [
       "hero_arsenal:maul_imprint1"
     ]
+  },
+  "gate.spark": {
+    "subtitle": "subtitles.gate_ring.spark",
+    "sounds": [
+      "hero_arsenal:gate_spark1"
+    ]
+  },
+  "gate.open": {
+    "subtitle": "subtitles.gate_ring.open",
+    "sounds": [
+      "hero_arsenal:gate_open1"
+    ]
+  },
+  "gate.cut": {
+    "subtitle": "subtitles.gate_ring.cut",
+    "sounds": [
+      "hero_arsenal:gate_cut1"
+    ]
+  },
+  "gate.slice": {
+    "subtitle": "subtitles.gate_ring.slice",
+    "sounds": [
+      "hero_arsenal:gate_slice1"
+    ]
+  },
+  "gate.warp": {
+    "subtitle": "subtitles.gate_ring.warp",
+    "sounds": [
+      "hero_arsenal:gate_warp1"
+    ]
+  },
+  "gate.reflect": {
+    "subtitle": "subtitles.gate_ring.reflect",
+    "sounds": [
+      "hero_arsenal:gate_reflect1"
+    ]
+  },
+  "gate.engrave": {
+    "subtitle": "subtitles.gate_ring.engrave",
+    "sounds": [
+      "hero_arsenal:gate_engrave1"
+    ]
+  },
+  "gate.close": {
+    "subtitle": "subtitles.gate_ring.close",
+    "sounds": [
+      "hero_arsenal:gate_close1"
+    ]
   }
 }

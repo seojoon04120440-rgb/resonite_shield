@@ -14,12 +14,14 @@
     "main": [
       "net.resonite.shield.ResoniteShieldMod",
       "net.orbitbands.OrbitBandsMod",
-      "net.tempestmaul.TempestMaulMod"
+      "net.tempestmaul.TempestMaulMod",
+      "net.gatering.GateRingMod"
     ],
     "client": [
       "net.resonite.shield.client.ResoniteShieldClient",
       "net.orbitbands.client.OrbitBandsClient",
-      "net.tempestmaul.client.TempestMaulClient"
+      "net.tempestmaul.client.TempestMaulClient",
+      "net.gatering.client.GateRingClient"
     ]
   },
   "mixins": [
@@ -36,6 +38,10 @@
     "tempest_maul.mixins.json",
     {
       "config": "tempest_maul.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "gate_ring.client.mixins.json",
       "environment": "client"
     }
   ],
