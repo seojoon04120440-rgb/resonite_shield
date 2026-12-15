@@ -1,0 +1,149 @@
+{
+  "name": "maul_fly_start",
+  "author": "tempest_maul",
+  "description": "Tempest Maul motion",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 10,
+    "stopTick": 13,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0.3,
+          "yaw": 0.0,
+          "roll": -0.2
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.08,
+          "yaw": 0.0
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": -0.12
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": -0.12
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -3.05,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0.45,
+          "yaw": 0.0,
+          "roll": -0.3
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "torso": {
+          "pitch": -0.08
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.1
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.06
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "LINEAR",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -3.05,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "LINEAR",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0.45,
+          "yaw": 0.0,
+          "roll": -0.3
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "LINEAR",
+        "turn": 0,
+        "torso": {
+          "pitch": -0.08
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "LINEAR",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.0
+        }
+      },
+      {
+        "tick": 10,
+        "easing": "LINEAR",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.0
+        }
+      }
+    ]
+  }
+}

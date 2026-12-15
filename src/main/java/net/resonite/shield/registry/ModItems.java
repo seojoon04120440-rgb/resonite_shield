@@ -45,6 +45,10 @@ public final class ModItems {
                     entries.add(net.orbitbands.registry.ModItems.EMBERITE_DUST);
                     entries.add(net.orbitbands.registry.ModItems.EMBERITE_INGOT);
                     entries.add(net.orbitbands.registry.ModItems.EMBERITE_BAND);
+                    entries.add(net.tempestmaul.registry.MaulItems.TEMPEST_MAUL);
+                    entries.add(net.tempestmaul.registry.MaulItems.STORM_DUST);
+                    entries.add(net.tempestmaul.registry.MaulItems.STORMSTEEL_INGOT);
+                    entries.add(net.tempestmaul.registry.MaulItems.STORMSTEEL_PLATE);
                 })
                 .build());
     }

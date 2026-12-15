@@ -1,0 +1,36 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:lightning_rod"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "hero_arsenal:storm_dust",
+      "count": 2
+    },
+    {
+      "item": "hero_arsenal:storm_dust",
+      "chance": 0.5
+    },
+    {
+      "item": "create:copper_nugget",
+      "count": 3,
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.5
+    }
+  ]
+}

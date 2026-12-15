@@ -3,26 +3,41 @@
   "id": "hero_arsenal",
   "version": "${version}",
   "name": "Hero Arsenal",
-  "description": "영웅 무기고: 레조나이트 방패와 궤도 고리. 투척·도탄·연쇄·부메랑, 연사·채찍·그래플·공중 발판·회전 방어·일제 사격. Create 가공 레시피 연동.",
-  "authors": ["hero_arsenal"],
+  "description": "영웅 무기고: 레조나이트 방패, 궤도 고리, 폭풍추. 투척·도탄·연쇄·부메랑, 고리 기술, 망치 투척·벼락·연쇄 번개·비행·슬램. Create 가공 레시피 연동.",
+  "authors": [
+    "hero_arsenal"
+  ],
   "license": "MIT",
   "icon": "assets/hero_arsenal/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
       "net.resonite.shield.ResoniteShieldMod",
-      "net.orbitbands.OrbitBandsMod"
+      "net.orbitbands.OrbitBandsMod",
+      "net.tempestmaul.TempestMaulMod"
     ],
     "client": [
       "net.resonite.shield.client.ResoniteShieldClient",
-      "net.orbitbands.client.OrbitBandsClient"
+      "net.orbitbands.client.OrbitBandsClient",
+      "net.tempestmaul.client.TempestMaulClient"
     ]
   },
   "mixins": [
     "resonite_shield.mixins.json",
-    {"config": "resonite_shield.client.mixins.json", "environment": "client"},
+    {
+      "config": "resonite_shield.client.mixins.json",
+      "environment": "client"
+    },
     "orbit_bands.mixins.json",
-    {"config": "orbit_bands.client.mixins.json", "environment": "client"}
+    {
+      "config": "orbit_bands.client.mixins.json",
+      "environment": "client"
+    },
+    "tempest_maul.mixins.json",
+    {
+      "config": "tempest_maul.client.mixins.json",
+      "environment": "client"
+    }
   ],
   "depends": {
     "fabricloader": ">=0.15.0",

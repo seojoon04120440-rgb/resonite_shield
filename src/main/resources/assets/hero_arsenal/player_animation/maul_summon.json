@@ -1,0 +1,130 @@
+{
+  "name": "maul_summon",
+  "author": "tempest_maul",
+  "description": "Tempest Maul motion",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 22,
+    "stopTick": 25,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.4,
+          "yaw": 0.2,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0.2,
+          "yaw": 0,
+          "roll": -0.2
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.0,
+          "yaw": 0.0
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -3.1,
+          "yaw": -0.05,
+          "roll": 0.05
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0.35,
+          "yaw": 0,
+          "roll": -0.35
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEOUTBACK",
+        "turn": 0,
+        "torso": {
+          "pitch": -0.12
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "LINEAR",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -3.1,
+          "yaw": -0.05,
+          "roll": 0.05
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "LINEAR",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0.35,
+          "yaw": 0,
+          "roll": -0.35
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "LINEAR",
+        "turn": 0,
+        "torso": {
+          "pitch": -0.12
+        }
+      },
+      {
+        "tick": 22,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightArm": {
+          "pitch": 0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 22,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 22,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "torso": {
+          "yaw": 0.0,
+          "pitch": 0.0
+        }
+      }
+    ]
+  }
+}

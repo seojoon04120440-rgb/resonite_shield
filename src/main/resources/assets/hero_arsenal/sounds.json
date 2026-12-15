@@ -184,5 +184,95 @@
     "sounds": [
       "hero_arsenal:punch1"
     ]
+  },
+  "maul.throw": {
+    "subtitle": "subtitles.tempest_maul.throw",
+    "sounds": [
+      "hero_arsenal:maul_throw1"
+    ]
+  },
+  "maul.spin": {
+    "subtitle": "subtitles.tempest_maul.spin",
+    "sounds": [
+      "hero_arsenal:maul_spin1"
+    ]
+  },
+  "maul.hit": {
+    "subtitle": "subtitles.tempest_maul.hit",
+    "sounds": [
+      "hero_arsenal:maul_hit1"
+    ]
+  },
+  "maul.smash": {
+    "subtitle": "subtitles.tempest_maul.smash",
+    "sounds": [
+      "hero_arsenal:maul_smash1"
+    ]
+  },
+  "maul.return": {
+    "subtitle": "subtitles.tempest_maul.return",
+    "sounds": [
+      "hero_arsenal:maul_return1"
+    ]
+  },
+  "maul.catch": {
+    "subtitle": "subtitles.tempest_maul.catch",
+    "sounds": [
+      "hero_arsenal:maul_catch1"
+    ]
+  },
+  "maul.plant": {
+    "subtitle": "subtitles.tempest_maul.plant",
+    "sounds": [
+      "hero_arsenal:maul_plant1"
+    ]
+  },
+  "maul.recall": {
+    "subtitle": "subtitles.tempest_maul.recall",
+    "sounds": [
+      "hero_arsenal:maul_recall1"
+    ]
+  },
+  "maul.thunder": {
+    "subtitle": "subtitles.tempest_maul.thunder",
+    "sounds": [
+      "hero_arsenal:maul_thunder1"
+    ]
+  },
+  "maul.chain": {
+    "subtitle": "subtitles.tempest_maul.chain",
+    "sounds": [
+      "hero_arsenal:maul_chain1"
+    ]
+  },
+  "maul.fly_start": {
+    "subtitle": "subtitles.tempest_maul.fly_start",
+    "sounds": [
+      "hero_arsenal:maul_fly_start1"
+    ]
+  },
+  "maul.fly_loop": {
+    "subtitle": "subtitles.tempest_maul.fly_loop",
+    "sounds": [
+      "hero_arsenal:maul_fly_loop1"
+    ]
+  },
+  "maul.slam": {
+    "subtitle": "subtitles.tempest_maul.slam",
+    "sounds": [
+      "hero_arsenal:maul_slam1"
+    ]
+  },
+  "maul.unworthy": {
+    "subtitle": "subtitles.tempest_maul.unworthy",
+    "sounds": [
+      "hero_arsenal:maul_unworthy1"
+    ]
+  },
+  "maul.imprint": {
+    "subtitle": "subtitles.tempest_maul.imprint",
+    "sounds": [
+      "hero_arsenal:maul_imprint1"
+    ]
   }
 }

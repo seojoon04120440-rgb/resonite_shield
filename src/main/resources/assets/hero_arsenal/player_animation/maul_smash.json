@@ -1,0 +1,153 @@
+{
+  "name": "maul_smash",
+  "author": "tempest_maul",
+  "description": "Tempest Maul motion",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 14,
+    "stopTick": 17,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -2.95,
+          "yaw": 0.1,
+          "roll": 0.1
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -2.6,
+          "yaw": -0.3,
+          "roll": -0.1
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "torso": {
+          "pitch": -0.1,
+          "yaw": 0.1
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINEXPO",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -0.7,
+          "yaw": -0.1,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINEXPO",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -0.8,
+          "yaw": 0.25,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINEXPO",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.14,
+          "yaw": -0.1
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINEXPO",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": -0.12
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINEXPO",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.12
+        }
+      },
+      {
+        "tick": 6,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -0.75,
+          "yaw": -0.1,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 6,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.12
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightArm": {
+          "pitch": 0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "torso": {
+          "yaw": 0.0,
+          "pitch": 0.0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.0
+        }
+      }
+    ]
+  }
+}
