@@ -69,7 +69,7 @@ public final class MaulFx {
         Matrix4f mat = m.peek().getPositionMatrix();
         VertexConsumer vc = imm.getBuffer(ModRenderLayers.ENERGY_RIBBON);
         for (AbstractClientPlayerEntity p : client.world.getPlayers()) {
-            if (p.isInvisible() || p.isSpectator() || p.squaredDistanceTo(cam) > 128 * 128) continue;
+            if (p.isInvisible() || p.isSpectator() || p.squaredDistanceTo(cam) > 64 * 64) continue;
             ItemStack s = TempestMaulItem.held(p);
             boolean firstPersonSelf = p == client.player && client.options.getPerspective().isFirstPerson();
             Vec3d shift = p.getLerpedPos(td).subtract(p.getPos());

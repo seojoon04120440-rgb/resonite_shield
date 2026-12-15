@@ -347,7 +347,7 @@ public class MaulEntity extends ProjectileEntity {
 
     @Override
     public boolean shouldRender(double distance) {
-        return distance < 160 * 160;
+        return distance < 96 * 96;
     }
 
     @Override

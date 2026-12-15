@@ -52,7 +52,7 @@ public final class FormationRenderer {
             if (p.isInvisible() || p.isSpectator()) continue;
             ItemStack stack = OrbitBandsItem.held(p);
             if (stack.isEmpty()) continue;
-            if (p.squaredDistanceTo(cam) > 96 * 96) continue;
+            if (p.squaredDistanceTo(cam) > 64 * 64) continue;
             int tint = OrbitBandsItem.getTint(stack);
             int avail = OrbitBandsItem.available(stack);
 

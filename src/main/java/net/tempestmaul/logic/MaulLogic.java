@@ -314,8 +314,8 @@ public final class MaulLogic {
         p.velocityModified = true;
         p.fallDistance = 0f;
         Vec3d h = handPosition(p).add(look.multiply(0.6)).add(0, 0.5, 0);
-        if (t % 2 == 0) world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, h.x, h.y, h.z, 3, 0.15, 0.15, 0.15, 0.2);
-        if (t % 3 == 0) world.spawnParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.5, p.getZ(), 1, 0.2, 0.2, 0.2, 0.01);
+        if (t % 4 == 0) world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, h.x, h.y, h.z, 3, 0.15, 0.15, 0.15, 0.2);
+        if (t % 6 == 0) world.spawnParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.5, p.getZ(), 1, 0.2, 0.2, 0.2, 0.01);
         if (t % MaulConfig.FLY_SOUND_INTERVAL == 0) {
             world.playSound(null, p.getX(), p.getY(), p.getZ(), MaulSounds.FLY_LOOP, SoundCategory.PLAYERS, 0.8f, 0.9f + world.random.nextFloat() * 0.2f);
         }
@@ -359,7 +359,7 @@ public final class MaulLogic {
         p.setVelocity(v.x * 0.92, -MaulConfig.SLAM_DIVE_SPEED, v.z * 0.92);
         p.velocityModified = true;
         Vec3d h = p.getPos();
-        world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, h.x, h.y, h.z, 4, 0.25, 0.4, 0.25, 0.15);
+        if (t % 2 == 0) world.spawnParticles(ParticleTypes.ELECTRIC_SPARK, h.x, h.y, h.z, 3, 0.25, 0.4, 0.25, 0.15);
     }
 
     private static void slamImpact(ServerPlayerEntity p) {
@@ -406,8 +406,8 @@ public final class MaulLogic {
         world.spawnParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y + 0.3, c.z, 1, 0, 0, 0, 0);
         world.spawnParticles(ParticleTypes.FLASH, c.x, c.y + 0.5, c.z, 1, 0, 0, 0, 0);
         BlockState ground = world.getBlockState(BlockPos.ofFloored(c.x, c.y - 0.2, c.z));
-        for (int i = 0; i < 64; i++) {
-            double a = Math.PI * 2 * i / 64;
+        for (int i = 0; i < 40; i++) {
+            double a = Math.PI * 2 * i / 40;
             double rr = 0.7 + world.random.nextDouble() * r * 0.6;
             double x = c.x + Math.cos(a) * rr, z = c.z + Math.sin(a) * rr;
             if (!ground.isAir()) {
