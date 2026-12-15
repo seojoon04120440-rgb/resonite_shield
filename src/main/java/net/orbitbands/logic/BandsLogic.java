@@ -619,6 +619,8 @@ public final class BandsLogic {
                 }
             }
             if (!OrbitBandsItem.isGuarding(p)) DOME_UP.remove(p.getUuid());
+            // 보험: 보호 중에는 쌓인 낙하 거리 자체를 매 틱 지운다
+            if (!p.isOnGround() && (SAFE_FALL.containsKey(p.getUuid()) || SLAM.containsKey(p.getUuid()))) p.fallDistance = 0f;
 
             ItemStack stack = OrbitBandsItem.held(p);
             Long chargeStart = CHARGING.get(p.getUuid());
