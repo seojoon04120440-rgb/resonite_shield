@@ -21,8 +21,16 @@ import net.minecraft.util.math.Vec3d;
 import net.tempestmaul.client.render.CameraShake;
 
 public class KrakenClient implements ClientModInitializer {
+    /** 리그 전용 키 (방패 키를 빌려 쓰지 않는다). 키 상태는 KeyEdge 로 직접 읽어 다른 모드와 키가 겹쳐도 동작. */
+    public static net.minecraft.client.option.KeyBinding deployKey, sweepKey;
+
     @Override
     public void onInitializeClient() {
+        String cat = "category.hero_arsenal.kraken";
+        deployKey = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(new net.minecraft.client.option.KeyBinding(
+                "key.hero_arsenal.kraken_deploy", net.minecraft.client.util.InputUtil.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_R, cat));
+        sweepKey = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(new net.minecraft.client.option.KeyBinding(
+                "key.hero_arsenal.kraken_sweep", net.minecraft.client.util.InputUtil.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_G, cat));
         KrakenItemRenderer ir = new KrakenItemRenderer();
         BuiltinItemRendererRegistry.INSTANCE.register(KrakenItems.KRAKEN_RIG, ir);
         BuiltinItemRendererRegistry.INSTANCE.register(KrakenItems.REINFORCED_KRAKEN_RIG, ir);
@@ -42,8 +50,8 @@ public class KrakenClient implements ClientModInitializer {
                                 log.info("[크라켄 진단] {}", line);
                                 ctx.getSource().sendFeedback(net.minecraft.text.Text.literal(line));
                             }
-                            var key = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(net.resonite.shield.client.ResoniteShieldClient.throwKey);
-                            String k = "R키 바인딩=" + key.getTranslationKey() + " sim=" + (net.kraken.client.sim.RigSims.get(pl.getId()) != null);
+                            var key = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(deployKey);
+                            String k = "전개 키=" + key.getTranslationKey() + " sim=" + (net.kraken.client.sim.RigSims.get(pl.getId()) != null);
                             log.info("[크라켄 진단] {}", k);
                             ctx.getSource().sendFeedback(net.minecraft.text.Text.literal(k));
                             return 1;

@@ -5,8 +5,8 @@
   "item.hero_arsenal.resonite_shield": "레조나이트 방패",
   "entity.hero_arsenal.resonite_shield": "레조나이트 방패",
   "category.resonite_shield": "레조나이트 방패",
-  "key.resonite_shield.throw": "방패 투척·귀환 / 커프 모드 전환 / 촉수 전개",
-  "key.resonite_shield.bash": "쉴드 배시 / 커프 전투 웹 / 촉수 쓸어치기",
+  "key.resonite_shield.throw": "방패 투척·귀환 / 커프 모드 전환",
+  "key.resonite_shield.bash": "쉴드 배시 / 커프 전투 웹",
   "tooltip.resonite_shield.in_flight": "비행 중 – 투척 키로 불러들이기",
   "tooltip.resonite_shield.guard": "우클릭 꾹: 방어 (즉시 발동, 낙하 피해 85% 감소)",
   "tooltip.resonite_shield.throw": "R 또는 방어 중 좌클릭(허공): 투척 – 벽에 튕기고 적 최대 4체 연쇄",
@@ -241,7 +241,7 @@
   "item.hero_arsenal.kraken_arm": "크라켄 촉수",
   "tooltip.kraken.desc": "등에 메는 4촉수 하네스. 과열·고장 없음",
   "tooltip.kraken.desc_reinforced": "Create 부품으로 강화: 사거리·피해·넉백·기동 강화, 스파크·잔상",
-  "tooltip.kraken.ctrl.deploy": "R (또는 우클릭): 촉수 전개 / 수납",
+  "tooltip.kraken.ctrl.deploy": "R: 촉수 전개 / 수납 (등에 끼고 빈손이면 웅크리기+우클릭도 됨)",
   "tooltip.kraken.ctrl.strike": "좌클릭: 촉수 찌르기 (바닥·벽이면 내려찍기)",
   "tooltip.kraken.ctrl.grab": "우클릭: 생물·아이템·블록을 집게로 낚아채기 / 한 번 더 = 놓기",
   "tooltip.kraken.ctrl.throw": "웅크리기+우클릭: 쥔 것을 던지기",
@@ -263,5 +263,8 @@
   "subtitles.kraken.impact": "충돌",
   "subtitles.kraken.leap": "촉수 도약",
   "subtitles.kraken.spark": "스파크",
-  "tooltip.kraken.ctrl.trinket": "장신구 등(Back) 슬롯에 낄 수 있음 (Trinkets / Curios Fabric): 손이 자유로움, 빈손이면 클릭으로 조작"
+  "tooltip.kraken.ctrl.trinket": "장신구 등(Back) 슬롯에 낄 수 있음 (Trinkets / Curios Fabric): 손이 자유로움, 빈손이면 클릭으로 조작",
+  "key.hero_arsenal.kraken_deploy": "크라켄 리그: 촉수 전개/수납",
+  "key.hero_arsenal.kraken_sweep": "크라켄 리그: 4촉수 쓸어치기",
+  "category.hero_arsenal.kraken": "크라켄 리그"
 }

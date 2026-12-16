@@ -5,8 +5,8 @@
   "item.hero_arsenal.resonite_shield": "Resonite Shield",
   "entity.hero_arsenal.resonite_shield": "Resonite Shield",
   "category.resonite_shield": "Resonite Shield",
-  "key.resonite_shield.throw": "Throw/Recall Shield · Cuffs Mode · Deploy Tentacles",
-  "key.resonite_shield.bash": "Shield Bash · Cuffs Combat Web · Quad Sweep",
+  "key.resonite_shield.throw": "Throw/Recall Shield · Cuffs Mode",
+  "key.resonite_shield.bash": "Shield Bash · Cuffs Combat Web",
   "tooltip.resonite_shield.in_flight": "In flight – press the throw key to recall",
   "tooltip.resonite_shield.guard": "Hold right-click: guard (instant, -85% fall damage)",
   "tooltip.resonite_shield.throw": "R, or left-click into the air while guarding: throw – ricochets and chains up to 4 enemies",
@@ -241,7 +241,7 @@
   "item.hero_arsenal.kraken_arm": "Kraken Arm",
   "tooltip.kraken.desc": "A four-tentacle back harness. No overheating, no breakdowns",
   "tooltip.kraken.desc_reinforced": "Create-reinforced: more reach, damage, knockback and mobility; sparks and afterimages",
-  "tooltip.kraken.ctrl.deploy": "R (or right click): deploy / retract tentacles",
+  "tooltip.kraken.ctrl.deploy": "R: deploy / retract (worn + empty hand: sneak + right click also works)",
   "tooltip.kraken.ctrl.strike": "Left click: tentacle strike (slams ground and walls)",
   "tooltip.kraken.ctrl.grab": "Right click: grab a mob, item or block / again to drop",
   "tooltip.kraken.ctrl.throw": "Sneak + right click: throw what you hold",
@@ -263,5 +263,8 @@
   "subtitles.kraken.impact": "Crash",
   "subtitles.kraken.leap": "Tentacle leap",
   "subtitles.kraken.spark": "Sparks",
-  "tooltip.kraken.ctrl.trinket": "Fits the accessory back slot (Trinkets / Curios Fabric): hands free, click with an empty hand to control"
+  "tooltip.kraken.ctrl.trinket": "Fits the accessory back slot (Trinkets / Curios Fabric): hands free, click with an empty hand to control",
+  "key.hero_arsenal.kraken_deploy": "Kraken Rig: Deploy/Retract",
+  "key.hero_arsenal.kraken_sweep": "Kraken Rig: Quad Sweep",
+  "category.hero_arsenal.kraken": "Kraken Rig"
 }

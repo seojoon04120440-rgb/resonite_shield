@@ -18,7 +18,7 @@ import net.tempestmaul.client.render.CameraShake;
 
 /**
  * 내 클라이언트의 크라켄 리그 조작과 기동.
- *  R: 전개/수납 · G: 4촉수 쓸어치기 · 좌클릭: 촉수 찌르기(바닥·벽이면 내려찍기)
+ *  R(전용 키): 전개/수납 · G(전용 키): 4촉수 쓸어치기 · 등에 끼고 빈손이면 웅크리기+우클릭으로도 전개 · 좌클릭: 촉수 찌르기(바닥·벽이면 내려찍기)
  *  우클릭: 낚아채기(생물·아이템·블록) / 쥔 상태면 놓기 · 웅크리기+우클릭: 쥔 것 던지기
  *  점프 꾹: 촉수로 땅을 짚고 떠서 걷기 (높이 유지, 빠른 보행)
  *  벽을 향해 앞으로: 촉수를 벽에 박으며 등반 / 벽에서 웅크리기: 매달려 멈춤 / 꼭대기에서 넘어감
@@ -55,15 +55,22 @@ public final class KrakenController {
         boolean deployed = KrakenRigItem.isDeployed(rig);
         boolean main = KrakenRigItem.isRig(p.getMainHandStack());
         boolean screen = c.currentScreen != null;
-        // R = 전개/수납, G = 쓸어치기 (방패·커프와 같은 키: 리그를 들었을 때만 리그가 가져간다)
+        // 리그 전용 키: 전개/수납(R), 쓸어치기(G)
         boolean toggle = false, sweep = false;
-        while (net.resonite.shield.client.KeyEdge.consume(net.resonite.shield.client.ResoniteShieldClient.throwKey)) toggle = true;
-        while (net.resonite.shield.client.KeyEdge.consume(net.resonite.shield.client.ResoniteShieldClient.bashKey)) sweep = true;
+        while (net.resonite.shield.client.KeyEdge.consume(KrakenClient.deployKey)) toggle = true;
+        while (net.resonite.shield.client.KeyEdge.consume(KrakenClient.sweepKey)) sweep = true;
+        if (!screen && sweep && deployed) send(KrakenNet.OP_SWEEP);
+        // 예비 전개: 등에 끼고 빈손이면 웅크리기+우클릭으로도 펴고 접는다 (키를 바꿨거나 잊었을 때)
+        boolean worn = !main && !KrakenRigItem.isRig(p.getOffHandStack()) && p.getMainHandStack().isEmpty();
+        if (worn && !deployed && p.isSneaking() && !screen) {
+            boolean use = false;
+            while (c.options.useKey.wasPressed()) use = true;
+            if (use) toggle = true;
+        }
         if (!screen && toggle) {
-            org.slf4j.LoggerFactory.getLogger("hero_arsenal/kraken").info("[크라켄 리그] R → 전개 요청 보냄");
+            org.slf4j.LoggerFactory.getLogger("hero_arsenal/kraken").info("[크라켄 리그] 전개/수납 요청 보냄");
             send(KrakenNet.OP_DEPLOY);
         }
-        if (!screen && sweep && deployed) send(KrakenNet.OP_SWEEP);
         // 등 슬롯에 끼고 빈손이면 클릭도 촉수가 가져간다 (촉수를 편 상태에서만)
         boolean freeHand = !main && p.getMainHandStack().isEmpty() && deployed;
         if ((main || freeHand) && !screen) {
