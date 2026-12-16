@@ -35,7 +35,7 @@ public final class TrinketsCompat {
             Optional<?> opt = (Optional<?>) getComponent.invoke(null, e);
             if (opt == null || opt.isEmpty()) return ItemStack.EMPTY;
             Object comp = opt.get();
-            Method getEquipped = comp.getClass().getMethod("getEquipped", Predicate.class);
+            Method getEquipped = Class.forName("dev.emi.trinkets.api.TrinketComponent").getMethod("getEquipped", Predicate.class);
             List<?> list = (List<?>) getEquipped.invoke(comp, pred);
             for (Object o : list) {
                 if (o instanceof net.minecraft.util.Pair<?, ?> pair && pair.getRight() instanceof ItemStack s && pred.test(s)) return s;

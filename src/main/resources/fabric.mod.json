@@ -76,6 +76,7 @@
   },
   "suggests": {
     "trinkets": "*",
-    "curios": "*"
+    "curios": "*",
+    "accessories": "*"
   }
 }

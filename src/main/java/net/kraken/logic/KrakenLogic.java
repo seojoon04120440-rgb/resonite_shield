@@ -90,7 +90,7 @@ public final class KrakenLogic {
 
     private static void toggle(ServerPlayerEntity p, ItemStack rig) {
         boolean d = !KrakenRigItem.isDeployed(rig);
-        KrakenRigItem.setDeployed(rig, d);
+        KrakenRigItem.setDeployed(p, d);
         ServerWorld w = p.getServerWorld();
         boolean rf = KrakenRigItem.isReinforced(rig);
         w.playSound(null, p.getX(), p.getY() + 1, p.getZ(), d ? KrakenSounds.DEPLOY : KrakenSounds.RETRACT, SoundCategory.PLAYERS, 1f, rf ? 0.9f : 1f);

@@ -48,9 +48,22 @@ public class KrakenRigItem extends Item {
     public static ItemStack held(PlayerEntity p) {
         if (isRig(p.getMainHandStack())) return p.getMainHandStack();
         if (isRig(p.getOffHandStack())) return p.getOffHandStack();
-        ItemStack t = net.kraken.compat.TrinketsCompat.find(p, KrakenRigItem::isRig);
-        if (!t.isEmpty()) return t;
-        return net.kraken.compat.CuriosCompat.find(p, KrakenRigItem::isRig);
+        return net.kraken.compat.AccessoryCompat.find(p, KrakenRigItem::isRig).stack();
+    }
+
+    /** 전개 상태 바꾸기: 손에 든 건 그 자리에서, 장신구 칸에 낀 건 고친 복사본을 칸에 다시 넣는다 (저장·동기화되도록). */
+    public static void setDeployed(PlayerEntity p, boolean v) {
+        if (isRig(p.getMainHandStack())) {
+            setDeployed(p.getMainHandStack(), v);
+        } else if (isRig(p.getOffHandStack())) {
+            setDeployed(p.getOffHandStack(), v);
+        } else {
+            net.kraken.compat.AccessoryCompat.Worn w = net.kraken.compat.AccessoryCompat.find(p, KrakenRigItem::isRig);
+            if (w.stack().isEmpty()) return;
+            ItemStack copy = w.stack().copy();
+            setDeployed(copy, v);
+            w.writer().accept(copy);
+        }
     }
 
     /** 손이 아니라 장신구(등) 슬롯에 낀 상태인가 */
