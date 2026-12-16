@@ -75,6 +75,7 @@
     "orbit_bands": "*"
   },
   "suggests": {
-    "trinkets": "*"
+    "trinkets": "*",
+    "curios": "*"
   }
 }

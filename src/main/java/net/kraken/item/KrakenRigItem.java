@@ -48,7 +48,9 @@ public class KrakenRigItem extends Item {
     public static ItemStack held(PlayerEntity p) {
         if (isRig(p.getMainHandStack())) return p.getMainHandStack();
         if (isRig(p.getOffHandStack())) return p.getOffHandStack();
-        return net.kraken.compat.TrinketsCompat.find(p, KrakenRigItem::isRig);
+        ItemStack t = net.kraken.compat.TrinketsCompat.find(p, KrakenRigItem::isRig);
+        if (!t.isEmpty()) return t;
+        return net.kraken.compat.CuriosCompat.find(p, KrakenRigItem::isRig);
     }
 
     /** 손이 아니라 장신구(등) 슬롯에 낀 상태인가 */
