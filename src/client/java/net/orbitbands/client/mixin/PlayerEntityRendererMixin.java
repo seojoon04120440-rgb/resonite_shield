@@ -20,5 +20,7 @@ public abstract class PlayerEntityRendererMixin {
                                        AbstractClientPlayerEntity player, ModelPart arm, ModelPart sleeve, CallbackInfo ci) {
         boolean left = arm == ((PlayerEntityRenderer) (Object) this).getModel().leftArm;
         WornBands.renderOnArm(matrices, vertexConsumers, light, player, arm, left);
+        net.gatering.client.render.GateRingWorn.renderOnArm(matrices, vertexConsumers, light, player, arm, left);
+        net.tremor.client.render.GauntletWorn.renderOnArm(matrices, vertexConsumers, light, player, arm, left);
     }
 }

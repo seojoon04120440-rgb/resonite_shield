@@ -322,5 +322,59 @@
     "sounds": [
       "hero_arsenal:gate_close1"
     ]
+  },
+  "tremor.meteor_hum": {
+    "subtitle": "subtitles.tremor.meteor_hum",
+    "sounds": [
+      "hero_arsenal:tremor_meteor_hum1"
+    ]
+  },
+  "tremor.extract_charge": {
+    "subtitle": "subtitles.tremor.extract_charge",
+    "sounds": [
+      "hero_arsenal:tremor_extract_charge1"
+    ]
+  },
+  "tremor.extract_burst": {
+    "subtitle": "subtitles.tremor.extract_burst",
+    "sounds": [
+      "hero_arsenal:tremor_extract_burst1"
+    ]
+  },
+  "tremor.blast": {
+    "subtitle": "subtitles.tremor.blast",
+    "sounds": [
+      "hero_arsenal:tremor_blast1"
+    ]
+  },
+  "tremor.charge": {
+    "subtitle": "subtitles.tremor.charge",
+    "sounds": [
+      "hero_arsenal:tremor_charge1"
+    ]
+  },
+  "tremor.mega": {
+    "subtitle": "subtitles.tremor.mega",
+    "sounds": [
+      "hero_arsenal:tremor_mega1"
+    ]
+  },
+  "tremor.recoil": {
+    "subtitle": "subtitles.tremor.recoil",
+    "sounds": [
+      "hero_arsenal:tremor_recoil1"
+    ]
+  },
+  "tremor.punch": {
+    "subtitle": "subtitles.tremor.punch",
+    "sounds": [
+      "hero_arsenal:tremor_punch1"
+    ]
+  },
+  "tremor.slam": {
+    "subtitle": "subtitles.tremor.slam",
+    "sounds": [
+      "hero_arsenal:tremor_slam1"
+    ]
   }
 }

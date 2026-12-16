@@ -1,0 +1,38 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    " CSC ",
+    "EPGPE",
+    " CSC "
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "hero_arsenal:xeno_core_shard"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "G": {
+      "item": "hero_arsenal:tremor_gauntlet"
+    }
+  },
+  "result": {
+    "item": "hero_arsenal:overclocked_tremor_gauntlet",
+    "count": 1
+  }
+}

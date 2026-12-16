@@ -44,6 +44,9 @@ public class GateRingClient implements ClientModInitializer {
         EntityRendererRegistry.register(GateEntities.PORTAL, PortalRenderer::new);
         BuiltinItemRendererRegistry.INSTANCE.register(GateItems.GATE_RING, new GateRingItemRenderer());
         WorldRenderEvents.LAST.register(AimPreview::render);
+        net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
+            if (renderer instanceof net.minecraft.client.render.entity.PlayerEntityRenderer pr) helper.register(new net.gatering.client.render.GateRingWorn(pr));
+        });
         String cat = "category.gate_ring";
         shutterKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gate_ring.shutter", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_K, cat));
         menuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gate_ring.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_U, cat));

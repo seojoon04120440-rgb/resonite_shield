@@ -3,7 +3,7 @@
   "id": "hero_arsenal",
   "version": "${version}",
   "name": "Hero Arsenal",
-  "description": "영웅 무기고: 레조나이트 방패, 궤도 고리, 폭풍추. 투척·도탄·연쇄·부메랑, 고리 기술, 망치 투척·벼락·연쇄 번개·비행·슬램. Create 가공 레시피 연동.",
+  "description": "영웅 무기고: 레조나이트 방패, 궤도 고리, 폭풍추, 관문 반지, 진동 건틀릿.",
   "authors": [
     "hero_arsenal"
   ],
@@ -15,13 +15,15 @@
       "net.resonite.shield.ResoniteShieldMod",
       "net.orbitbands.OrbitBandsMod",
       "net.tempestmaul.TempestMaulMod",
-      "net.gatering.GateRingMod"
+      "net.gatering.GateRingMod",
+      "net.tremor.TremorMod"
     ],
     "client": [
       "net.resonite.shield.client.ResoniteShieldClient",
       "net.orbitbands.client.OrbitBandsClient",
       "net.tempestmaul.client.TempestMaulClient",
-      "net.gatering.client.GateRingClient"
+      "net.gatering.client.GateRingClient",
+      "net.tremor.client.TremorClient"
     ]
   },
   "mixins": [

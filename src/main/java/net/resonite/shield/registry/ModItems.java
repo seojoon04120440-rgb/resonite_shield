@@ -53,6 +53,11 @@ public final class ModItems {
                     entries.add(net.gatering.registry.GateItems.SPARK_SHARD);
                     entries.add(net.gatering.registry.GateItems.MYSTIC_ALLOY_INGOT);
                     entries.add(net.gatering.registry.GateItems.ASTRAL_PLATE);
+                    entries.add(net.tremor.registry.TremorItems.TREMOR_GAUNTLET);
+                    entries.add(net.tremor.registry.TremorItems.OVERCLOCKED_GAUNTLET);
+                    entries.add(net.tremor.registry.TremorItems.XENO_CORE_SHARD);
+                    entries.add(net.tremor.registry.TremorItems.EMBEDDED_GAUNTLET_ITEM);
+                    entries.add(net.tremor.registry.TremorItems.METEOR_CORE_ITEM);
                 })
                 .build());
     }

@@ -25,7 +25,9 @@ public abstract class HeldItemRendererMixin {
                                      float swingProgress, ItemStack item, float equipProgress, MatrixStack matrices,
                                      VertexConsumerProvider vertexConsumers, int light, CallbackInfo ci) {
         if (player.isInvisible() || player.isUsingSpyglass()) return;
-        boolean bandsHere = OrbitBandsItem.isBands(item);
+        // 고리·관문 반지·진동 건틀릿은 손에 끼는 것이라 1인칭에서 맨팔을 그리고 팔 위에 따로 그린다
+        boolean bandsHere = OrbitBandsItem.isBands(item) || net.gatering.item.GateRingItem.isRing(item)
+                || net.tremor.item.TremorGauntletItem.isGauntlet(item);
         boolean bareOffhand = hand == Hand.OFF_HAND && item.isEmpty() && OrbitBandsItem.isBands(player.getMainHandStack());
         if (!bandsHere && !bareOffhand) return;
         Arm arm = hand == Hand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
