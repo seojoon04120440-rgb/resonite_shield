@@ -21,8 +21,8 @@ public final class RigRenderer {
     private RigRenderer() {}
 
     private static final float[] EYE = {1.0f, 0.16f, 0.1f};
-    private static final float[] EYE_R = {1.0f, 0.72f, 0.2f};
-    private static final float[] AMBER = {1.0f, 0.62f, 0.15f};
+    private static final float[] EYE_R = {0.3f, 0.85f, 1.0f};
+    private static final float[] AMBER = {0.35f, 0.8f, 1.0f};
 
     public static void render(WorldRenderContext ctx) {
         MinecraftClient c = MinecraftClient.getInstance();
@@ -40,10 +40,13 @@ public final class RigRenderer {
             if (!(e instanceof AbstractClientPlayerEntity pl) || pl.isInvisible()) continue;
             if (e.squaredDistanceTo(cam) > 128 * 128) continue;
             boolean fp = pl == c.player && c.options.getPerspective().isFirstPerson();
-            double r0 = 0.13 * (s.reinforced ? 1.08 : 1.0), r1 = 0.075 * (s.reinforced ? 1.08 : 1.0);
+            double r0 = 0.11 * (s.reinforced ? 1.06 : 1.0), r1 = 0.062 * (s.reinforced ? 1.06 : 1.0);
+            // 접힌 상태에서는 소켓 밖으로 나온 짧은 마디 + 집게만, 펼칠수록 마디가 하나씩 밀려 나온다
+            float ext = net.minecraft.util.math.MathHelper.lerp(td, s.extPrev, s.ext);
+            int count = Math.max(4, Math.min(RigSim.N, Math.round(4 + (RigSim.N - 4) * (ext - 0.22f) / 0.78f)));
             for (int i = 0; i < RigSim.T; i++) {
-                Vec3d[] pts = new Vec3d[RigSim.N];
-                for (int j = 0; j < RigSim.N; j++) pts[j] = s.node(i, j, td);
+                Vec3d[] pts = new Vec3d[count];
+                for (int j = 0; j < count; j++) pts[j] = s.node(i, j, td);
                 TentacleMesh.chain(m, imm, pts, r0, r1, p -> WorldRenderer.getLightmapCoordinates(c.world, BlockPos.ofFloored(p)),
                         fp ? 5 : 0, s.reinforced, s.clawOpen(i, td), s.spin[i] * 0.2f + i * 0.7f, s.reinforced ? EYE_R : EYE);
             }

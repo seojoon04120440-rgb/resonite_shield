@@ -141,10 +141,10 @@ public class OrbitBandsClient implements ClientModInitializer {
         ClientPlayerEntity p = client.player;
         if (p != null) {
             boolean holding = !OrbitBandsItem.held(p).isEmpty();
-            while (whipKey.wasPressed()) if (holding) send(BandsLogic.ACTION_WHIP);
-            while (volleyKey.wasPressed()) if (holding) send(BandsLogic.ACTION_VOLLEY);
-            while (formKey.wasPressed()) if (holding) send(BandsLogic.ACTION_FORM);
-            while (tintKey.wasPressed()) if (holding) send(BandsLogic.ACTION_TINT);
+            while (net.resonite.shield.client.KeyEdge.consume(whipKey)) if (holding) send(BandsLogic.ACTION_WHIP);
+            while (net.resonite.shield.client.KeyEdge.consume(volleyKey)) if (holding) send(BandsLogic.ACTION_VOLLEY);
+            while (net.resonite.shield.client.KeyEdge.consume(formKey)) if (holding) send(BandsLogic.ACTION_FORM);
+            while (net.resonite.shield.client.KeyEdge.consume(tintKey)) if (holding) send(BandsLogic.ACTION_TINT);
         }
         if (client.world == null) return;
         GRAPPLING.clear();

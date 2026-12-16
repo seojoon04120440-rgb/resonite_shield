@@ -30,7 +30,7 @@ public class KrakenItemRenderer implements BuiltinItemRendererRegistry.DynamicIt
     }
 
     private static final float[] EYE = {1.0f, 0.16f, 0.1f};
-    private static final float[] EYE_R = {1.0f, 0.72f, 0.2f};
+    private static final float[] EYE_R = {0.3f, 0.85f, 1.0f};
 
     @Override
     public void render(ItemStack stack, ModelTransformationMode mode, MatrixStack m, VertexConsumerProvider vcp, int light, int overlay) {

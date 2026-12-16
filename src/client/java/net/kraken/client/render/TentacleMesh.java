@@ -112,7 +112,7 @@ public final class TentacleMesh {
             double ra = MathHelper.lerp(fa, r0, r1), rb = MathHelper.lerp(fb, r0, r1);
             float vv0 = (float) (j % 4) / 4f * 0.5f + 0.5f, vv1 = vv0 + 0.125f;
             tube(c, a, b, nn, bn, ra * 0.8, rb * 0.8, 8, 32, 48, vv0, vv1);
-            disc(c, a.add(tn.multiply(len * 0.5)), tn, nn, bn, ra * 0.78, ra * 1.18, len * 0.42, 10, 0, 32);
+            disc(c, a.add(tn.multiply(len * 0.5)), tn, nn, bn, ra * 0.78, ra * 1.12, len * 0.5, 12, 0, 32);
         }
         // 집게
         Vec3d tip = pts[n - 1];
@@ -172,7 +172,28 @@ public final class TentacleMesh {
         v(c, cb[0], tn, 0.8f, 0.5f); v(c, cb[1], tn, 0.85f, 0.5f); v(c, cb[2], tn, 0.85f, 0.55f); v(c, cb[3], tn, 0.8f, 0.55f);
     }
 
-    /** 하네스 (등판) — 플레이어 몸 모델 좌표(px): 척추 상자 + 소켓 4개 */
+    /** 축 정렬 상자 (px 단위, 텍스처 구간 u0..u1) */
+    private static void box(Ctx c, double x0, double y0, double z0, double x1, double y1, double z1, float u0, float u1) {
+        float a = u0 / TW, b = u1 / TW;
+        Vec3d[][] faces = {
+                {new Vec3d(x0, y0, z1), new Vec3d(x1, y0, z1), new Vec3d(x1, y1, z1), new Vec3d(x0, y1, z1), new Vec3d(0, 0, 1)},
+                {new Vec3d(x1, y0, z0), new Vec3d(x0, y0, z0), new Vec3d(x0, y1, z0), new Vec3d(x1, y1, z0), new Vec3d(0, 0, -1)},
+                {new Vec3d(x0, y0, z0), new Vec3d(x0, y0, z1), new Vec3d(x0, y1, z1), new Vec3d(x0, y1, z0), new Vec3d(-1, 0, 0)},
+                {new Vec3d(x1, y0, z1), new Vec3d(x1, y0, z0), new Vec3d(x1, y1, z0), new Vec3d(x1, y1, z1), new Vec3d(1, 0, 0)},
+                {new Vec3d(x0, y0, z0), new Vec3d(x1, y0, z0), new Vec3d(x1, y0, z1), new Vec3d(x0, y0, z1), new Vec3d(0, -1, 0)},
+                {new Vec3d(x0, y1, z1), new Vec3d(x1, y1, z1), new Vec3d(x1, y1, z0), new Vec3d(x0, y1, z0), new Vec3d(0, 1, 0)}};
+        for (Vec3d[] f : faces) {
+            v(c, f[0], f[4], a, 0.55f);
+            v(c, f[1], f[4], b, 0.55f);
+            v(c, f[2], f[4], b, 0.95f);
+            v(c, f[3], f[4], a, 0.95f);
+        }
+    }
+
+    /**
+     * 하네스 — 플레이어 몸 모델 좌표(px, y 아래로, 등 = +z):
+     * 등판(어두운 강철) + 가로 골 3줄 + 어깨끈 2개 + 허리띠 + 촉수 소켓 4개(붉은 테)
+     */
     public static void harness(MatrixStack m, VertexConsumerProvider vcp, int light, boolean reinforced) {
         Ctx c = new Ctx();
         c.vc = vcp.getBuffer(RenderLayer.getEntityCutoutNoCull(reinforced ? BASE_R : BASE));
@@ -181,18 +202,25 @@ public final class TentacleMesh {
         c.pos = m.peek().getPositionMatrix();
         c.nrm = m.peek().getNormalMatrix();
         c.light = light;
-        Vec3d bk = new Vec3d(0, 0, 1), up = new Vec3d(0, -1, 0), rt = new Vec3d(1, 0, 0);
-        // 척추 (몸 뒤 z=2 에서 3.4 까지 튀어나온 8각 기둥)
-        tube(c, new Vec3d(0, 0.5, 2.9), new Vec3d(0, 11.5, 2.9), rt, bk, 1.3, 1.1, 8, 32, 48, 0.5f, 1f);
-        for (int k = 0; k < 6; k++) disc(c, new Vec3d(0, 1.5 + k * 1.8, 2.9), up, rt, bk, 0.8, 1.6, 0.6, 10, 0, 32);
-        // 소켓 4개 (위 2, 아래 2)
+        // 등판
+        box(c, -3.6, 0.6, 2.05, 3.6, 10.2, 3.1, 32, 48);
+        for (double y : new double[]{2.4, 5.2, 8.0}) box(c, -3.2, y, 3.1, 3.2, y + 0.7, 3.45, 48, 64);
+        // 어깨끈 (몸을 넘어 앞까지)
         for (int s = -1; s <= 1; s += 2) {
-            for (double y : new double[]{2.6, 8.2}) {
-                Vec3d cc = new Vec3d(s * 2.7, y, 3.0);
-                Vec3d ax = new Vec3d(s * 0.6, y < 5 ? -0.5 : 0.15, 1).normalize();
+            box(c, s * 2.4 - 0.7, -0.25, -2.25, s * 2.4 + 0.7, 0.55, 2.3, 32, 40);
+            box(c, s * 2.4 - 0.7, 0.0, -2.3, s * 2.4 + 0.7, 5.0, -2.05, 32, 40);
+        }
+        // 허리띠
+        box(c, -4.2, 9.2, -2.3, 4.2, 10.6, 2.3, 32, 40);
+        box(c, -1.0, 9.0, -2.5, 1.0, 10.8, -2.25, 48, 56);
+        // 소켓 4개 (위 2, 아래 2) — 등판에서 뒤·바깥으로 기울어진 짧은 원통
+        for (int s = -1; s <= 1; s += 2) {
+            for (double y : new double[]{2.6, 8.0}) {
+                Vec3d cc = new Vec3d(s * 2.5, y, 3.1);
+                Vec3d ax = new Vec3d(s * 0.55, y < 5 ? -0.45 : 0.15, 1).normalize();
                 Vec3d n0 = perp(ax), b0 = ax.crossProduct(n0);
-                tube(c, cc.subtract(ax.multiply(0.6)), cc.add(ax.multiply(1.4)), n0, b0, 1.25, 1.0, 10, 48, 64, 0f, 0.3f);
-                disc(c, cc.add(ax.multiply(1.4)), ax, n0, b0, 0.5, 1.35, 0.5, 10, 0, 32);
+                tube(c, cc, cc.add(ax.multiply(1.5)), n0, b0, 1.2, 1.0, 10, 48, 64, 0f, 0.3f);
+                disc(c, cc.add(ax.multiply(1.5)), ax, n0, b0, 0.45, 1.25, 0.45, 10, 0, 32);
             }
         }
         m.pop();

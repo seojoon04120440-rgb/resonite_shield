@@ -145,8 +145,8 @@ public class TempestMaulClient implements ClientModInitializer {
         MaulHud.tick();
         if (p != null) {
             boolean holding = !TempestMaulItem.held(p).isEmpty();
-            while (thunderKey.wasPressed()) if (holding) send(MaulLogic.ACTION_THUNDER);
-            while (slamKey.wasPressed()) if (holding) send(MaulLogic.ACTION_SLAM);
+            while (net.resonite.shield.client.KeyEdge.consume(thunderKey)) if (holding) send(MaulLogic.ACTION_THUNDER);
+            while (net.resonite.shield.client.KeyEdge.consume(slamKey)) if (holding) send(MaulLogic.ACTION_SLAM);
         }
         if (client.world == null) return;
         Set<Integer> alive = new HashSet<>();

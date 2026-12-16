@@ -24,6 +24,12 @@ public final class AccessoryCompat {
     }
 
     private static boolean accessories = true, trinkets = true;
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("hero_arsenal/kraken");
+
+    private static void fail(String what, Throwable t) {
+        if (t instanceof ClassNotFoundException) return;
+        LOG.warn("[크라켄 리그] {} 장신구 연동 실패 — 이 경로는 끕니다", what, t);
+    }
     private static Method accGet, accFirst, entryStack, entryRef, refSet;
 
     public static Worn find(LivingEntity e, Predicate<ItemStack> pred) {
@@ -68,10 +74,9 @@ public final class AccessoryCompat {
                     s.setNbt(n.getNbt());
                 }
             });
-        } catch (ClassNotFoundException ex) {
-            accessories = false;
         } catch (Throwable t) {
             accessories = false;
+            fail("Accessories", t);
         }
         return Worn.NONE;
     }
@@ -97,6 +102,7 @@ public final class AccessoryCompat {
             }
         } catch (Throwable t) {
             trinkets = false;
+            fail("Trinkets", t);
         }
         return Worn.NONE;
     }

@@ -103,8 +103,8 @@ public final class SwingController {
         boolean useDown = !screen && c.options.useKey.isPressed();
         // 전투 웹: R = 모드 순환, G = 발사 (방패와 같은 키, 커프를 들었을 때만 커프가 가져간다), 웅크리기+우클릭(줄 안 걸린 상태) = 발사
         boolean cycle = false, combat = false;
-        while (net.resonite.shield.client.ResoniteShieldClient.throwKey.wasPressed()) cycle = true;
-        while (net.resonite.shield.client.ResoniteShieldClient.bashKey.wasPressed()) combat = true;
+        while (net.resonite.shield.client.KeyEdge.consume(net.resonite.shield.client.ResoniteShieldClient.throwKey)) cycle = true;
+        while (net.resonite.shield.client.KeyEdge.consume(net.resonite.shield.client.ResoniteShieldClient.bashKey)) combat = true;
         GrappleLineEntity cur = GrappleClientState.mainLine(p.getId());
         boolean tethered = cur != null && cur.isAttached();
         if (usePress && p.isSneaking() && !tethered && !useHeld) {

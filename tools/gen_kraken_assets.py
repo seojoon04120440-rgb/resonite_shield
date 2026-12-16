@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_maul_assets import (ASSETS, SR, A, N, NL, crackle, fit, noise, noise_burst, sweep, thump, whoosh, clang, mirror)  # noqa: E402
 
 
-def rig_texture(disc, tube, claw, seed):
+def rig_texture(disc, tube, claw, seed, accent):
     W, H = 64, 32
     img = np.zeros((H, W, 3))
     n = noise(32, 64, 4)
@@ -24,7 +24,8 @@ def rig_texture(disc, tube, claw, seed):
     d = np.array(disc, float)
     img[:, 0:32] = d * (0.82 + 0.3 * n[:, 0:32, None])
     img[(yy % 8 == 0) & (xx < 32)] *= 0.6
-    img[(yy % 8 == 1) & (xx < 32)] = np.minimum(255, img[(yy % 8 == 1) & (xx < 32)] * 1.35)
+    img[(yy % 8 == 1) & (xx < 32)] = np.minimum(255, img[(yy % 8 == 1) & (xx < 32)] * 1.25)
+    img[(yy % 16 == 6) & (xx < 32)] = accent
     img[(xx % 8 == 4) & (yy % 8 == 4) & (xx < 32)] = d * 0.45
     # 관 [32,48): 어두운 강철 + 결
     t = np.array(tube, float)
@@ -91,66 +92,58 @@ def make_sounds():
 
 # 규칙: head 없음, 지속 자세에 다리 없음, 다리 ±0.12, 몸통 pitch ±0.14.
 ANIMS = {
-    # 전개: 두 팔을 활짝 벌리고 가슴을 편다 (촉수가 뒤에서 펼쳐짐)
-    "deploy": (20, False, [
-        (0, "EASEOUTQUAD", {"rightArm": A(-0.3, 0, 0.3), "leftArm": A(-0.3, 0, -0.3), "torso": {"pitch": 0.1, "yaw": 0.0}}),
-        (6, "EASEOUTBACK", {"rightArm": A(-0.6, 0, 1.25), "leftArm": A(-0.6, 0, -1.25), "torso": {"pitch": -0.12},
-                            "rightLeg": {"pitch": -0.06}, "leftLeg": {"pitch": 0.06}}),
-        (14, "EASEINOUTSINE", {"rightArm": A(-0.4, 0, 0.9), "leftArm": A(-0.4, 0, -0.9), "torso": {"pitch": -0.06}}),
-        (20, "EASEINOUTSINE", NL),
-    ]),
-    "retract": (14, False, [
-        (0, "EASEOUTQUAD", {"rightArm": A(-0.4, 0, 0.6), "leftArm": A(-0.4, 0, -0.6), "torso": {"pitch": -0.05, "yaw": 0.0}}),
-        (6, "EASEINOUTSINE", {"rightArm": A(-0.1, 0, 0.05), "leftArm": A(-0.1, 0, -0.05), "torso": {"pitch": 0.1}}),
-        (14, "EASEINOUTSINE", NL),
-    ]),
-    # 찌르기 지시: 촉수가 나가는 쪽 손으로 가리킴
-    "strike": (10, False, [
-        (0, "EASEOUTQUAD", {"rightArm": A(-0.9, 0.3, 0.3), "torso": {"yaw": 0.18, "pitch": 0.0}}),
-        (2, "EASEOUTEXPO", {"rightArm": A(-1.55, -0.1, 0.0), "leftArm": A(-0.3, 0, -0.35), "torso": {"yaw": -0.2, "pitch": 0.06},
-                            "rightLeg": {"pitch": -0.06}, "leftLeg": {"pitch": 0.06}}),
-        (10, "EASEINOUTSINE", NL),
-    ]),
-    # 낚아채기: 손을 뻗었다 움켜쥐며 당김
-    "grab": (14, False, [
-        (0, "EASEOUTQUAD", {"rightArm": A(-1.5, 0.1, 0.0), "leftArm": A(-1.3, -0.2), "torso": {"pitch": 0.08, "yaw": 0.0}}),
-        (4, "EASEINOUTSINE", {"rightArm": A(-1.6, 0.0), "leftArm": A(-1.4, -0.1), "torso": {"pitch": 0.1}}),
-        (8, "EASEOUTQUAD", {"rightArm": A(-0.7, 0.35, 0.3), "leftArm": A(-0.6, -0.35, -0.3), "torso": {"pitch": -0.1},
-                            "rightLeg": {"pitch": 0.08}, "leftLeg": {"pitch": -0.08}}),
-        (14, "EASEINOUTSINE", NL),
-    ]),
-    # 던지기: 두 팔로 밀어냄
-    "throw": (14, False, [
-        (0, "EASEOUTQUAD", {"rightArm": A(-0.4, 0.4, 0.4), "leftArm": A(-0.4, -0.4, -0.4), "torso": {"pitch": -0.12, "yaw": 0.0}}),
-        (4, "EASEOUTEXPO", {"rightArm": A(-1.7, -0.2), "leftArm": A(-1.7, 0.2), "torso": {"pitch": 0.13},
-                            "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.12}}),
-        (14, "EASEINOUTSINE", NL),
-    ]),
-    # 쓸어치기: 몸을 비틀며 팔을 크게
-    "sweep": (16, False, [
-        (0, "EASEOUTQUAD", {"rightArm": A(-0.5, 0, 1.2), "leftArm": A(-0.5, 0, -1.2), "torso": {"yaw": 0.5, "pitch": 0.0}}),
-        (6, "EASEINOUTSINE", {"rightArm": A(-0.6, 0, 1.3), "leftArm": A(-0.6, 0, -1.3), "torso": {"yaw": -0.5},
-                              "rightLeg": {"pitch": 0.1}, "leftLeg": {"pitch": -0.1}}),
+    # 전개: 가슴을 살짝 펴고 팔을 뒤로 조금 (촉수가 뒤에서 펼쳐짐)
+    "deploy": (16, False, [
+        (0, "EASEOUTQUAD", {"rightArm": A(0.1, 0, 0.12), "leftArm": A(0.1, 0, -0.12), "torso": {"pitch": 0.0, "yaw": 0.0}}),
+        (6, "EASEOUTCUBIC", {"rightArm": A(0.25, 0, 0.35), "leftArm": A(0.25, 0, -0.35), "torso": {"pitch": -0.08}}),
         (16, "EASEINOUTSINE", NL),
     ]),
-    "leap": (14, False, [
-        (0, "EASEOUTEXPO", {"rightArm": A(0.5, 0, 0.35), "leftArm": A(0.5, 0, -0.35), "torso": {"pitch": 0.12, "yaw": 0.0},
-                            "rightLeg": {"pitch": 0.12}, "leftLeg": {"pitch": 0.1}}),
-        (8, "EASEINOUTSINE", {"rightArm": A(-0.4, 0, 0.6), "leftArm": A(-0.4, 0, -0.6), "torso": {"pitch": -0.06},
-                              "rightLeg": {"pitch": -0.1}, "leftLeg": {"pitch": -0.12}}),
+    "retract": (10, False, [
+        (0, "EASEOUTQUAD", {"rightArm": A(0.15, 0, 0.2), "leftArm": A(0.15, 0, -0.2), "torso": {"pitch": -0.04, "yaw": 0.0}}),
+        (10, "EASEINOUTSINE", NL),
+    ]),
+    # 찌르기: 촉수 쪽 손으로 짧게 가리킴
+    "strike": (10, False, [
+        (0, "EASEOUTQUAD", {"rightArm": A(-0.5, 0.15), "torso": {"yaw": 0.06, "pitch": 0.0}}),
+        (2, "EASEOUTCUBIC", {"rightArm": A(-1.05, -0.05), "torso": {"yaw": -0.1, "pitch": 0.03}}),
+        (10, "EASEINOUTSINE", NL),
+    ]),
+    # 낚아채기: 손을 펴서 내밀었다가 쥐며 살짝 당김
+    "grab": (14, False, [
+        (0, "EASEOUTQUAD", {"rightArm": A(-1.0, 0.1), "torso": {"pitch": 0.03, "yaw": 0.0}}),
+        (5, "EASEINOUTSINE", {"rightArm": A(-1.1, 0.05), "torso": {"pitch": 0.04}}),
+        (9, "EASEOUTQUAD", {"rightArm": A(-0.55, 0.2, 0.15), "torso": {"pitch": -0.04}}),
         (14, "EASEINOUTSINE", NL),
     ]),
-    # 떠서 걷기: 팔을 살짝 벌려 균형 (천천히 흔들림)
-    "hover": (30, True, [
-        (0, "EASEINOUTSINE", {"rightArm": A(-0.25, 0, 0.45), "leftArm": A(-0.25, 0, -0.45), "torso": {"pitch": -0.04, "yaw": 0.0}}),
-        (15, "EASEINOUTSINE", {"rightArm": A(-0.35, 0, 0.55), "leftArm": A(-0.35, 0, -0.55), "torso": {"pitch": -0.06, "yaw": 0.04}}),
-        (30, "EASEINOUTSINE", {"rightArm": A(-0.25, 0, 0.45), "leftArm": A(-0.25, 0, -0.45), "torso": {"pitch": -0.04, "yaw": 0.0}}),
+    # 던지기: 한 손으로 밀어 보냄
+    "throw": (12, False, [
+        (0, "EASEOUTQUAD", {"rightArm": A(-0.4, 0.3, 0.2), "torso": {"yaw": 0.12, "pitch": 0.0}}),
+        (3, "EASEOUTEXPO", {"rightArm": A(-1.25, -0.1), "torso": {"yaw": -0.14, "pitch": 0.05}}),
+        (12, "EASEINOUTSINE", NL),
     ]),
-    # 벽 타기: 팔을 번갈아 위로
-    "climb": (16, True, [
-        (0, "EASEINOUTSINE", {"rightArm": A(-2.6, 0.1), "leftArm": A(-1.9, -0.1), "torso": {"pitch": 0.1, "yaw": 0.0}}),
-        (8, "EASEINOUTSINE", {"rightArm": A(-1.9, 0.1), "leftArm": A(-2.6, -0.1), "torso": {"pitch": 0.1}}),
-        (16, "EASEINOUTSINE", {"rightArm": A(-2.6, 0.1), "leftArm": A(-1.9, -0.1), "torso": {"pitch": 0.1, "yaw": 0.0}}),
+    # 쓸어치기: 몸을 살짝 비틀고 팔을 조금 벌림
+    "sweep": (16, False, [
+        (0, "EASEOUTQUAD", {"rightArm": A(-0.2, 0, 0.45), "leftArm": A(-0.2, 0, -0.45), "torso": {"yaw": 0.28, "pitch": 0.0}}),
+        (7, "EASEINOUTSINE", {"rightArm": A(-0.25, 0, 0.5), "leftArm": A(-0.25, 0, -0.5), "torso": {"yaw": -0.28}}),
+        (16, "EASEINOUTSINE", NL),
+    ]),
+    # 도약: 팔을 뒤로 살짝, 다리 모음
+    "leap": (12, False, [
+        (0, "EASEOUTCUBIC", {"rightArm": A(0.3, 0, 0.25), "leftArm": A(0.3, 0, -0.25), "torso": {"pitch": 0.06, "yaw": 0.0},
+                             "rightLeg": {"pitch": -0.08}, "leftLeg": {"pitch": -0.1}}),
+        (12, "EASEINOUTSINE", NL),
+    ]),
+    # 떠서 걷기: 몸은 꼿꼿, 팔만 살짝 벌려 균형 (천천히 흔들림)
+    "hover": (40, True, [
+        (0, "EASEINOUTSINE", {"rightArm": A(-0.1, 0, 0.22), "leftArm": A(-0.1, 0, -0.22), "torso": {"pitch": 0.0, "yaw": 0.0}}),
+        (20, "EASEINOUTSINE", {"rightArm": A(-0.16, 0, 0.3), "leftArm": A(-0.16, 0, -0.3), "torso": {"pitch": -0.02, "yaw": 0.02}}),
+        (40, "EASEINOUTSINE", {"rightArm": A(-0.1, 0, 0.22), "leftArm": A(-0.1, 0, -0.22), "torso": {"pitch": 0.0, "yaw": 0.0}}),
+    ]),
+    # 벽 타기: 영화처럼 촉수가 오르고 몸은 꼿꼿이 매달림 (팔은 살짝 벌림)
+    "climb": (30, True, [
+        (0, "EASEINOUTSINE", {"rightArm": A(-0.25, 0, 0.3), "leftArm": A(-0.25, 0, -0.3), "torso": {"pitch": 0.02, "yaw": 0.0}}),
+        (15, "EASEINOUTSINE", {"rightArm": A(-0.3, 0, 0.36), "leftArm": A(-0.3, 0, -0.36), "torso": {"pitch": 0.03}}),
+        (30, "EASEINOUTSINE", {"rightArm": A(-0.25, 0, 0.3), "leftArm": A(-0.25, 0, -0.3), "torso": {"pitch": 0.02, "yaw": 0.0}}),
     ]),
 }
 
@@ -190,8 +183,10 @@ if __name__ == "__main__":
         print(make_animations())
         raise SystemExit
     tex = os.path.join(ASSETS, "textures/entity")
-    Image.fromarray(rig_texture((128, 62, 50), (58, 60, 68), (150, 154, 164), 1), "RGBA").save(os.path.join(tex, "kraken_rig_base.png"))
-    Image.fromarray(rig_texture((212, 166, 72), (66, 78, 96), (204, 208, 218), 2), "RGBA").save(os.path.join(tex, "kraken_rig_reinforced.png"))
+    # 기본: 영화처럼 어두운 무광 강철 원판 + 아주 옅은 붉은 테, 검은 관, 은회색 집게
+    Image.fromarray(rig_texture((74, 72, 76), (34, 35, 39), (150, 153, 160), 1, (120, 40, 36)), "RGBA").save(os.path.join(tex, "kraken_rig_base.png"))
+    # 강화: 청흑색 강철 + 하늘색 테
+    Image.fromarray(rig_texture((62, 70, 84), (30, 35, 44), (178, 186, 198), 2, (60, 150, 190)), "RGBA").save(os.path.join(tex, "kraken_rig_reinforced.png"))
     Image.fromarray(np.full((32, 64, 4), 255, np.uint8), "RGBA").save(os.path.join(tex, "kraken_rig_glow.png"))
     plate, arm = icons()
     Image.fromarray(plate, "RGBA").save(os.path.join(ASSETS, "textures/item/vertebra_plate.png"))

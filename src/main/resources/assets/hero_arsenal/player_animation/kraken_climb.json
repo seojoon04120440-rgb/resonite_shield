@@ -4,8 +4,8 @@
   "description": "Kraken Rig motion",
   "emote": {
     "beginTick": 0,
-    "endTick": 16,
-    "stopTick": 16,
+    "endTick": 30,
+    "stopTick": 30,
     "isLoop": true,
     "returnTick": 0,
     "nsfw": false,
@@ -16,9 +16,9 @@
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "rightArm": {
-          "pitch": -2.6,
-          "yaw": 0.1,
-          "roll": 0.0
+          "pitch": -0.25,
+          "yaw": 0,
+          "roll": 0.3
         }
       },
       {
@@ -26,9 +26,9 @@
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "leftArm": {
-          "pitch": -1.9,
-          "yaw": -0.1,
-          "roll": 0.0
+          "pitch": -0.25,
+          "yaw": 0,
+          "roll": -0.3
         }
       },
       {
@@ -36,64 +36,64 @@
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "torso": {
-          "pitch": 0.1,
+          "pitch": 0.02,
           "yaw": 0.0
         }
       },
       {
-        "tick": 8,
+        "tick": 15,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "rightArm": {
-          "pitch": -1.9,
-          "yaw": 0.1,
-          "roll": 0.0
+          "pitch": -0.3,
+          "yaw": 0,
+          "roll": 0.36
         }
       },
       {
-        "tick": 8,
+        "tick": 15,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "leftArm": {
-          "pitch": -2.6,
-          "yaw": -0.1,
-          "roll": 0.0
+          "pitch": -0.3,
+          "yaw": 0,
+          "roll": -0.36
         }
       },
       {
-        "tick": 8,
+        "tick": 15,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "torso": {
-          "pitch": 0.1
+          "pitch": 0.03
         }
       },
       {
-        "tick": 16,
+        "tick": 30,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "rightArm": {
-          "pitch": -2.6,
-          "yaw": 0.1,
-          "roll": 0.0
+          "pitch": -0.25,
+          "yaw": 0,
+          "roll": 0.3
         }
       },
       {
-        "tick": 16,
+        "tick": 30,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "leftArm": {
-          "pitch": -1.9,
-          "yaw": -0.1,
-          "roll": 0.0
+          "pitch": -0.25,
+          "yaw": 0,
+          "roll": -0.3
         }
       },
       {
-        "tick": 16,
+        "tick": 30,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "torso": {
-          "pitch": 0.1,
+          "pitch": 0.02,
           "yaw": 0.0
         }
       }

@@ -53,8 +53,8 @@ public final class KrakenController {
         boolean screen = c.currentScreen != null;
         // R = 전개/수납, G = 쓸어치기 (방패·커프와 같은 키: 리그를 들었을 때만 리그가 가져간다)
         boolean toggle = false, sweep = false;
-        while (net.resonite.shield.client.ResoniteShieldClient.throwKey.wasPressed()) toggle = true;
-        while (net.resonite.shield.client.ResoniteShieldClient.bashKey.wasPressed()) sweep = true;
+        while (net.resonite.shield.client.KeyEdge.consume(net.resonite.shield.client.ResoniteShieldClient.throwKey)) toggle = true;
+        while (net.resonite.shield.client.KeyEdge.consume(net.resonite.shield.client.ResoniteShieldClient.bashKey)) sweep = true;
         if (!screen && toggle) send(KrakenNet.OP_DEPLOY);
         if (!screen && sweep && deployed) send(KrakenNet.OP_SWEEP);
         // 등 슬롯에 끼고 빈손이면 클릭도 촉수가 가져간다 (촉수를 편 상태에서만)

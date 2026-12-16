@@ -4,8 +4,8 @@
   "description": "Kraken Rig motion",
   "emote": {
     "beginTick": 0,
-    "endTick": 20,
-    "stopTick": 23,
+    "endTick": 16,
+    "stopTick": 19,
     "isLoop": false,
     "returnTick": 0,
     "nsfw": false,
@@ -16,9 +16,9 @@
         "easing": "EASEOUTQUAD",
         "turn": 0,
         "rightArm": {
-          "pitch": -0.3,
+          "pitch": 0.1,
           "yaw": 0,
-          "roll": 0.3
+          "roll": 0.12
         }
       },
       {
@@ -26,9 +26,9 @@
         "easing": "EASEOUTQUAD",
         "turn": 0,
         "leftArm": {
-          "pitch": -0.3,
+          "pitch": 0.1,
           "yaw": 0,
-          "roll": -0.3
+          "roll": -0.12
         }
       },
       {
@@ -36,84 +36,40 @@
         "easing": "EASEOUTQUAD",
         "turn": 0,
         "torso": {
-          "pitch": 0.1,
+          "pitch": 0.0,
           "yaw": 0.0
         }
       },
       {
         "tick": 6,
-        "easing": "EASEOUTBACK",
+        "easing": "EASEOUTCUBIC",
         "turn": 0,
         "rightArm": {
-          "pitch": -0.6,
+          "pitch": 0.25,
           "yaw": 0,
-          "roll": 1.25
+          "roll": 0.35
         }
       },
       {
         "tick": 6,
-        "easing": "EASEOUTBACK",
+        "easing": "EASEOUTCUBIC",
         "turn": 0,
         "leftArm": {
-          "pitch": -0.6,
+          "pitch": 0.25,
           "yaw": 0,
-          "roll": -1.25
+          "roll": -0.35
         }
       },
       {
         "tick": 6,
-        "easing": "EASEOUTBACK",
+        "easing": "EASEOUTCUBIC",
         "turn": 0,
         "torso": {
-          "pitch": -0.12
+          "pitch": -0.08
         }
       },
       {
-        "tick": 6,
-        "easing": "EASEOUTBACK",
-        "turn": 0,
-        "rightLeg": {
-          "pitch": -0.06
-        }
-      },
-      {
-        "tick": 6,
-        "easing": "EASEOUTBACK",
-        "turn": 0,
-        "leftLeg": {
-          "pitch": 0.06
-        }
-      },
-      {
-        "tick": 14,
-        "easing": "EASEINOUTSINE",
-        "turn": 0,
-        "rightArm": {
-          "pitch": -0.4,
-          "yaw": 0,
-          "roll": 0.9
-        }
-      },
-      {
-        "tick": 14,
-        "easing": "EASEINOUTSINE",
-        "turn": 0,
-        "leftArm": {
-          "pitch": -0.4,
-          "yaw": 0,
-          "roll": -0.9
-        }
-      },
-      {
-        "tick": 14,
-        "easing": "EASEINOUTSINE",
-        "turn": 0,
-        "torso": {
-          "pitch": -0.06
-        }
-      },
-      {
-        "tick": 20,
+        "tick": 16,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "rightArm": {
@@ -123,7 +79,7 @@
         }
       },
       {
-        "tick": 20,
+        "tick": 16,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "leftArm": {
@@ -133,7 +89,7 @@
         }
       },
       {
-        "tick": 20,
+        "tick": 16,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "torso": {
@@ -142,7 +98,7 @@
         }
       },
       {
-        "tick": 20,
+        "tick": 16,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "rightLeg": {
@@ -150,7 +106,7 @@
         }
       },
       {
-        "tick": 20,
+        "tick": 16,
         "easing": "EASEINOUTSINE",
         "turn": 0,
         "leftLeg": {

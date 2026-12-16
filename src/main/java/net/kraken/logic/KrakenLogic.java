@@ -70,7 +70,11 @@ public final class KrakenLogic {
 
     public static void handle(ServerPlayerEntity p, int op) {
         ItemStack rig = KrakenRigItem.held(p);
-        if (rig.isEmpty() || !p.isAlive() || p.isSpectator()) return;
+        if (rig.isEmpty()) {
+            org.slf4j.LoggerFactory.getLogger("hero_arsenal/kraken").info("[크라켄 리그] {} 의 리그를 찾지 못함 (op {})", p.getName().getString(), op);
+            return;
+        }
+        if (!p.isAlive() || p.isSpectator()) return;
         if (op == KrakenNet.OP_DEPLOY) {
             toggle(p, rig);
             return;

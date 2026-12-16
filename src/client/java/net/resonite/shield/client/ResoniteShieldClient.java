@@ -52,6 +52,8 @@ public class ResoniteShieldClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        // 키 직접 읽기용 틱 카운터 (가장 먼저 등록되어 모든 START 틱보다 앞선다)
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.START_CLIENT_TICK.register(c -> KeyEdge.tick++);
         // ── 렌더러 ──
         EntityRendererRegistry.register(ModEntities.RESONITE_SHIELD, ResoniteShieldEntityRenderer::new);
         BuiltinItemRendererRegistry.INSTANCE.register(ModItems.RESONITE_SHIELD, new ResoniteShieldItemRenderer());
@@ -129,9 +131,9 @@ public class ResoniteShieldClient implements ClientModInitializer {
 
     private static void endTick(MinecraftClient client) {
         if (client.player != null) {
-            while (throwKey.wasPressed()) sendAction(ShieldActions.ACTION_THROW_OR_RECALL);
-            while (bashKey.wasPressed()) sendAction(ShieldActions.ACTION_BASH);
-            while (aimKey.wasPressed()) {
+            while (net.resonite.shield.client.KeyEdge.consume(throwKey)) sendAction(ShieldActions.ACTION_THROW_OR_RECALL);
+            while (net.resonite.shield.client.KeyEdge.consume(bashKey)) sendAction(ShieldActions.ACTION_BASH);
+            while (net.resonite.shield.client.KeyEdge.consume(aimKey)) {
                 AimAssist.enabled = !AimAssist.enabled;
                 client.player.sendMessage(Text.translatable(AimAssist.enabled
                         ? "message.resonite_shield.aim_on" : "message.resonite_shield.aim_off"), true);

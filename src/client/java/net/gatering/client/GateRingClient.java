@@ -72,8 +72,8 @@ public class GateRingClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
             boolean holding = !GateRingItem.held(client.player).isEmpty();
-            while (shutterKey.wasPressed()) if (holding) send(GateLogic.ACTION_SHUTTER);
-            while (menuKey.wasPressed()) if (holding && client.currentScreen == null) client.setScreen(new GateScreen());
+            while (net.resonite.shield.client.KeyEdge.consume(shutterKey)) if (holding) send(GateLogic.ACTION_SHUTTER);
+            while (net.resonite.shield.client.KeyEdge.consume(menuKey)) if (holding && client.currentScreen == null) client.setScreen(new GateScreen());
         });
     }
 

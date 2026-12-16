@@ -206,8 +206,8 @@ public final class RigSim {
 
             if (!deployed) {
                 // 수납: 등 뒤로 감아 붙인다
-                target = base.add(fwd.multiply(-0.45)).add(right.multiply(0.25 * side(i))).add(0, upper(i) ? 0.35 : -0.2, 0);
-                k = 0.3;
+                target = base.add(socketDir(i, right, fwd).multiply(0.75)).add(0, -0.15, 0);
+                k = 0.35;
                 clawT = 0f;
                 arch = 0.05;
             } else if (action[i] == GRAB) {
@@ -313,7 +313,7 @@ public final class RigSim {
     }
 
     private Vec3d idleUpper(AbstractClientPlayerEntity pl, int i, Vec3d base, Vec3d right, Vec3d fwd, long now) {
-        float t = (now + i * 37) * 0.045f;
+        float t = (now + i * 37) * 0.035f;
         Vec3d look = pl.getRotationVec(1f);
         Vec3d flat = new Vec3d(look.x, 0, look.z);
         flat = flat.lengthSquared() < 1.0E-4 ? fwd : flat.normalize();
@@ -427,7 +427,7 @@ public final class RigSim {
         for (int j = 0; j < N; j++) l[j] = q[j];
         // 적분
         for (int j = 3; j < N; j++) {
-            Vec3d v = q[j].subtract(o[j]).multiply(0.86);
+            Vec3d v = q[j].subtract(o[j]).multiply(0.88);
             o[j] = q[j];
             q[j] = q[j].add(v).add(0, -0.012, 0);
         }
