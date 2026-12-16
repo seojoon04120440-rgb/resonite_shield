@@ -472,5 +472,83 @@
     "sounds": [
       "hero_arsenal:cuffs_grenade_burst1"
     ]
+  },
+  "kraken.deploy": {
+    "subtitle": "subtitles.kraken.deploy",
+    "sounds": [
+      "hero_arsenal:kraken_deploy1"
+    ]
+  },
+  "kraken.retract": {
+    "subtitle": "subtitles.kraken.retract",
+    "sounds": [
+      "hero_arsenal:kraken_retract1"
+    ]
+  },
+  "kraken.step": {
+    "subtitle": "subtitles.kraken.step",
+    "sounds": [
+      "hero_arsenal:kraken_step1"
+    ]
+  },
+  "kraken.stab": {
+    "subtitle": "subtitles.kraken.stab",
+    "sounds": [
+      "hero_arsenal:kraken_stab1"
+    ]
+  },
+  "kraken.whip": {
+    "subtitle": "subtitles.kraken.whip",
+    "sounds": [
+      "hero_arsenal:kraken_whip1"
+    ]
+  },
+  "kraken.slam": {
+    "subtitle": "subtitles.kraken.slam",
+    "sounds": [
+      "hero_arsenal:kraken_slam1"
+    ]
+  },
+  "kraken.grab": {
+    "subtitle": "subtitles.kraken.grab",
+    "sounds": [
+      "hero_arsenal:kraken_grab1"
+    ]
+  },
+  "kraken.throw": {
+    "subtitle": "subtitles.kraken.throw",
+    "sounds": [
+      "hero_arsenal:kraken_throw1"
+    ]
+  },
+  "kraken.sweep": {
+    "subtitle": "subtitles.kraken.sweep",
+    "sounds": [
+      "hero_arsenal:kraken_sweep1"
+    ]
+  },
+  "kraken.servo": {
+    "subtitle": "subtitles.kraken.servo",
+    "sounds": [
+      "hero_arsenal:kraken_servo1"
+    ]
+  },
+  "kraken.impact": {
+    "subtitle": "subtitles.kraken.impact",
+    "sounds": [
+      "hero_arsenal:kraken_impact1"
+    ]
+  },
+  "kraken.leap": {
+    "subtitle": "subtitles.kraken.leap",
+    "sounds": [
+      "hero_arsenal:kraken_leap1"
+    ]
+  },
+  "kraken.spark": {
+    "subtitle": "subtitles.kraken.spark",
+    "sounds": [
+      "hero_arsenal:kraken_spark1"
+    ]
   }
 }

@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "pattern": [
+    "PPPPSC",
+    "PPPP  "
+  ],
+  "key": {
+    "P": {
+      "item": "hero_arsenal:vertebra_plate"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "item": "hero_arsenal:kraken_arm",
+    "count": 1
+  }
+}

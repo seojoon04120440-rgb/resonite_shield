@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    " BEB ",
+    "MBKBM",
+    " BEB "
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "K": {
+      "item": "hero_arsenal:kraken_rig"
+    }
+  },
+  "result": {
+    "item": "hero_arsenal:reinforced_kraken_rig",
+    "count": 1
+  }
+}

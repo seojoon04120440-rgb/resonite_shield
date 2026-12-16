@@ -28,7 +28,8 @@ public abstract class HeldItemRendererMixin {
         // 고리·관문 반지·진동 건틀릿은 손에 끼는 것이라 1인칭에서 맨팔을 그리고 팔 위에 따로 그린다
         boolean bandsHere = OrbitBandsItem.isBands(item) || net.gatering.item.GateRingItem.isRing(item)
                 || net.tremor.item.TremorGauntletItem.isGauntlet(item)
-                || net.grapple.item.GrappleCuffsItem.isCuffs(item);
+                || net.grapple.item.GrappleCuffsItem.isCuffs(item)
+                || net.kraken.item.KrakenRigItem.isRig(item);
         boolean bareOffhand = hand == Hand.OFF_HAND && item.isEmpty() && (OrbitBandsItem.isBands(player.getMainHandStack())
                 || net.grapple.item.GrappleCuffsItem.isCuffs(player.getMainHandStack()));
         if (!bandsHere && !bareOffhand) return;

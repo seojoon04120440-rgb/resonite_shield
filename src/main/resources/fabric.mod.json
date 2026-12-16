@@ -3,7 +3,7 @@
   "id": "hero_arsenal",
   "version": "${version}",
   "name": "Hero Arsenal",
-  "description": "영웅 무기고: 레조나이트 방패, 궤도 고리, 폭풍추, 관문 반지, 진동 건틀릿, 그래플 커프.",
+  "description": "영웅 무기고: 레조나이트 방패, 궤도 고리, 폭풍추, 관문 반지, 진동 건틀릿, 그래플 커프, 크라켄 리그.",
   "authors": [
     "hero_arsenal"
   ],
@@ -17,7 +17,8 @@
       "net.tempestmaul.TempestMaulMod",
       "net.gatering.GateRingMod",
       "net.tremor.TremorMod",
-      "net.grapple.GrappleMod"
+      "net.grapple.GrappleMod",
+      "net.kraken.KrakenMod"
     ],
     "client": [
       "net.resonite.shield.client.ResoniteShieldClient",
@@ -25,7 +26,8 @@
       "net.tempestmaul.client.TempestMaulClient",
       "net.gatering.client.GateRingClient",
       "net.tremor.client.TremorClient",
-      "net.grapple.client.GrappleClient"
+      "net.grapple.client.GrappleClient",
+      "net.kraken.client.KrakenClient"
     ]
   },
   "mixins": [
@@ -52,7 +54,12 @@
       "config": "grapple.client.mixins.json",
       "environment": "client"
     },
-    "grapple.mixins.json"
+    "grapple.mixins.json",
+    "kraken.mixins.json",
+    {
+      "config": "kraken.client.mixins.json",
+      "environment": "client"
+    }
   ],
   "depends": {
     "fabricloader": ">=0.15.0",

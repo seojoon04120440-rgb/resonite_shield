@@ -61,6 +61,10 @@ public final class ModItems {
                     entries.add(net.grapple.registry.GrappleItems.GRAPPLE_CUFFS);
                     entries.add(net.grapple.registry.GrappleItems.TENSION_SPOOL);
                     entries.add(net.grapple.registry.GrappleItems.NANO_FIBER);
+                    entries.add(net.kraken.registry.KrakenItems.KRAKEN_RIG);
+                    entries.add(net.kraken.registry.KrakenItems.REINFORCED_KRAKEN_RIG);
+                    entries.add(net.kraken.registry.KrakenItems.KRAKEN_ARM);
+                    entries.add(net.kraken.registry.KrakenItems.VERTEBRA_PLATE);
                 })
                 .build());
     }

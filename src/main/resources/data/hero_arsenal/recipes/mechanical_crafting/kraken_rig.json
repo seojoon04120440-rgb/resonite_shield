@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": false,
+  "pattern": [
+    "A   A",
+    "CMRMC",
+    "A   A"
+  ],
+  "key": {
+    "A": {
+      "item": "hero_arsenal:kraken_arm"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "R": {
+      "item": "minecraft:leather_chestplate"
+    }
+  },
+  "result": {
+    "item": "hero_arsenal:kraken_rig",
+    "count": 1
+  }
+}
