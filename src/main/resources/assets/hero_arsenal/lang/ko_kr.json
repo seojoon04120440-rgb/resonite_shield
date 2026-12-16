@@ -262,5 +262,6 @@
   "subtitles.kraken.servo": "서보 모터",
   "subtitles.kraken.impact": "충돌",
   "subtitles.kraken.leap": "촉수 도약",
-  "subtitles.kraken.spark": "스파크"
+  "subtitles.kraken.spark": "스파크",
+  "tooltip.kraken.ctrl.trinket": "Trinkets 장신구 등(Back) 슬롯에 낄 수 있음: 손이 자유로움 (빈손이면 클릭으로 조작)"
 }

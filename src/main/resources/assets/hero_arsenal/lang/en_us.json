@@ -262,5 +262,6 @@
   "subtitles.kraken.servo": "Servo whirs",
   "subtitles.kraken.impact": "Crash",
   "subtitles.kraken.leap": "Tentacle leap",
-  "subtitles.kraken.spark": "Sparks"
+  "subtitles.kraken.spark": "Sparks",
+  "tooltip.kraken.ctrl.trinket": "Fits the Trinkets back slot: hands free (click with an empty hand to control)"
 }

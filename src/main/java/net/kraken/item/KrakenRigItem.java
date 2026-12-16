@@ -19,7 +19,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * 크라켄 리그. 주 손이나 보조 손에 들면 등에 하네스가 메이고 촉수가 보인다.
+ * 크라켄 리그. 주 손이나 보조 손에 들거나, Trinkets 가 있으면 등(back) 장신구 슬롯에 끼면 하네스가 메이고 촉수가 보인다.
+ * 등에 꼈을 때는 손이 자유롭다: 빈손이면 좌·우클릭이 촉수 조작, 다른 걸 들면 R·G·점프·벽 타기만.
  * NBT "Deployed" = 촉수 전개 상태 (R 로 전환, 장착한 다른 플레이어에게도 보임).
  * 입력은 클라이언트에서 가로채 패킷으로 보낸다 (KrakenController).
  */
@@ -47,7 +48,12 @@ public class KrakenRigItem extends Item {
     public static ItemStack held(PlayerEntity p) {
         if (isRig(p.getMainHandStack())) return p.getMainHandStack();
         if (isRig(p.getOffHandStack())) return p.getOffHandStack();
-        return ItemStack.EMPTY;
+        return net.kraken.compat.TrinketsCompat.find(p, KrakenRigItem::isRig);
+    }
+
+    /** 손이 아니라 장신구(등) 슬롯에 낀 상태인가 */
+    public static boolean worn(PlayerEntity p) {
+        return !isRig(p.getMainHandStack()) && !isRig(p.getOffHandStack()) && isRig(held(p));
     }
 
     public static boolean isDeployed(ItemStack s) {
@@ -81,7 +87,7 @@ public class KrakenRigItem extends Item {
     @Override
     public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
         tooltip.add(Text.translatable(reinforced ? "tooltip.kraken.desc_reinforced" : "tooltip.kraken.desc").formatted(Formatting.GRAY));
-        for (String k : new String[]{"deploy", "strike", "grab", "throw", "sweep", "move", "climb"}) {
+        for (String k : new String[]{"deploy", "strike", "grab", "throw", "sweep", "move", "climb", "trinket"}) {
             tooltip.add(Text.translatable("tooltip.kraken.ctrl." + k).formatted(reinforced ? Formatting.GOLD : Formatting.DARK_AQUA));
         }
     }

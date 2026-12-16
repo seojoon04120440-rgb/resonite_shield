@@ -57,7 +57,9 @@ public final class KrakenController {
         while (net.resonite.shield.client.ResoniteShieldClient.bashKey.wasPressed()) sweep = true;
         if (!screen && toggle) send(KrakenNet.OP_DEPLOY);
         if (!screen && sweep && deployed) send(KrakenNet.OP_SWEEP);
-        if (main && !screen) {
+        // 등 슬롯에 끼고 빈손이면 클릭도 촉수가 가져간다 (촉수를 편 상태에서만)
+        boolean freeHand = !main && p.getMainHandStack().isEmpty() && deployed;
+        if ((main || freeHand) && !screen) {
             boolean use = false;
             while (c.options.useKey.wasPressed()) use = true;
             if (use) send(!deployed ? KrakenNet.OP_DEPLOY : p.isSneaking() ? KrakenNet.OP_THROW : KrakenNet.OP_GRAB);
