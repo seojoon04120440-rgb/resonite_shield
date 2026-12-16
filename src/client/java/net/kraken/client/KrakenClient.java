@@ -31,6 +31,23 @@ public class KrakenClient implements ClientModInitializer {
         });
         WorldRenderEvents.LAST.register(RigRenderer::render);
         KrakenAnimations.init();
+        // 진단 명령어: /heroarsenal debug — 클라이언트가 리그를 어떻게 보는지 채팅과 로그에 출력
+        net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback.EVENT.register((dispatcher, reg) ->
+                dispatcher.register(net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal("heroarsenal")
+                        .then(net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal("debug").executes(ctx -> {
+                            var pl = ctx.getSource().getPlayer();
+                            org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger("hero_arsenal/kraken");
+                            log.info("[크라켄 진단] 시작");
+                            for (String line : net.kraken.compat.AccessoryDebug.report(pl)) {
+                                log.info("[크라켄 진단] {}", line);
+                                ctx.getSource().sendFeedback(net.minecraft.text.Text.literal(line));
+                            }
+                            var key = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(net.resonite.shield.client.ResoniteShieldClient.throwKey);
+                            String k = "R키 바인딩=" + key.getTranslationKey() + " sim=" + (net.kraken.client.sim.RigSims.get(pl.getId()) != null);
+                            log.info("[크라켄 진단] {}", k);
+                            ctx.getSource().sendFeedback(net.minecraft.text.Text.literal(k));
+                            return 1;
+                        }))));
 
         ClientPlayNetworking.registerGlobalReceiver(KrakenNet.S2C_ACTION, (client, handler, buf, sender) -> {
             int id = buf.readVarInt(), action = buf.readVarInt(), tentacle = buf.readVarInt(), ent = buf.readVarInt() - 1;

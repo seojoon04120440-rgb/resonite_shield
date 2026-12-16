@@ -29,7 +29,7 @@ public final class KrakenController {
 
     public static boolean climbing, hovering;
     private static long lastClimb = -100;
-    private static boolean prevJump;
+    private static boolean prevJump, loggedFound;
 
     private static void send(int op) {
         PacketByteBuf b = PacketByteBufs.create();
@@ -48,6 +48,10 @@ public final class KrakenController {
             climbing = hovering = false;
             return;
         }
+        if (!loggedFound) {
+            loggedFound = true;
+            org.slf4j.LoggerFactory.getLogger("hero_arsenal/kraken").info("[크라켄 리그] 클라이언트가 리그를 찾음: {}", rig.getItem());
+        }
         boolean deployed = KrakenRigItem.isDeployed(rig);
         boolean main = KrakenRigItem.isRig(p.getMainHandStack());
         boolean screen = c.currentScreen != null;
@@ -55,7 +59,10 @@ public final class KrakenController {
         boolean toggle = false, sweep = false;
         while (net.resonite.shield.client.KeyEdge.consume(net.resonite.shield.client.ResoniteShieldClient.throwKey)) toggle = true;
         while (net.resonite.shield.client.KeyEdge.consume(net.resonite.shield.client.ResoniteShieldClient.bashKey)) sweep = true;
-        if (!screen && toggle) send(KrakenNet.OP_DEPLOY);
+        if (!screen && toggle) {
+            org.slf4j.LoggerFactory.getLogger("hero_arsenal/kraken").info("[크라켄 리그] R → 전개 요청 보냄");
+            send(KrakenNet.OP_DEPLOY);
+        }
         if (!screen && sweep && deployed) send(KrakenNet.OP_SWEEP);
         // 등 슬롯에 끼고 빈손이면 클릭도 촉수가 가져간다 (촉수를 편 상태에서만)
         boolean freeHand = !main && p.getMainHandStack().isEmpty() && deployed;
