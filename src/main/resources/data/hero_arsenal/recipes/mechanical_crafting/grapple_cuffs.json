@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "pattern": [
+    "S   S",
+    "BPEPB",
+    "B   B"
+  ],
+  "key": {
+    "S": {
+      "item": "hero_arsenal:tension_spool"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "E": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "result": {
+    "item": "hero_arsenal:grapple_cuffs",
+    "count": 1
+  }
+}

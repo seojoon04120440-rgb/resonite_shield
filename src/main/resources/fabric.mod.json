@@ -3,7 +3,7 @@
   "id": "hero_arsenal",
   "version": "${version}",
   "name": "Hero Arsenal",
-  "description": "영웅 무기고: 레조나이트 방패, 궤도 고리, 폭풍추, 관문 반지, 진동 건틀릿.",
+  "description": "영웅 무기고: 레조나이트 방패, 궤도 고리, 폭풍추, 관문 반지, 진동 건틀릿, 그래플 커프.",
   "authors": [
     "hero_arsenal"
   ],
@@ -16,14 +16,16 @@
       "net.orbitbands.OrbitBandsMod",
       "net.tempestmaul.TempestMaulMod",
       "net.gatering.GateRingMod",
-      "net.tremor.TremorMod"
+      "net.tremor.TremorMod",
+      "net.grapple.GrappleMod"
     ],
     "client": [
       "net.resonite.shield.client.ResoniteShieldClient",
       "net.orbitbands.client.OrbitBandsClient",
       "net.tempestmaul.client.TempestMaulClient",
       "net.gatering.client.GateRingClient",
-      "net.tremor.client.TremorClient"
+      "net.tremor.client.TremorClient",
+      "net.grapple.client.GrappleClient"
     ]
   },
   "mixins": [
@@ -44,6 +46,10 @@
     },
     {
       "config": "gate_ring.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "grapple.client.mixins.json",
       "environment": "client"
     }
   ],

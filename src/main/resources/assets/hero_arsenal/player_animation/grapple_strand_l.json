@@ -1,0 +1,125 @@
+{
+  "name": "grapple_strand_l",
+  "author": "grapple",
+  "description": "Grapple Cuffs motion",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 9,
+    "stopTick": 12,
+    "isLoop": false,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -0.9,
+          "yaw": -0.4,
+          "roll": -0.3
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "torso": {
+          "yaw": -0.25,
+          "pitch": 0.0
+        }
+      },
+      {
+        "tick": 2,
+        "easing": "EASEOUTEXPO",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.7,
+          "yaw": 0.15,
+          "roll": 0.2
+        }
+      },
+      {
+        "tick": 2,
+        "easing": "EASEOUTEXPO",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -0.35,
+          "yaw": 0,
+          "roll": 0.35
+        }
+      },
+      {
+        "tick": 2,
+        "easing": "EASEOUTEXPO",
+        "turn": 0,
+        "torso": {
+          "yaw": 0.28,
+          "pitch": 0.06
+        }
+      },
+      {
+        "tick": 2,
+        "easing": "EASEOUTEXPO",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": -0.1
+        }
+      },
+      {
+        "tick": 2,
+        "easing": "EASEOUTEXPO",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.1
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftArm": {
+          "pitch": 0,
+          "yaw": -0.0,
+          "roll": -0.0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightArm": {
+          "pitch": 0,
+          "yaw": -0.0,
+          "roll": -0.0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "torso": {
+          "yaw": -0.0,
+          "pitch": 0.0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.0
+        }
+      }
+    ]
+  }
+}

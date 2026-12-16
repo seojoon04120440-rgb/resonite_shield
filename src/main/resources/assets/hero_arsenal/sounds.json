@@ -102,7 +102,7 @@
     ]
   },
   "grapple.zip": {
-    "subtitle": "subtitles.orbit_bands.grapple.zip",
+    "subtitle": "subtitles.grapple.zip",
     "sounds": [
       "hero_arsenal:grapple_zip1"
     ]
@@ -375,6 +375,78 @@
     "subtitle": "subtitles.tremor.slam",
     "sounds": [
       "hero_arsenal:tremor_slam1"
+    ]
+  },
+  "grapple.fire": {
+    "subtitle": "subtitles.grapple.fire",
+    "sounds": [
+      "hero_arsenal:grapple_fire1"
+    ]
+  },
+  "grapple.attach": {
+    "subtitle": "subtitles.grapple.attach",
+    "sounds": [
+      "hero_arsenal:grapple_attach1"
+    ]
+  },
+  "grapple.reel": {
+    "subtitle": "subtitles.grapple.reel",
+    "sounds": [
+      "hero_arsenal:grapple_reel1"
+    ]
+  },
+  "grapple.release": {
+    "subtitle": "subtitles.grapple.release",
+    "sounds": [
+      "hero_arsenal:grapple_release1"
+    ]
+  },
+  "grapple.sling_charge": {
+    "subtitle": "subtitles.grapple.sling_charge",
+    "sounds": [
+      "hero_arsenal:grapple_sling_charge1"
+    ]
+  },
+  "grapple.sling_launch": {
+    "subtitle": "subtitles.grapple.sling_launch",
+    "sounds": [
+      "hero_arsenal:grapple_sling_launch1"
+    ]
+  },
+  "grapple.bind": {
+    "subtitle": "subtitles.grapple.bind",
+    "sounds": [
+      "hero_arsenal:grapple_bind1"
+    ]
+  },
+  "grapple.yank": {
+    "subtitle": "subtitles.grapple.yank",
+    "sounds": [
+      "hero_arsenal:grapple_yank1"
+    ]
+  },
+  "grapple.finisher": {
+    "subtitle": "subtitles.grapple.finisher",
+    "sounds": [
+      "hero_arsenal:grapple_finisher1"
+    ]
+  },
+  "grapple.combo": {
+    "subtitle": "subtitles.grapple.combo",
+    "sounds": [
+      "hero_arsenal:grapple_combo1"
+    ]
+  },
+  "grapple.miss": {
+    "subtitle": "subtitles.grapple.miss",
+    "sounds": [
+      "hero_arsenal:grapple_miss1"
+    ]
+  },
+  "grapple.kick": {
+    "subtitle": "subtitles.grapple.kick",
+    "sounds": [
+      "hero_arsenal:grapple_kick1"
     ]
   }
 }

@@ -58,6 +58,9 @@ public final class ModItems {
                     entries.add(net.tremor.registry.TremorItems.XENO_CORE_SHARD);
                     entries.add(net.tremor.registry.TremorItems.EMBEDDED_GAUNTLET_ITEM);
                     entries.add(net.tremor.registry.TremorItems.METEOR_CORE_ITEM);
+                    entries.add(net.grapple.registry.GrappleItems.GRAPPLE_CUFFS);
+                    entries.add(net.grapple.registry.GrappleItems.TENSION_SPOOL);
+                    entries.add(net.grapple.registry.GrappleItems.NANO_FIBER);
                 })
                 .build());
     }

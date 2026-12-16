@@ -22,5 +22,6 @@ public abstract class PlayerEntityRendererMixin {
         WornBands.renderOnArm(matrices, vertexConsumers, light, player, arm, left);
         net.gatering.client.render.GateRingWorn.renderOnArm(matrices, vertexConsumers, light, player, arm, left);
         net.tremor.client.render.GauntletWorn.renderOnArm(matrices, vertexConsumers, light, player, arm, left);
+        net.grapple.client.render.CuffsWorn.renderOnArm(matrices, vertexConsumers, light, player, arm, left);
     }
 }
