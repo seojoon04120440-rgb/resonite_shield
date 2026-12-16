@@ -287,6 +287,12 @@ public final class RigSim {
             }
 
             claw[i] += (clawT - claw[i]) * 0.35f;
+            if (!deployed && ext < 0.45f) {
+                // 접힌 상태: 물리 없이 소켓에 단단히 고정 (집게가 흔들리지 않게), 끝이 살짝 아래로 말림
+                rigid(i, base, bdir);
+                trailOn[i] = false;
+                continue;
+            }
             simulate(w, i, base, bdir, target, k, pin, arch, up);
 
             // 잔상 (강화형, 빠른 동작 중)
@@ -418,6 +424,23 @@ public final class RigSim {
         boolean wall = side.getAxis().isHorizontal();
         w.playSound(at.x, at.y, at.z, wall ? KrakenSounds.STAB : KrakenSounds.STEP, SoundCategory.PLAYERS,
                 wall ? 0.55f : 0.4f, 0.85f + w.random.nextFloat() * 0.3f, false);
+    }
+
+    private void rigid(int i, Vec3d base, Vec3d bdir) {
+        Vec3d[] q = p[i], o = old[i], l = last[i];
+        Vec3d down = new Vec3d(0, -1, 0);
+        Vec3d d = bdir;
+        Vec3d at = base;
+        double L = segLen(0);
+        for (int j = 0; j < N; j++) {
+            l[j] = q[j];
+            if (j > 0) {
+                d = d.add(down.multiply(0.06)).normalize();
+                at = at.add(d.multiply(L));
+            }
+            q[j] = at;
+            o[j] = at;
+        }
     }
 
     // ── Verlet ──
