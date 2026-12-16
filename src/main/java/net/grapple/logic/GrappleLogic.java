@@ -221,6 +221,7 @@ public final class GrappleLogic {
         t.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, s.bindTicks, 5, false, false), p);
         t.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, s.bindTicks, 1, false, false), p);
         if (t instanceof MobEntity mob) mob.getNavigation().stop();
+        if (Lightning.canHurt(t, p)) t.damage(w.getDamageSources().playerAttack(p), GrappleConfig.BIND_DAMAGE + s.punchBonus * 0.5f);
         w.playSound(null, t.getX(), t.getY(), t.getZ(), GrappleSounds.BIND, SoundCategory.PLAYERS, 1.0f, 1.0f);
         w.spawnParticles(FIBER, t.getX(), t.getBodyY(0.5), t.getZ(), 14, t.getWidth() * 0.5, t.getHeight() * 0.4, t.getWidth() * 0.5, 0.02);
         GrappleModules.forEachActive(p, m -> m.onBind(p, t));

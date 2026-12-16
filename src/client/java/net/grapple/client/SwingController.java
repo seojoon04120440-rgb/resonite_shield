@@ -39,6 +39,7 @@ public final class SwingController {
 
     // 파쿠르
     private static boolean momentum, wasGround = true;
+    private static long flightStart = -1;
     private static long landTime = -100;
     private static int combo;
     public static int hudCombo;
@@ -115,8 +116,10 @@ public final class SwingController {
         preview = line != null && line.isAttached() ? null : GrappleAim.find(p, s);
         if (line == null || !line.isAttached() || line.getId() == releasedLineId) {
             ropeLen = -1;
+            flightKeep(p, c.world.getTime());
             return;
         }
+        flightStart = -1;
         if (line.getId() != lastLineId) {
             lastLineId = line.getId();
             ropeLen = -1;
@@ -148,7 +151,12 @@ public final class SwingController {
         Vec3d hold = p.getPos().add(0, 1.2, 0);
         if (ropeLen < 0) {
             ropeLen = Math.max(GrappleConfig.MIN_ROPE, hold.distanceTo(a) * GrappleConfig.ATTACH_TAUT);
-            CameraShake.add(0.05f);
+            CameraShake.add(0.07f);
+            // 걸리는 순간 앵커 쪽 + 보는 방향으로 한 번 확 끌어당김
+            Vec3d toA = a.subtract(hold).normalize();
+            Vec3d look = p.getRotationVec(1f);
+            Vec3d tug = toA.multiply(0.45).add(new Vec3d(look.x, 0, look.z).multiply(0.35));
+            p.setVelocity(p.getVelocity().add(tug.multiply(s.swingPower)));
         }
         if (c.options.jumpKey.isPressed()) {
             ropeLen = Math.max(GrappleConfig.MIN_ROPE, ropeLen - GrappleConfig.REEL_IN * s.reelSpeed);
@@ -177,10 +185,30 @@ public final class SwingController {
             if (vr > 0) v = v.subtract(n.multiply(vr));
             v = v.subtract(n.multiply((dist - ropeLen) * 0.45));
         }
+        if (!p.isOnGround()) {
+            // 진행 방향(줄에 수직)으로 관성 유지 가속
+            Vec3d r = hold.subtract(a).normalize();
+            Vec3d tv = v.subtract(r.multiply(v.dotProduct(r)));
+            if (tv.lengthSquared() > 0.09) v = v.add(tv.normalize().multiply(GrappleConfig.SWING_DRIVE * s.swingPower));
+            // 바닐라 공기 저항(수평 ×0.91)을 상쇄
+            double k = GrappleConfig.SWING_KEEP / 0.91;
+            v = new Vec3d(v.x * k, v.y, v.z * k);
+        }
         double sp = v.length();
         if (sp > s.maxSpeed) v = v.multiply(s.maxSpeed / sp);
         p.setVelocity(v);
         p.fallDistance = 0;
+    }
+
+    /** 놓은 뒤 비행: 공기 저항을 줄여 멀리 날아가게 */
+    private static void flightKeep(ClientPlayerEntity p, long now) {
+        if (flightStart < 0 || p.isOnGround() || p.isTouchingWater() || p.isFallFlying() || now - flightStart > GrappleConfig.FLIGHT_KEEP_TICKS) {
+            flightStart = -1;
+            return;
+        }
+        Vec3d v = p.getVelocity();
+        double k = GrappleConfig.FLIGHT_KEEP / 0.91;
+        p.setVelocity(v.x * k, v.y, v.z * k);
     }
 
     private static void zip(ClientPlayerEntity p, GrappleStats s, GrappleLineEntity line, Vec3d a) {
@@ -215,6 +243,7 @@ public final class SwingController {
             if (sp > cap) v = v.multiply(cap / sp);
             p.setVelocity(v);
             momentum = true;
+            flightStart = p.getWorld().getTime();
         } else if (line.getKind() == GrappleLineEntity.KIND_SLING) {
             Vec3d h = new Vec3d(a.x - p.getX(), 0, a.z - p.getZ());
             if (h.lengthSquared() < 1.0E-4) return;
@@ -228,6 +257,7 @@ public final class SwingController {
             }
             p.setVelocity(h.x * power, up, h.z * power);
             momentum = true;
+            flightStart = p.getWorld().getTime();
             CameraShake.add(0.08f + 0.12f * ch / GrappleConfig.SLING_CHARGE);
         }
     }
@@ -254,6 +284,7 @@ public final class SwingController {
                     combo = Math.min(s.maxCombo, combo + 1);
                     boolean perfect = dt <= GrappleConfig.COMBO_PERFECT;
                     boost(p, s, combo, perfect);
+                    flightStart = now;
                     send(GrappleNet.OP_COMBO, combo | (perfect ? 0x100 : 0));
                     hudCombo = combo;
                     hudPerfect = perfect;
