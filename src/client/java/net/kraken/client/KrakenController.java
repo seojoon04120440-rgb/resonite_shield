@@ -30,6 +30,7 @@ public final class KrakenController {
     public static boolean climbing, hovering;
     private static long lastClimb = -100;
     private static boolean prevJump, loggedFound;
+    private static int jumpHeld;
 
     private static void send(int op) {
         PacketByteBuf b = PacketByteBufs.create();
@@ -110,6 +111,7 @@ public final class KrakenController {
             return;
         }
         prevJump = jump;
+        jumpHeld = jump ? jumpHeld + 1 : 0;
 
         // 벽 타기
         boolean wall = p.horizontalCollision;
@@ -137,8 +139,8 @@ public final class KrakenController {
         }
         if (now - lastClimb > 3) climbing = false;
 
-        // 떠서 걷기: 점프 꾹
-        if (jump && !sneak) {
+        // 떠서 걷기: 점프를 0.3초 이상 꾹 (짧게 누르면 그냥 점프)
+        if (jump && !sneak && (jumpHeld > 6 || hovering)) {
             Vec3d at = p.getPos();
             BlockHitResult h = c.world.raycast(new RaycastContext(at.add(0, 0.2, 0), at.add(0, -KrakenConfig.HOVER_PROBE, 0),
                     RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, p));

@@ -41,9 +41,7 @@ public final class RigRenderer {
             if (e.squaredDistanceTo(cam) > 128 * 128) continue;
             boolean fp = pl == c.player && c.options.getPerspective().isFirstPerson();
             double r0 = 0.11 * (s.reinforced ? 1.06 : 1.0), r1 = 0.062 * (s.reinforced ? 1.06 : 1.0);
-            // 접힌 상태에서는 소켓 밖으로 나온 짧은 마디 + 집게만, 펼칠수록 마디가 하나씩 밀려 나온다
-            float ext = net.minecraft.util.math.MathHelper.lerp(td, s.extPrev, s.ext);
-            int count = Math.max(4, Math.min(RigSim.N, Math.round(4 + (RigSim.N - 4) * (ext - 0.22f) / 0.78f)));
+            int count = RigSim.N;
             for (int i = 0; i < RigSim.T; i++) {
                 Vec3d[] pts = new Vec3d[count];
                 for (int j = 0; j < count; j++) pts[j] = s.node(i, j, td);

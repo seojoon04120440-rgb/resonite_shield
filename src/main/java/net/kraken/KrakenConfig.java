@@ -7,18 +7,18 @@ package net.kraken;
 public final class KrakenConfig {
     private KrakenConfig() {}
 
-    /** 촉수 마디 수와 기본 마디 길이 (총 길이 ≈ 5.75블록) */
+    /** 촉수 마디 수. 길이는 목표에 맞춰 1.4 ~ MAX_LEN 사이에서 늘고 준다 */
     public static final int NODES = 26;
-    public static final double SEG_LEN = 0.23;
+    public static final double[] MAX_LEN = {5.0, 6.5};
 
-    public static final double[] STRIKE_RANGE = {7.0, 9.5};
+    public static final double[] STRIKE_RANGE = {5.5, 7.0};
     public static final float[] STRIKE_DAMAGE = {8f, 12f};
     public static final double[] STRIKE_KB = {1.5, 2.1};
     public static final int STRIKE_COOLDOWN = 5;
     /** 바닥·벽 내려찍기 범위 */
     public static final double SLAM_RADIUS = 2.4;
 
-    public static final double[] GRAB_RANGE = {10.0, 13.0};
+    public static final double[] GRAB_RANGE = {6.5, 8.0};
     public static final double[] HOLD_DIST = {3.2, 3.8};
     public static final float[] SQUEEZE = {2f, 3f};
     public static final int GRAB_MAX_TICKS = 300;
@@ -29,7 +29,7 @@ public final class KrakenConfig {
     public static final float[] IMPACT_DAMAGE = {8f, 12f};
     public static final double IMPACT_RADIUS = 2.0;
 
-    public static final double[] SWEEP_RADIUS = {5.5, 7.0};
+    public static final double[] SWEEP_RADIUS = {5.0, 6.5};
     public static final float[] SWEEP_DAMAGE = {7f, 10f};
     public static final double[] SWEEP_KB = {1.7, 2.3};
     public static final int[] SWEEP_COOLDOWN = {40, 30};
