@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.grapple.api.GrappleModules;
 import net.grapple.logic.GrappleLogic;
 import net.grapple.network.GrappleNet;
+import net.grapple.registry.GrappleEffects;
 import net.grapple.registry.GrappleEntities;
 import net.grapple.registry.GrappleItems;
 import net.grapple.registry.GrappleSounds;
@@ -25,6 +26,7 @@ public class GrappleMod implements ModInitializer {
     @Override
     public void onInitialize() {
         GrappleSounds.init();
+        GrappleEffects.init();
         GrappleItems.init();
         GrappleEntities.init();
         GrappleModules.init();

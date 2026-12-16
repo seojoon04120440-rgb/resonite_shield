@@ -22,6 +22,9 @@ public final class GrappleSounds {
     public static final SoundEvent COMBO = register("cuffs.combo");
     public static final SoundEvent MISS = register("cuffs.miss");
     public static final SoundEvent KICK = register("cuffs.kick");
+    public static final SoundEvent MODE_SWITCH = register("cuffs.mode_switch");
+    public static final SoundEvent TASER = register("cuffs.taser");
+    public static final SoundEvent GRENADE_BURST = register("cuffs.grenade_burst");
 
     private static SoundEvent register(String name) {
         Identifier id = GrappleMod.id(name);

@@ -454,5 +454,23 @@
     "sounds": [
       "hero_arsenal:grapple_zip1"
     ]
+  },
+  "cuffs.mode_switch": {
+    "subtitle": "subtitles.grapple.mode_switch",
+    "sounds": [
+      "hero_arsenal:cuffs_mode_switch1"
+    ]
+  },
+  "cuffs.taser": {
+    "subtitle": "subtitles.grapple.taser",
+    "sounds": [
+      "hero_arsenal:cuffs_taser1"
+    ]
+  },
+  "cuffs.grenade_burst": {
+    "subtitle": "subtitles.grapple.grenade_burst",
+    "sounds": [
+      "hero_arsenal:cuffs_grenade_burst1"
+    ]
   }
 }

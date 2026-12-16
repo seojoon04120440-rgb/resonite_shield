@@ -23,6 +23,18 @@ public final class GrappleHud {
         if (c.player == null || c.world == null || c.options.hudHidden || c.currentScreen != null) return;
         if (!GrappleCuffsItem.isCuffs(c.player.getMainHandStack())) return;
         int cx = ctx.getScaledWindowWidth() / 2, cy = ctx.getScaledWindowHeight() / 2;
+        // 전투 웹 모드 (핫바 오른쪽): 색 아이콘 + 이름 + 쿨다운 막대
+        {
+            net.grapple.combat.CombatWebMode mode = GrappleCuffsItem.getMode(c.player.getMainHandStack());
+            int x = cx + 96, y = ctx.getScaledWindowHeight() - 20;
+            int col = 0xFF000000 | mode.rgb;
+            ctx.fill(x - 1, y - 1, x + 11, y + 11, 0xAA000000);
+            ctx.fill(x, y, x + 10, y + 10, col);
+            ctx.fill(x + 3, y + 3, x + 7, y + 7, 0xFFFFFFFF);
+            ctx.drawTextWithShadow(c.textRenderer, mode.displayName(), x + 14, y + 1, 0xFFFFFF);
+            float cd = c.player.getItemCooldownManager().getCooldownProgress(c.player.getMainHandStack().getItem(), td);
+            if (cd > 0) ctx.fill(x, y + 11, x + (int) (10 * (1 - cd)), y + 12, col);
+        }
         GrappleLineEntity line = GrappleClientState.mainLine(c.player.getId());
         boolean attached = line != null && line.isAttached();
         if (!attached) {

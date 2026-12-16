@@ -101,6 +101,8 @@ public final class GrappleAnimations {
             case GrappleNet.ANIM_FINISHER -> "finisher";
             case GrappleNet.ANIM_KICK -> "kick";
             case GrappleNet.ANIM_BOUND_HIT -> "bound_hit";
+            case GrappleNet.ANIM_LOB -> "lob";
+            case GrappleNet.ANIM_MODE -> "mode";
             default -> null;
         };
         if (name == null) return;

@@ -34,6 +34,25 @@ public class GrappleClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(GrappleEntities.LINE, GrappleLineRenderer::new);
+        EntityRendererRegistry.register(GrappleEntities.COMBAT_WEB, net.grapple.client.render.CombatWebProjectileRenderer::new);
+        WorldRenderEvents.LAST.register(net.grapple.client.combat.CombatFxClient::render);
+        ClientPlayNetworking.registerGlobalReceiver(GrappleNet.S2C_WEBBED, (client, handler, buf, sender) -> {
+            int id = buf.readVarInt(), kind = buf.readVarInt(), ticks = buf.readVarInt();
+            client.execute(() -> net.grapple.client.combat.CombatFxClient.onWebbed(id, kind, ticks));
+        });
+        ClientPlayNetworking.registerGlobalReceiver(GrappleNet.S2C_COMBAT_FX, (client, handler, buf, sender) -> {
+            int type = buf.readVarInt(), n = Math.min(64, buf.readVarInt());
+            java.util.List<net.minecraft.util.math.Vec3d> pts = new java.util.ArrayList<>(n);
+            for (int i = 0; i < n; i++) pts.add(new net.minecraft.util.math.Vec3d(buf.readDouble(), buf.readDouble(), buf.readDouble()));
+            client.execute(() -> {
+                net.grapple.client.combat.CombatFxClient.onFx(type, pts);
+                if (client.player != null && !pts.isEmpty()) {
+                    double d = client.player.getPos().distanceTo(pts.get(0));
+                    if (type == net.grapple.combat.WebbedEffectHandler.FX_BURST && d < 16) CameraShake.add(0.2f * (float) (1 - d / 16));
+                    if (type == net.grapple.combat.WebbedEffectHandler.FX_ARC && d < 12) CameraShake.add(0.08f);
+                }
+            });
+        });
         BuiltinItemRendererRegistry.INSTANCE.register(GrappleItems.GRAPPLE_CUFFS, new CuffsItemRenderer());
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
             if (renderer instanceof PlayerEntityRenderer pr) helper.register(new CuffsWorn(pr));
@@ -66,6 +85,7 @@ public class GrappleClient implements ClientModInitializer {
         });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             SwingController.endTick(client);
+            net.grapple.client.combat.CombatFxClient.tick(client);
             if (client.world == null) return;
             for (AbstractClientPlayerEntity p : client.world.getPlayers()) GrappleAnimations.updateLoop(p);
         });

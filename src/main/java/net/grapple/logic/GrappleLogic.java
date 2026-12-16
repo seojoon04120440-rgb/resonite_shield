@@ -90,6 +90,8 @@ public final class GrappleLogic {
             }
             case GrappleNet.OP_STRAND -> { if (holding) strand(p); }
             case GrappleNet.OP_COMBO -> { if (holding) combo(p, arg & 0xFF, (arg & 0x100) != 0); }
+            case GrappleNet.OP_MODE_CYCLE -> net.grapple.combat.CombatWebLogic.cycle(p);
+            case GrappleNet.OP_COMBAT_FIRE -> net.grapple.combat.CombatWebLogic.fire(p);
             default -> { }
         }
     }

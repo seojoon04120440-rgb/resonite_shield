@@ -92,6 +92,9 @@ def make_sounds():
     s["cuffs_finisher1"] = 2.0 * fit(thump(1.0, 120, 35, 0.3), 1.0) + 0.8 * fit(clang(1.0, [220, 530, 880], 0.35), 1.0) + 0.8 * fit(noise_burst(0.8, 0.2, lp=10, seed=72), 1.0)
     s["cuffs_combo1"] = 0.8 * whoosh(0.45, True, 73) + 0.35 * fit(clang(0.45, [1320, 1980], 0.15), 0.45)
     s["cuffs_miss1"] = 0.7 * fit(noise_burst(0.5, 0.18, hp=3, seed=74), 0.5) + 0.5 * fit(sweep(0.5, 900, 200, 0.2), 0.5)
+    s["cuffs_mode_switch1"] = 0.9 * fit(clicks(0.25, 22, 76), 0.35) + 0.6 * fit(clang(0.35, [1800, 2600], 0.06), 0.35) + 0.4 * fit(sweep(0.2, 600, 900, 0.08), 0.35)
+    s["cuffs_taser1"] = 0.9 * crackle(0.6, 40, 77) + 0.7 * fit(sweep(0.6, 120, 140, 0.4), 0.6) + 0.5 * fit(noise_burst(0.6, 0.15, hp=3, seed=78), 0.6)
+    s["cuffs_grenade_burst1"] = 1.6 * fit(thump(0.9, 140, 40, 0.25), 0.9) + 1.0 * fit(noise_burst(0.8, 0.3, lp=7, seed=79), 0.9) + 0.5 * fit(clicks(0.9, 30, 80), 0.9)
     s["cuffs_kick1"] = 1.6 * fit(thump(0.4, 170, 55, 0.07), 0.4) + 0.5 * fit(noise_burst(0.1, 0.02, hp=2, seed=75), 0.4)
     out = os.path.join(ASSETS, "sounds")
     tmp = tempfile.mkdtemp()
@@ -192,6 +195,21 @@ ANIMS = {
                             "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": -0.12}}),
         (10, "EASEINOUTSINE", NL),
     ]),
+    # 그레네이드: 아래에서 위로 던지듯 손목을 튕김
+    "lob": (12, False, [
+        (0, "EASEOUTQUAD", {"rightArm": A(0.45, 0.1, 0.1), "leftArm": A(-0.4, 0, -0.3), "torso": {"yaw": 0.2, "pitch": 0.08},
+                            "rightLeg": {"pitch": 0.1}, "leftLeg": {"pitch": -0.1}}),
+        (4, "EASEOUTEXPO", {"rightArm": A(-2.2, -0.1, -0.1), "leftArm": A(-0.2, 0, -0.4), "torso": {"yaw": -0.2, "pitch": -0.08},
+                            "rightLeg": {"pitch": -0.08}, "leftLeg": {"pitch": 0.08}}),
+        (12, "EASEINOUTSINE", NL),
+    ]),
+    # 모드 전환: 손목을 들어 노즐 다이얼을 돌린다
+    "mode": (14, False, [
+        (0, "EASEOUTQUAD", {"rightArm": A(-1.3, 0.55, 0.0), "leftArm": A(-1.0, -0.6, 0.0), "torso": {"yaw": 0.0, "pitch": 0.05}}),
+        (5, "EASEINOUTSINE", {"rightArm": A(-1.3, 0.55, 0.35), "leftArm": A(-1.05, -0.55, 0.0), "torso": {"pitch": 0.06}}),
+        (9, "EASEINOUTSINE", {"rightArm": A(-1.3, 0.55, -0.1), "leftArm": A(-1.0, -0.6, 0.0), "torso": {"pitch": 0.05}}),
+        (14, "EASEINOUTSINE", NL),
+    ]),
     "bound_hit": (8, False, [
         (0, "EASEOUTQUAD", {"rightArm": A(-0.6, 0.45), "torso": {"yaw": 0.3, "pitch": 0.0}}),
         (2, "EASEOUTEXPO", {"rightArm": A(-1.65, -0.15), "torso": {"yaw": -0.38, "pitch": 0.06}, "rightLeg": {"pitch": -0.08}, "leftLeg": {"pitch": 0.08}}),
@@ -236,4 +254,18 @@ if __name__ == "__main__":
     Image.fromarray(g, "RGBA").save(os.path.join(ASSETS, "textures/entity/grapple_cuffs_glow.png"))
     Image.fromarray(fi, "RGBA").save(os.path.join(ASSETS, "textures/item/nano_fiber.png"))
     Image.fromarray(sp, "RGBA").save(os.path.join(ASSETS, "textures/item/tension_spool.png"))
+    os.makedirs(os.path.join(ASSETS, "textures/mob_effect"), exist_ok=True)
+    for name, rgb in (("webbed", (236, 240, 248)), ("shocked", (80, 168, 255))):
+        ic = np.zeros((18, 18, 4), np.uint8)
+        for k in range(8):
+            ang = np.pi * 2 * k / 8
+            for t in np.linspace(0, 8, 24):
+                x, y = int(round(9 + np.cos(ang) * t)), int(round(9 + np.sin(ang) * t))
+                if 0 <= x < 18 and 0 <= y < 18:
+                    ic[y, x] = (*rgb, 255)
+        for r in (3, 6):
+            for a in np.linspace(0, np.pi * 2, 60):
+                x, y = int(round(9 + np.cos(a) * r)), int(round(9 + np.sin(a) * r))
+                ic[y, x] = (*rgb, 255)
+        Image.fromarray(ic, "RGBA").save(os.path.join(ASSETS, "textures/mob_effect/" + name + ".png"))
     print(make_sounds(), make_animations())

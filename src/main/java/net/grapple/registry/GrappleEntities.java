@@ -17,6 +17,11 @@ public final class GrappleEntities {
                     .dimensions(EntityDimensions.fixed(0.25f, 0.25f)).trackRangeBlocks(96).trackedUpdateRate(1)
                     .disableSaving().disableSummon().build());
 
+    public static final EntityType<net.grapple.entity.CombatWebProjectileEntity> COMBAT_WEB = Registry.register(Registries.ENTITY_TYPE, GrappleMod.id("combat_web"),
+            FabricEntityTypeBuilder.<net.grapple.entity.CombatWebProjectileEntity>create(SpawnGroup.MISC, net.grapple.entity.CombatWebProjectileEntity::new)
+                    .dimensions(EntityDimensions.fixed(0.3f, 0.3f)).trackRangeBlocks(96).trackedUpdateRate(1)
+                    .forceTrackedVelocityUpdates(true).disableSaving().build());
+
     public static void init() {
     }
 }

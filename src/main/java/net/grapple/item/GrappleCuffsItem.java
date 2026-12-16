@@ -37,6 +37,14 @@ public class GrappleCuffsItem extends Item {
                 .build();
     }
 
+    public static net.grapple.combat.CombatWebMode getMode(ItemStack s) {
+        return net.grapple.combat.CombatWebMode.byIndex(s.hasNbt() ? s.getNbt().getInt("CombatMode") : 0);
+    }
+
+    public static void setMode(ItemStack s, net.grapple.combat.CombatWebMode m) {
+        s.getOrCreateNbt().putInt("CombatMode", m.ordinal());
+    }
+
     public static boolean isCuffs(ItemStack s) {
         return s.getItem() instanceof GrappleCuffsItem;
     }
@@ -61,7 +69,8 @@ public class GrappleCuffsItem extends Item {
     @Override
     public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
         tooltip.add(Text.translatable("tooltip.grapple.desc").formatted(Formatting.GRAY));
-        for (String k : new String[]{"swing", "reel", "sling", "strand", "combo"}) {
+        tooltip.add(Text.translatable("tooltip.grapple.mode", getMode(stack).displayName()).formatted(Formatting.GRAY));
+        for (String k : new String[]{"swing", "reel", "sling", "strand", "combo", "mode", "combat"}) {
             tooltip.add(Text.translatable("tooltip.grapple.ctrl." + k).formatted(Formatting.DARK_AQUA));
         }
         net.minecraft.entity.player.PlayerEntity p = world != null && world.isClient ? clientPlayer() : null;

@@ -51,7 +51,8 @@
     {
       "config": "grapple.client.mixins.json",
       "environment": "client"
-    }
+    },
+    "grapple.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.15.0",
