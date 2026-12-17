@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hero_arsenal:item/jet_thruster"
+  }
+}

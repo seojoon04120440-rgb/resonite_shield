@@ -1,0 +1,82 @@
+{
+  "name": "skyhawk_dive_legs",
+  "author": "skyhawk",
+  "description": "Skyhawk motion",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 8,
+    "stopTick": 8,
+    "isLoop": true,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "LINEAR",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.0,
+          "yaw": 0.0
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "LINEAR",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.0,
+          "yaw": 0,
+          "roll": -0.04
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "LINEAR",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.0,
+          "yaw": 0,
+          "roll": 0.04
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "LINEAR",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.0
+        }
+      },
+      {
+        "tick": 8,
+        "easing": "LINEAR",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.0,
+          "yaw": 0.0
+        }
+      },
+      {
+        "tick": 8,
+        "easing": "LINEAR",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.0,
+          "yaw": 0,
+          "roll": -0.04
+        }
+      },
+      {
+        "tick": 8,
+        "easing": "LINEAR",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.0,
+          "yaw": 0,
+          "roll": 0.04
+        }
+      }
+    ]
+  }
+}

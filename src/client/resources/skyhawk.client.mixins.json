@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.skyhawk.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "PlayerTravelMixin",
+    "BipedAimMixin",
+    "HeldItemRendererSkyhawkInvoker",
+    "HeldItemOffhandBlasterMixin",
+    "PlayerRendererCurrentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

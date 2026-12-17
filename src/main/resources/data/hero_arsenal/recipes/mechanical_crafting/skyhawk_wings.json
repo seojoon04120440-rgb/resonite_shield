@@ -1,0 +1,38 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "pattern": [
+    "WW   WW",
+    "WWBMBWW",
+    "  TLT  "
+  ],
+  "key": {
+    "W": {
+      "item": "hero_arsenal:wing_blade"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "T": {
+      "item": "hero_arsenal:jet_thruster"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "item": "hero_arsenal:skyhawk_wings",
+    "count": 1
+  }
+}

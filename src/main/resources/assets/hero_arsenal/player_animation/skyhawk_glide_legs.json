@@ -1,0 +1,102 @@
+{
+  "name": "skyhawk_glide_legs",
+  "author": "skyhawk",
+  "description": "Skyhawk motion",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 40,
+    "stopTick": 40,
+    "isLoop": true,
+    "returnTick": 0,
+    "nsfw": false,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.0,
+          "yaw": 0.0
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.05,
+          "yaw": 0,
+          "roll": 0.03
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.05,
+          "yaw": 0,
+          "roll": -0.03
+        }
+      },
+      {
+        "tick": 20,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.0
+        }
+      },
+      {
+        "tick": 20,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.1,
+          "yaw": 0,
+          "roll": 0.03
+        }
+      },
+      {
+        "tick": 20,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.02,
+          "yaw": 0,
+          "roll": -0.03
+        }
+      },
+      {
+        "tick": 40,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "torso": {
+          "pitch": 0.0,
+          "yaw": 0.0
+        }
+      },
+      {
+        "tick": 40,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "rightLeg": {
+          "pitch": 0.05,
+          "yaw": 0,
+          "roll": 0.03
+        }
+      },
+      {
+        "tick": 40,
+        "easing": "EASEINOUTSINE",
+        "turn": 0,
+        "leftLeg": {
+          "pitch": 0.05,
+          "yaw": 0,
+          "roll": -0.03
+        }
+      }
+    ]
+  }
+}

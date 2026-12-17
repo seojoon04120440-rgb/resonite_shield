@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "create"
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W W",
+    "TCT",
+    "WLW"
+  ],
+  "key": {
+    "W": {
+      "item": "hero_arsenal:wing_blade"
+    },
+    "T": {
+      "item": "hero_arsenal:jet_thruster"
+    },
+    "C": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "item": "hero_arsenal:skyhawk_wings",
+    "count": 1
+  }
+}

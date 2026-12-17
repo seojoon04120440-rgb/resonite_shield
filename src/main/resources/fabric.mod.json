@@ -3,7 +3,7 @@
   "id": "hero_arsenal",
   "version": "${version}",
   "name": "Hero Arsenal",
-  "description": "영웅 무기고: 레조나이트 방패, 궤도 고리, 폭풍추, 관문 반지, 진동 건틀릿, 그래플 커프, 크라켄 리그, 스피드스터.",
+  "description": "영웅 무기고: 레조나이트 방패, 궤도 고리, 폭풍추, 관문 반지, 진동 건틀릿, 그래플 커프, 크라켄 리그, 스피드스터, 스카이호크 기계 날개.",
   "authors": [
     "hero_arsenal"
   ],
@@ -19,7 +19,8 @@
       "net.tremor.TremorMod",
       "net.grapple.GrappleMod",
       "net.kraken.KrakenMod",
-      "net.speedster.SpeedsterMod"
+      "net.speedster.SpeedsterMod",
+      "net.skyhawk.SkyhawkMod"
     ],
     "client": [
       "net.resonite.shield.client.ResoniteShieldClient",
@@ -29,7 +30,8 @@
       "net.tremor.client.TremorClient",
       "net.grapple.client.GrappleClient",
       "net.kraken.client.KrakenClient",
-      "net.speedster.client.SpeedsterClient"
+      "net.speedster.client.SpeedsterClient",
+      "net.skyhawk.client.SkyhawkClient"
     ]
   },
   "mixins": [
@@ -65,6 +67,11 @@
     "speedster.mixins.json",
     {
       "config": "speedster.client.mixins.json",
+      "environment": "client"
+    },
+    "skyhawk.mixins.json",
+    {
+      "config": "skyhawk.client.mixins.json",
       "environment": "client"
     }
   ],

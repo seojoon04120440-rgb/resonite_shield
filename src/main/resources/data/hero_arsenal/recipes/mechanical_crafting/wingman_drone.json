@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "acceptMirrored": true,
+  "pattern": [
+    "P P",
+    "BEB",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "item": "create:propeller"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "R": {
+      "item": "minecraft:observer"
+    }
+  },
+  "result": {
+    "item": "hero_arsenal:wingman_drone",
+    "count": 1
+  }
+}

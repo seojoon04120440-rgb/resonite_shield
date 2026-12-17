@@ -68,6 +68,11 @@ public final class ModItems {
                     entries.add(net.speedster.registry.SpeedsterItems.SPEEDSTER_SERUM);
                     entries.add(net.speedster.registry.SpeedsterItems.SPEEDSTER_GOGGLES);
                     entries.add(net.speedster.registry.SpeedsterItems.SERUM_STABILIZER);
+                    entries.add(net.skyhawk.registry.SkyhawkItems.SKYHAWK_WINGS);
+                    entries.add(net.skyhawk.registry.SkyhawkItems.TWIN_BLASTERS);
+                    entries.add(net.skyhawk.registry.SkyhawkItems.WINGMAN_DRONE);
+                    entries.add(net.skyhawk.registry.SkyhawkItems.JET_THRUSTER);
+                    entries.add(net.skyhawk.registry.SkyhawkItems.WING_BLADE);
                 })
                 .build());
     }

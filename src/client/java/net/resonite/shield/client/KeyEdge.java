@@ -39,6 +39,11 @@ public final class KeyEdge {
         return InputUtil.isKeyPressed(h, key.getCode());
     }
 
+    /** 지금 눌려 있나 (누르고 있는 동작용). 다른 키와 겹쳐도 실제 키 상태를 본다. */
+    public static boolean held(KeyBinding kb) {
+        return isDown(kb) || kb.isPressed();
+    }
+
     /** 이번 틱에 새로 눌렸으면 true (한 번만). 바닐라 경로로 들어온 눌림도 함께 받는다. */
     public static boolean consume(KeyBinding kb) {
         State s = STATES.computeIfAbsent(kb, k -> new State());

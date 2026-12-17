@@ -622,5 +622,103 @@
     "sounds": [
       "hero_arsenal:speedster_goggles1"
     ]
+  },
+  "skyhawk.deploy": {
+    "subtitle": "subtitles.skyhawk.deploy",
+    "sounds": [
+      "hero_arsenal:skyhawk_deploy1"
+    ]
+  },
+  "skyhawk.fold": {
+    "subtitle": "subtitles.skyhawk.fold",
+    "sounds": [
+      "hero_arsenal:skyhawk_fold1"
+    ]
+  },
+  "skyhawk.jet_loop": {
+    "subtitle": "subtitles.skyhawk.jet_loop",
+    "sounds": [
+      "hero_arsenal:skyhawk_jet_loop1"
+    ]
+  },
+  "skyhawk.wind_loop": {
+    "subtitle": "subtitles.skyhawk.wind_loop",
+    "sounds": [
+      "hero_arsenal:skyhawk_wind_loop1"
+    ]
+  },
+  "skyhawk.boost": {
+    "subtitle": "subtitles.skyhawk.boost",
+    "sounds": [
+      "hero_arsenal:skyhawk_boost1"
+    ]
+  },
+  "skyhawk.hop": {
+    "subtitle": "subtitles.skyhawk.hop",
+    "sounds": [
+      "hero_arsenal:skyhawk_hop1"
+    ]
+  },
+  "skyhawk.slam": {
+    "subtitle": "subtitles.skyhawk.slam",
+    "sounds": [
+      "hero_arsenal:skyhawk_slam1"
+    ]
+  },
+  "skyhawk.guard_hit": {
+    "subtitle": "subtitles.skyhawk.guard_hit",
+    "sounds": [
+      "hero_arsenal:skyhawk_guard_hit1"
+    ]
+  },
+  "skyhawk.guard_on": {
+    "subtitle": "subtitles.skyhawk.guard_on",
+    "sounds": [
+      "hero_arsenal:skyhawk_guard_on1"
+    ]
+  },
+  "skyhawk.shot": {
+    "subtitle": "subtitles.skyhawk.shot",
+    "sounds": [
+      "hero_arsenal:skyhawk_shot1",
+      "hero_arsenal:skyhawk_shot2",
+      "hero_arsenal:skyhawk_shot3"
+    ]
+  },
+  "skyhawk.overheat": {
+    "subtitle": "subtitles.skyhawk.overheat",
+    "sounds": [
+      "hero_arsenal:skyhawk_overheat1"
+    ]
+  },
+  "skyhawk.drone_launch": {
+    "subtitle": "subtitles.skyhawk.drone_launch",
+    "sounds": [
+      "hero_arsenal:skyhawk_drone_launch1"
+    ]
+  },
+  "skyhawk.drone_recall": {
+    "subtitle": "subtitles.skyhawk.drone_recall",
+    "sounds": [
+      "hero_arsenal:skyhawk_drone_recall1"
+    ]
+  },
+  "skyhawk.drone_pulse": {
+    "subtitle": "subtitles.skyhawk.drone_pulse",
+    "sounds": [
+      "hero_arsenal:skyhawk_drone_pulse1"
+    ]
+  },
+  "skyhawk.drone_hum": {
+    "subtitle": "subtitles.skyhawk.drone_hum",
+    "sounds": [
+      "hero_arsenal:skyhawk_drone_hum1"
+    ]
+  },
+  "skyhawk.equip": {
+    "subtitle": "subtitles.skyhawk.equip",
+    "sounds": [
+      "hero_arsenal:skyhawk_equip1"
+    ]
   }
 }
