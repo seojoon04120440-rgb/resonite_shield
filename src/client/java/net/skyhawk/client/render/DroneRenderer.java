@@ -19,6 +19,12 @@ import net.skyhawk.entity.WingmanDroneEntity;
 /** 윙맨 드론: 3D 몸체 + 돌아가는 덕트 팬, 대상이 있으면 센서 눈에서 대상까지 가는 붉은 조준선. */
 public class DroneRenderer extends EntityRenderer<WingmanDroneEntity> {
     private static final float[] RED = {1f, 0.15f, 0.1f};
+    private static GeoRender.Baked BODY;
+
+    static GeoRender.Baked body() {
+        if (BODY == null) BODY = GeoRender.bake(DroneGeo::body);
+        return BODY;
+    }
 
     public DroneRenderer(EntityRendererFactory.Context ctx) {
         super(ctx);
@@ -43,7 +49,8 @@ public class DroneRenderer extends EntityRenderer<WingmanDroneEntity> {
         m.multiply(RotationAxis.POSITIVE_X.rotationDegrees(pitch * 0.6f));
         m.multiply(RotationAxis.POSITIVE_Z.rotationDegrees((float) Math.sin(t * 0.13) * 4f));
         m.scale(1 / 16f, 1 / 16f, 1 / 16f);
-        GeoRender.draw(m, vcp, light, s -> DroneGeo.drone(s, t * 1.1, eye));
+        GeoRender.draw(m, vcp, light, body());
+        GeoRender.draw(m, vcp, light, s -> DroneGeo.moving(s, t * 1.1, eye));
         m.pop();
         // 조준선
         var w = MinecraftClient.getInstance().world;

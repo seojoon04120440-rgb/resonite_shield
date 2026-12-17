@@ -21,6 +21,8 @@ public abstract class PlayerAttitudeMixin {
             at = @At("TAIL"))
     private void skyhawk$attitude(AbstractClientPlayerEntity p, MatrixStack m, float age, float bodyYaw, float td, CallbackInfo ci) {
         if (p.isFallFlying() || p.isInSwimmingPose() || p.hasVehicle()) return;
+        // 인벤토리 화면의 내 캐릭터 미리보기는 똑바로
+        if (p == net.minecraft.client.MinecraftClient.getInstance().player && net.minecraft.client.MinecraftClient.getInstance().currentScreen != null) return;
         WingGeo.Pose q = WingPoses.pose(p, td);
         if (q == null || (Math.abs(q.tilt) < 0.3 && Math.abs(q.roll) < 0.3)) return;
         m.translate(0, 0.9, 0);

@@ -34,6 +34,7 @@ public final class WingGeo {
         public double thrust;            // 분사 세기 0~1
         public double time;              // 틱 (떨림·불꽃 깜빡임)
         public double tilt, roll;        // 몸 자세 (도): 앞으로 숙임, 옆으로 기울임 (렌더러가 몸 전체에 적용)
+        public boolean lod;              // 멀리 있으면 잔 부품(보강 골·유압관·줄무늬)을 뺀다
     }
 
     // 자세표: raise, sweep, twist, elbowN, elbowF, wristN, wristF, fan, ext(깃 길이)
@@ -164,7 +165,7 @@ public final class WingGeo {
             V3 org = at.add(sg.n.mul(lift)).add(D.mul(ft.covert ? 0.4 : 0.9));
             int col = (i % 2 == 0) ? WHITE : 0xFFE4E7EE;
             plate(sk, org, D.mul(L), Ws.mul(w), Ns, BLADE, ft.covert ? 0.5 : 0.6, 1, -0.36, 0.68, FEATHER, FEATHER_EDGE, SOLID, col);
-            if (!ft.covert) {
+            if (!ft.covert && !p.lod) {
                 // 가운데 보강 골 (기계 깃 느낌)
                 V3 r0 = org.add(D.mul(L * 0.06)).add(Ws.mul(w * 0.1)).add(Ns.mul(0.45));
                 V3 r1 = org.add(D.mul(L * 0.72)).add(Ws.mul(w * 0.16)).add(Ns.mul(0.45));
@@ -183,7 +184,7 @@ public final class WingGeo {
             box(sk, f.p.add(end).mul(0.5).add(f.f.mul(-cs[k][1] / 2 - 0.1)).add(f.n.mul(0.15)), f.s, f.f, f.n,
                     lens[k] / 2 - 0.4, 0.3, cs[k][0] / 2 + 0.25, PACK_EDGE, PACK_EDGE, SOLID, WHITE);
             // 앞전 붉은 줄
-            box(sk, f.p.add(end).mul(0.5).add(f.f.mul(-cs[k][1] / 2 - 0.45)).add(f.n.mul(0.15)), f.s, f.f, f.n,
+            if (!p.lod) box(sk, f.p.add(end).mul(0.5).add(f.f.mul(-cs[k][1] / 2 - 0.45)).add(f.n.mul(0.15)), f.s, f.f, f.n,
                     lens[k] / 2 - 0.9, 0.12, cs[k][0] / 2 - 0.2, RED_PAINT, RED_PAINT, SOLID, WHITE);
         }
         // 관절 원통
@@ -192,8 +193,10 @@ public final class WingGeo {
         disc(sk, fc.p, fc.n, 1.0, 1.8, 8, JOINT, SOLID, WHITE);
         // 첫 마디 유압 실린더 (등 쪽으로 붙은 가는 관)
         V3 pa = fa.p.add(fa.s.mul(1.2)).add(fa.n.mul(1.35)), pb = fb.p.sub(fa.s.mul(1.0)).add(fa.n.mul(1.35));
-        tube(sk, pa, pa.lerp(pb, 0.55), fa.f, 0.42, 0.42, 6, JOINT, true, SOLID, WHITE);
-        tube(sk, pa.lerp(pb, 0.5), pb, fa.f, 0.28, 0.28, 6, SPAR, true, SOLID, WHITE);
+        if (!p.lod) {
+            tube(sk, pa, pa.lerp(pb, 0.55), fa.f, 0.42, 0.42, 6, JOINT, true, SOLID, WHITE);
+            tube(sk, pa.lerp(pb, 0.5), pb, fa.f, 0.28, 0.28, 6, SPAR, true, SOLID, WHITE);
+        }
         // 날개 끝 붉은 표시등
         box(sk, tip.p.add(tip.s.mul(0.2)), tip.s, tip.f, tip.n, 0.4, 0.5, 0.5, RED_LIGHT, RED_LIGHT, GLOW, WHITE);
     }

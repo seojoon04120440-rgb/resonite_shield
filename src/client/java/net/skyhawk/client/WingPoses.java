@@ -37,6 +37,7 @@ public final class WingPoses {
         if (c.world == null) {
             ST.clear();
             REMOTE.clear();
+            net.skyhawk.client.render.WingCache.clear();
             return;
         }
         long now = c.world.getTime();
@@ -139,6 +140,11 @@ public final class WingPoses {
             s.burst = Math.max(0, s.burst - 0.07);
         }
         ST.entrySet().removeIf(e -> now - e.getValue().seen > 40);
+        // 사라진 플레이어 정리 (상태·구운 날개 도형)
+        java.util.Set<Integer> alive = new java.util.HashSet<>();
+        for (AbstractClientPlayerEntity p : c.world.getPlayers()) alive.add(p.getId());
+        REMOTE.keySet().retainAll(alive);
+        net.skyhawk.client.render.WingCache.retain(ST.keySet());
     }
 
     private static void approach(St s, int i, double t, double k) {

@@ -9,6 +9,7 @@ import net.minecraft.entity.MovementType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.resonite.shield.client.KeyEdge;
@@ -68,12 +69,13 @@ public final class FlightController {
                 && !p.hasVehicle() && !p.isTouchingWater() && !p.isClimbing()) send(SkyhawkNet.OP_TOGGLE);
         if (open && jumpEdge && p.isOnGround()) hopWindow = 4;
         // 가드: 왼쪽 Alt 누르기, 또는 빈손으로 우클릭 누르기
-        boolean rmb = free && mc.options.useKey.isPressed() && p.getMainHandStack().isEmpty();
+        boolean rmb = free && mc.options.useKey.isPressed() && p.getMainHandStack().isEmpty() && !(mc.crosshairTarget instanceof EntityHitResult);
         guard = open && free && (KeyEdge.held(SkyhawkClient.guardKey) || rmb) && !p.isSpectator();
         boolean atk = free && mc.options.attackKey.isPressed();
         boolean atkEdge = atk && !prevAttack;
         prevAttack = atk;
-        if (open && atkEdge && airborne(p) && !(mc.crosshairTarget instanceof EntityHitResult) && !BlasterItem.isBlaster(p.getMainHandStack())) {
+        if (open && atkEdge && airborne(p) && (mc.crosshairTarget == null || mc.crosshairTarget.getType() == HitResult.Type.MISS)
+                && !BlasterItem.isBlaster(p.getMainHandStack())) {
             // 강습: 시선 방향으로 내리꽂기
             diveLock = 30;
             Vec3d look = p.getRotationVector();

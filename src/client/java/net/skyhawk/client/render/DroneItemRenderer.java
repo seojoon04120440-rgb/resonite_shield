@@ -18,7 +18,8 @@ public class DroneItemRenderer implements BuiltinItemRendererRegistry.DynamicIte
         m.translate(0.5, 0.5, 0.5);
         float s = mode == ModelTransformationMode.GUI ? 1 / 13f : 1 / 16f;
         m.scale(s, s, s);
-        GeoRender.draw(m, vcp, light, overlay, sk -> DroneGeo.drone(sk, t * 0.15, 1));
+        GeoRender.draw(m, vcp, light, overlay, DroneRenderer.body());
+        GeoRender.draw(m, vcp, light, overlay, sk -> DroneGeo.moving(sk, t * 0.15, 1));
         m.pop();
     }
 }

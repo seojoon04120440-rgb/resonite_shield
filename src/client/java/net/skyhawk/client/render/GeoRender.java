@@ -13,63 +13,115 @@ import net.skyhawk.client.geo.V3;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * Geo 도형을 마인크래프트 버텍스로. 레이어마다 모았다가 한 레이어씩 차례로 쏟는다
- * (즉시 모드 버퍼는 레이어를 바꾸면 앞 버퍼가 닫히므로 섞어 쓰지 않는다).
+ * Geo 도형을 마인크래프트 버텍스로.
+ * 한 번 계산한 도형은 Baked(레이어별 float 배열)로 구워 두고 매 프레임 그대로 쏟는다 — 자세가 같으면 다시 계산하지 않는다.
+ * 즉시 모드 버퍼는 레이어를 바꾸면 앞 버퍼가 닫히므로 레이어별로 차례로 쏟는다.
  */
 public final class GeoRender {
     private GeoRender() {}
 
     public static final Identifier TEX = SkyhawkMod.id("textures/entity/skyhawk_wings.png");
     private static final float TW = 64f;
+    /** 단단한 면·발광 면: 꼭짓점마다 x y z u v nx ny nz color */
+    private static final int SV = 9;
+    /** 가산 면: x y z color */
+    private static final int AV = 4;
 
-    private record Q(V3 a, V3 b, V3 c, V3 d, float[] uv, int layer, int c0, int c1, int c2, int c3) {}
+    public static final class Baked {
+        float[] solid = new float[SV * 4 * 64], glow = new float[SV * 4 * 8], add = new float[AV * 4 * 8];
+        int ns, ng, na;
 
-    /** 그리기: build 가 Sink 에 도형을 보내면 matrix 기준으로 그린다. light 는 단단한 면 조명. */
-    public static void draw(MatrixStack m, VertexConsumerProvider vcp, int light, int overlay, Consumer<Geo.Sink> build) {
-        List<Q> qs = new ArrayList<>(512);
-        build.accept((a, b, c, d, uv, layer, c0, c1, c2, c3) -> qs.add(new Q(a, b, c, d, uv, layer, c0, c1, c2, c3)));
-        Matrix4f pos = m.peek().getPositionMatrix();
-        Matrix3f nrm = m.peek().getNormalMatrix();
-        for (int layer = 0; layer <= 2; layer++) {
-            VertexConsumer vc = null;
-            for (Q q : qs) {
-                if (q.layer != layer) continue;
-                if (vc == null) vc = vcp.getBuffer(switch (layer) {
-                    case Geo.SOLID -> RenderLayer.getEntityCutoutNoCull(TEX);
-                    case Geo.GLOW -> RenderLayer.getEyes(TEX);
-                    default -> ModRenderLayers.ENERGY_RIBBON;
-                });
-                if (layer == Geo.ADD) {
-                    add(vc, pos, q.a, q.c0); add(vc, pos, q.b, q.c1); add(vc, pos, q.c, q.c2); add(vc, pos, q.d, q.c3);
-                    continue;
-                }
-                V3 n = q.c.sub(q.a).cross(q.d.sub(q.b)).norm();
-                int lt = layer == Geo.GLOW ? 0xF000F0 : light;
-                V3[] ps = {q.a, q.b, q.c, q.d};
-                int[] cs = {q.c0, q.c1, q.c2, q.c3};
+        private float[] grow(float[] a, int need) {
+            if (need <= a.length) return a;
+            float[] b = new float[Math.max(need, a.length * 2)];
+            System.arraycopy(a, 0, b, 0, a.length);
+            return b;
+        }
+
+        void quad(V3 a, V3 b, V3 c, V3 d, float[] uv, int layer, int c0, int c1, int c2, int c3) {
+            V3[] ps = {a, b, c, d};
+            int[] cs = {c0, c1, c2, c3};
+            if (layer == Geo.ADD) {
+                add = grow(add, na + AV * 4);
                 for (int i = 0; i < 4; i++) {
-                    V3 p = ps[i];
-                    int col = cs[i];
-                    vc.vertex(pos, (float) p.x, (float) p.y, (float) p.z)
-                            .color((col >> 16) & 255, (col >> 8) & 255, col & 255, (col >>> 24) & 255)
-                            .texture(q.uv[i * 2] / TW, q.uv[i * 2 + 1] / TW)
-                            .overlay(overlay).light(lt).normal(nrm, (float) n.x, (float) n.y, (float) n.z).next();
+                    add[na++] = (float) ps[i].x;
+                    add[na++] = (float) ps[i].y;
+                    add[na++] = (float) ps[i].z;
+                    add[na++] = Float.intBitsToFloat(cs[i]);
                 }
+                return;
+            }
+            V3 n = c.sub(a).cross(d.sub(b)).norm();
+            float[] arr;
+            int k;
+            if (layer == Geo.GLOW) {
+                glow = grow(glow, ng + SV * 4);
+                arr = glow;
+                k = ng;
+                ng += SV * 4;
+            } else {
+                solid = grow(solid, ns + SV * 4);
+                arr = solid;
+                k = ns;
+                ns += SV * 4;
+            }
+            for (int i = 0; i < 4; i++) {
+                arr[k++] = (float) ps[i].x;
+                arr[k++] = (float) ps[i].y;
+                arr[k++] = (float) ps[i].z;
+                arr[k++] = uv[i * 2] / TW;
+                arr[k++] = uv[i * 2 + 1] / TW;
+                arr[k++] = (float) n.x;
+                arr[k++] = (float) n.y;
+                arr[k++] = (float) n.z;
+                arr[k++] = Float.intBitsToFloat(cs[i]);
             }
         }
+    }
+
+    public static Baked bake(Consumer<Geo.Sink> build) {
+        Baked b = new Baked();
+        build.accept(b::quad);
+        return b;
+    }
+
+    public static void draw(MatrixStack m, VertexConsumerProvider vcp, int light, int overlay, Baked b) {
+        Matrix4f pos = m.peek().getPositionMatrix();
+        Matrix3f nrm = m.peek().getNormalMatrix();
+        if (b.ns > 0) emit(vcp.getBuffer(RenderLayer.getEntityCutoutNoCull(TEX)), pos, nrm, b.solid, b.ns, light, overlay);
+        if (b.ng > 0) emit(vcp.getBuffer(RenderLayer.getEyes(TEX)), pos, nrm, b.glow, b.ng, 0xF000F0, overlay);
+        if (b.na > 0) {
+            VertexConsumer vc = vcp.getBuffer(ModRenderLayers.ENERGY_RIBBON);
+            float[] a = b.add;
+            for (int k = 0; k < b.na; k += AV) {
+                int col = Float.floatToRawIntBits(a[k + 3]);
+                vc.vertex(pos, a[k], a[k + 1], a[k + 2]).color(((col >> 16) & 255) / 255f, ((col >> 8) & 255) / 255f, (col & 255) / 255f,
+                        ((col >>> 24) & 255) / 255f).next();
+            }
+        }
+    }
+
+    private static void emit(VertexConsumer vc, Matrix4f pos, Matrix3f nrm, float[] a, int n, int light, int overlay) {
+        for (int k = 0; k < n; k += SV) {
+            int col = Float.floatToRawIntBits(a[k + 8]);
+            vc.vertex(pos, a[k], a[k + 1], a[k + 2]).color((col >> 16) & 255, (col >> 8) & 255, col & 255, (col >>> 24) & 255)
+                    .texture(a[k + 3], a[k + 4]).overlay(overlay).light(light).normal(nrm, a[k + 5], a[k + 6], a[k + 7]).next();
+        }
+    }
+
+    /** 매 프레임 바뀌는 도형 (불꽃·총구 섬광·팬 날 등): 굽고 바로 그린다 */
+    public static void draw(MatrixStack m, VertexConsumerProvider vcp, int light, int overlay, Consumer<Geo.Sink> build) {
+        draw(m, vcp, light, overlay, bake(build));
     }
 
     public static void draw(MatrixStack m, VertexConsumerProvider vcp, int light, Consumer<Geo.Sink> build) {
         draw(m, vcp, light, OverlayTexture.DEFAULT_UV, build);
     }
 
-    private static void add(VertexConsumer vc, Matrix4f pos, V3 p, int col) {
-        float a = ((col >>> 24) & 255) / 255f;
-        vc.vertex(pos, (float) p.x, (float) p.y, (float) p.z).color(((col >> 16) & 255) / 255f, ((col >> 8) & 255) / 255f, (col & 255) / 255f, a).next();
+    public static void draw(MatrixStack m, VertexConsumerProvider vcp, int light, Baked b) {
+        draw(m, vcp, light, OverlayTexture.DEFAULT_UV, b);
     }
 }

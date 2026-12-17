@@ -37,6 +37,8 @@ public class KrakenRigItem extends Item {
                 .build();
     }
 
+    private static final java.util.function.Predicate<ItemStack> IS = KrakenRigItem::isRig;
+
     public static boolean isRig(ItemStack s) {
         return s.getItem() instanceof KrakenRigItem;
     }
@@ -48,7 +50,7 @@ public class KrakenRigItem extends Item {
     public static ItemStack held(PlayerEntity p) {
         if (isRig(p.getMainHandStack())) return p.getMainHandStack();
         if (isRig(p.getOffHandStack())) return p.getOffHandStack();
-        return net.kraken.compat.AccessoryCompat.find(p, KrakenRigItem::isRig).stack();
+        return net.kraken.compat.AccessoryCompat.find(p, IS).stack();
     }
 
     /** 전개 상태 바꾸기: 손에 든 건 그 자리에서, 장신구 칸에 낀 건 고친 복사본을 칸에 다시 넣는다 (저장·동기화되도록). */
@@ -58,7 +60,7 @@ public class KrakenRigItem extends Item {
         } else if (isRig(p.getOffHandStack())) {
             setDeployed(p.getOffHandStack(), v);
         } else {
-            net.kraken.compat.AccessoryCompat.Worn w = net.kraken.compat.AccessoryCompat.find(p, KrakenRigItem::isRig);
+            net.kraken.compat.AccessoryCompat.Worn w = net.kraken.compat.AccessoryCompat.find(p, IS);
             if (w.stack().isEmpty()) return;
             ItemStack copy = w.stack().copy();
             setDeployed(copy, v);

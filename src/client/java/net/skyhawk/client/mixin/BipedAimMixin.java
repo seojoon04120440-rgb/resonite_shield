@@ -27,7 +27,8 @@ public abstract class BipedAimMixin {
         BipedEntityModel<?> m = (BipedEntityModel<?>) (Object) this;
         float td = MinecraftClient.getInstance().getTickDelta();
         WingGeo.Pose q = WingPoses.pose(p, td);
-        if (q != null && q.tilt > 1 && !p.isFallFlying()) {
+        boolean preview = p == MinecraftClient.getInstance().player && MinecraftClient.getInstance().currentScreen != null;
+        if (q != null && q.tilt > 1 && !p.isFallFlying() && !preview) {
             m.head.pitch = MathHelper.clamp(m.head.pitch - (float) Math.toRadians(q.tilt) * 0.85f, -2.6f, 1.2f);
             m.hat.copyTransform(m.head);
         }

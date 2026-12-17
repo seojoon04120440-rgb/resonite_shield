@@ -41,6 +41,8 @@ public class WingRigItem extends Item implements Equipment {
                 .build();
     }
 
+    private static final java.util.function.Predicate<ItemStack> IS = WingRigItem::isWings;
+
     public static boolean isWings(ItemStack s) {
         return s.getItem() instanceof WingRigItem;
     }
@@ -49,7 +51,7 @@ public class WingRigItem extends Item implements Equipment {
     public static ItemStack worn(LivingEntity e) {
         ItemStack chest = e.getEquippedStack(EquipmentSlot.CHEST);
         if (isWings(chest)) return chest;
-        return AccessoryCompat.find(e, WingRigItem::isWings).stack();
+        return AccessoryCompat.find(e, IS).stack();
     }
 
     public static boolean wearing(LivingEntity e) {
@@ -71,7 +73,7 @@ public class WingRigItem extends Item implements Equipment {
             chest.getOrCreateNbt().putBoolean("Deployed", v);
             return;
         }
-        AccessoryCompat.Worn w = AccessoryCompat.find(p, WingRigItem::isWings);
+        AccessoryCompat.Worn w = AccessoryCompat.find(p, IS);
         if (w.stack().isEmpty()) return;
         ItemStack copy = w.stack().copy();
         copy.getOrCreateNbt().putBoolean("Deployed", v);

@@ -49,6 +49,7 @@ public final class SkyhawkLogic {
     }
 
     private static final Map<UUID, St> STATES = new HashMap<>();
+    private static final java.util.List<Object[]> REFLECT = new java.util.ArrayList<>();
     private static final ThreadLocal<Boolean> GUARD_REENTRY = ThreadLocal.withInitial(() -> false);
 
     public static St state(PlayerEntity p) {
@@ -125,6 +126,19 @@ public final class SkyhawkLogic {
     }
 
     private static void tick(MinecraftServer server) {
+        for (Object[] r : REFLECT) {
+            Entity e = (Entity) r[0];
+            if (e.isRemoved()) continue;
+            Vec3d v = (Vec3d) r[1];
+            e.setVelocity(v);
+            if (e instanceof PersistentProjectileEntity pp) {
+                // 꽂힌 상태로 굳지 않게 다시 날아가게
+                pp.setYaw((float) (MathHelper.atan2(v.x, v.z) * 180 / Math.PI));
+                pp.setPitch((float) (MathHelper.atan2(v.y, v.horizontalLength()) * 180 / Math.PI));
+            }
+            e.velocityModified = true;
+        }
+        REFLECT.clear();
         for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
             St st = STATES.get(p.getUuid());
             if (st == null) continue;
@@ -159,11 +173,11 @@ public final class SkyhawkLogic {
         Entity direct = src.getSource();
         if (direct instanceof ProjectileEntity proj && direct != src.getAttacker()) {
             // 투사체: 날개 판에 맞고 튕겨 나간다 (쏜 쪽으로 되돌아감)
+            // 화살은 피해가 막히면 스스로 속도를 -0.1 배로 바꿔 버리므로, 튕기는 속도는 이번 틱 끝에 넣는다
             Vec3d v = proj.getVelocity();
-            proj.setVelocity(v.multiply(-0.75).add(0, 0.12, 0));
+            REFLECT.add(new Object[]{proj, v.multiply(-0.75).add(0, 0.12, 0)});
             proj.setOwner(p);
             if (proj instanceof PersistentProjectileEntity pp) pp.setDamage(pp.getDamage() * 0.8);
-            proj.velocityModified = true;
             return true;
         }
         // 근접: 25% 만 받고 상대를 밀쳐낸다

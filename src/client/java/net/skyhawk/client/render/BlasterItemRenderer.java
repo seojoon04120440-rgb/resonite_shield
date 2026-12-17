@@ -19,6 +19,8 @@ import net.skyhawk.client.geo.BlasterGeo;
 public class BlasterItemRenderer implements BuiltinItemRendererRegistry.DynamicItemRenderer {
     /** PlayerEntityRenderer 가 그리는 동안 그 플레이어 (믹스인이 넣고 뺀다) */
     public static AbstractClientPlayerEntity CURRENT;
+    /** 열 단계(0~10)별로 구워 둔 총 도형 */
+    private static final GeoRender.Baked[] GUN = new GeoRender.Baked[11];
 
     @Override
     public void render(ItemStack stack, ModelTransformationMode mode, MatrixStack m, VertexConsumerProvider vcp, int light, int overlay) {
@@ -54,10 +56,13 @@ public class BlasterItemRenderer implements BuiltinItemRendererRegistry.DynamicI
             m.translate(-gx, -gy, -gz);
         }
         m.scale(1 / 16f, 1 / 16f, 1 / 16f);
-        GeoRender.draw(m, vcp, light, overlay, s -> {
-            BlasterGeo.gun(s, ht);
-            BlasterGeo.flash(s, fl, fl * 7.3);
-        });
+        int lv = Math.min(10, Math.round(ht * 10));
+        if (GUN[lv] == null) {
+            double h = lv / 10.0;
+            GUN[lv] = GeoRender.bake(s -> BlasterGeo.gun(s, h));
+        }
+        GeoRender.draw(m, vcp, light, overlay, GUN[lv]);
+        if (fl > 0.05f) GeoRender.draw(m, vcp, light, overlay, s -> BlasterGeo.flash(s, fl, fl * 7.3));
         m.pop();
     }
 }
