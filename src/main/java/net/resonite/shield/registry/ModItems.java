@@ -65,6 +65,9 @@ public final class ModItems {
                     entries.add(net.kraken.registry.KrakenItems.REINFORCED_KRAKEN_RIG);
                     entries.add(net.kraken.registry.KrakenItems.KRAKEN_ARM);
                     entries.add(net.kraken.registry.KrakenItems.VERTEBRA_PLATE);
+                    entries.add(net.speedster.registry.SpeedsterItems.SPEEDSTER_SERUM);
+                    entries.add(net.speedster.registry.SpeedsterItems.SPEEDSTER_GOGGLES);
+                    entries.add(net.speedster.registry.SpeedsterItems.SERUM_STABILIZER);
                 })
                 .build());
     }

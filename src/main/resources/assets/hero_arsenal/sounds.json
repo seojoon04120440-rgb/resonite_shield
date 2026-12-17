@@ -550,5 +550,77 @@
     "sounds": [
       "hero_arsenal:kraken_spark1"
     ]
+  },
+  "speedster.inject": {
+    "subtitle": "subtitles.speedster.inject",
+    "sounds": [
+      "hero_arsenal:speedster_inject1"
+    ]
+  },
+  "speedster.heartbeat": {
+    "subtitle": "subtitles.speedster.heartbeat",
+    "sounds": [
+      "hero_arsenal:speedster_heartbeat1"
+    ]
+  },
+  "speedster.awaken": {
+    "subtitle": "subtitles.speedster.awaken",
+    "sounds": [
+      "hero_arsenal:speedster_awaken1"
+    ]
+  },
+  "speedster.blitz_on": {
+    "subtitle": "subtitles.speedster.blitz_on",
+    "sounds": [
+      "hero_arsenal:speedster_blitz_on1"
+    ]
+  },
+  "speedster.blitz_off": {
+    "subtitle": "subtitles.speedster.blitz_off",
+    "sounds": [
+      "hero_arsenal:speedster_blitz_off1"
+    ]
+  },
+  "speedster.wind": {
+    "subtitle": "subtitles.speedster.wind",
+    "sounds": [
+      "hero_arsenal:speedster_wind1"
+    ]
+  },
+  "speedster.hit_mark": {
+    "subtitle": "subtitles.speedster.hit_mark",
+    "sounds": [
+      "hero_arsenal:speedster_hit_mark1"
+    ]
+  },
+  "speedster.impact_burst": {
+    "subtitle": "subtitles.speedster.impact_burst",
+    "sounds": [
+      "hero_arsenal:speedster_impact_burst1"
+    ]
+  },
+  "speedster.deflect": {
+    "subtitle": "subtitles.speedster.deflect",
+    "sounds": [
+      "hero_arsenal:speedster_deflect1"
+    ]
+  },
+  "speedster.catch": {
+    "subtitle": "subtitles.speedster.catch",
+    "sounds": [
+      "hero_arsenal:speedster_catch1"
+    ]
+  },
+  "speedster.whoosh": {
+    "subtitle": "subtitles.speedster.whoosh",
+    "sounds": [
+      "hero_arsenal:speedster_whoosh1"
+    ]
+  },
+  "speedster.goggles": {
+    "subtitle": "subtitles.speedster.goggles",
+    "sounds": [
+      "hero_arsenal:speedster_goggles1"
+    ]
   }
 }

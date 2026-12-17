@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.speedster.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "ClientWorldTickMixin",
+    "ParticleManagerMixin",
+    "MinecraftClientOutlineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.speedster.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "PlayerEntityDataMixin",
+    "ServerWorldTickMixin",
+    "LivingEntityFluidMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
