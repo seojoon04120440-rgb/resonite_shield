@@ -15,10 +15,10 @@ public class GogglesItemRenderer implements BuiltinItemRendererRegistry.DynamicI
         m.push();
         m.translate(0.5, 0.5, 0.5);
         m.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180f));
-        float s = mode == ModelTransformationMode.GUI ? 1.55f : 1.2f;
+        float s = mode == ModelTransformationMode.GUI ? 1.7f : 1.3f;
         m.scale(s, -s, s);
-        m.translate(0, 4.35 / 16.0, 0.6 / 16.0);
-        GogglesMesh.render(m, vcp, light);
+        m.translate(0, 4.35 / 16.0, 3.6 / 16.0);
+        GogglesMesh.render(m, vcp, light, false);
         m.pop();
     }
 }

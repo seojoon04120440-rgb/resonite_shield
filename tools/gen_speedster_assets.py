@@ -17,34 +17,40 @@ from gen_maul_assets import (ASSETS, SR, A, N, NL, crackle, fit, noise, noise_bu
 
 def goggles_texture():
     W, H = 64, 32
-    img = np.zeros((H, W, 3))
+    img = np.zeros((H, W, 4))
     yy, xx = np.mgrid[0:H, 0:W]
     n = noise(H, W, 3)
-    # 크롬 [0,16): 위는 밝고 아래로 갈수록 어두운 반사 + 가는 하이라이트
+    # 프레임 [0,16): 무광 검정~짙은 회색 (위 모서리에 옅은 반사)
     t = yy / (H - 1)
-    chrome = 235 - 120 * t + 18 * n
-    img[:, 0:16, 0] = chrome[:, 0:16] * 0.96
-    img[:, 0:16, 1] = chrome[:, 0:16] * 0.98
-    img[:, 0:16, 2] = chrome[:, 0:16]
-    img[(yy % 8 == 2) & (xx < 16)] = [250, 252, 255]
-    # 렌즈 [16,32): 청흑색, 가운데 대각 하이라이트
-    lens = np.zeros((H, 16, 3))
+    fr = 30 + 26 * (1 - t) + 10 * n
+    img[:, 0:16, 0] = fr[:, 0:16]
+    img[:, 0:16, 1] = fr[:, 0:16] * 1.02
+    img[:, 0:16, 2] = fr[:, 0:16] * 1.08
+    img[(yy <= 2) & (xx < 16), 0:3] = 92
+    img[:, 0:16, 3] = 255
+    # 렌즈 [16,32): 연한 스모크(반투명) + 사선 하이라이트 + 위쪽 따뜻한 반사
     for y in range(H):
-        for x in range(16):
-            d = abs((x - 8) + (y - 16) * 0.5)
-            base = np.array([22, 30, 46]) + np.array([10, 18, 36]) * (y / H)
-            if d < 1.2:
-                base = base + 120
-            elif d < 2.4:
-                base = base + 40
-            lens[y, x] = base
-    img[:, 16:32] = lens
-    # 가죽 끈 [32,48): 검은 가죽 + 바느질
-    img[:, 32:48] = (np.stack([30 + 14 * n[:, 32:48], 28 + 12 * n[:, 32:48], 30 + 12 * n[:, 32:48]], -1))
-    img[(yy % 6 == 1) & (xx >= 32) & (xx < 48) & (xx % 3 == 0)] = [90, 90, 95]
-    # 패드 [48,64)
-    img[:, 48:64] = [52, 54, 60]
-    return np.dstack([np.clip(img, 0, 255), np.full((H, W), 255)]).astype(np.uint8)
+        for x in range(16, 32):
+            lx = x - 24
+            d = abs(lx + (y - 16) * 0.55)
+            col = np.array([70.0, 66.0, 62.0])
+            a = 120
+            if y < 10:
+                col = col + np.array([40, 22, 0]) * (1 - y / 10)
+            if d < 1.0:
+                col = col + 150; a = 190
+            elif d < 2.2:
+                col = col + 55; a = 150
+            img[y, x, 0:3] = np.minimum(255, col)
+            img[y, x, 3] = a
+    # 끈 [32,48): 검은 고무 끈 + 가로 결
+    img[:, 32:48, 0:3] = (18 + 10 * n[:, 32:48])[..., None]
+    img[(yy % 4 == 0) & (xx >= 32) & (xx < 48), 0:3] = 34
+    img[:, 32:48, 3] = 255
+    # 프레임 옆면 [48,64): 약간 밝은 회색 테 (윤곽이 보이게)
+    img[:, 48:64, 0:3] = (58 + 14 * n[:, 48:64])[..., None]
+    img[:, 48:64, 3] = 255
+    return np.clip(img, 0, 255).astype(np.uint8)
 
 
 def icons():
