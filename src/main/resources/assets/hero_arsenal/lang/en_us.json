@@ -332,5 +332,15 @@
   "subtitles.skyhawk.drone_recall": "Drone returns",
   "subtitles.skyhawk.drone_pulse": "Drone pulse",
   "subtitles.skyhawk.drone_hum": "Drone hums",
-  "subtitles.skyhawk.equip": "Flight rig equipped"
+  "subtitles.skyhawk.equip": "Flight rig equipped",
+  "itemGroup.hero_arsenal.section.shield": "Resonite Shield",
+  "itemGroup.hero_arsenal.section.bands": "Orbit Bands",
+  "itemGroup.hero_arsenal.section.maul": "Tempest Maul",
+  "itemGroup.hero_arsenal.section.gate": "Gate Ring",
+  "itemGroup.hero_arsenal.section.tremor": "Tremor Gauntlet",
+  "itemGroup.hero_arsenal.section.grapple": "Grapple Cuffs",
+  "itemGroup.hero_arsenal.section.kraken": "Kraken Rig",
+  "itemGroup.hero_arsenal.section.speedster": "Speedster",
+  "itemGroup.hero_arsenal.section.skyhawk": "Skyhawk Wing Rig",
+  "itemGroup.hero_arsenal.section.materials": "Materials"
 }

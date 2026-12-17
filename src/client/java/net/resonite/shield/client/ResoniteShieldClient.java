@@ -52,6 +52,7 @@ public class ResoniteShieldClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        net.resonite.shield.client.tab.HeroTabClient.register();
         // 키 직접 읽기용 틱 카운터 (가장 먼저 등록되어 모든 START 틱보다 앞선다)
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.START_CLIENT_TICK.register(c -> KeyEdge.tick++);
         // ── 렌더러 ──

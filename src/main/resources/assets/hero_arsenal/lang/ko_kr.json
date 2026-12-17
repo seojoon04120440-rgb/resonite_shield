@@ -332,5 +332,15 @@
   "subtitles.skyhawk.drone_recall": "드론 귀환",
   "subtitles.skyhawk.drone_pulse": "드론 펄스",
   "subtitles.skyhawk.drone_hum": "드론 날개 소리",
-  "subtitles.skyhawk.equip": "비행 장비 착용"
+  "subtitles.skyhawk.equip": "비행 장비 착용",
+  "itemGroup.hero_arsenal.section.shield": "레조나이트 방패",
+  "itemGroup.hero_arsenal.section.bands": "궤도 고리",
+  "itemGroup.hero_arsenal.section.maul": "폭풍추",
+  "itemGroup.hero_arsenal.section.gate": "관문 반지",
+  "itemGroup.hero_arsenal.section.tremor": "진동 건틀릿",
+  "itemGroup.hero_arsenal.section.grapple": "그래플 커프",
+  "itemGroup.hero_arsenal.section.kraken": "크라켄 리그",
+  "itemGroup.hero_arsenal.section.speedster": "스피드스터",
+  "itemGroup.hero_arsenal.section.skyhawk": "스카이호크 기계 날개",
+  "itemGroup.hero_arsenal.section.materials": "재료"
 }
