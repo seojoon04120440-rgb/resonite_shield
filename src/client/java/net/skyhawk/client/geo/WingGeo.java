@@ -38,9 +38,9 @@ public final class WingGeo {
 
     // 자세표: raise, sweep, twist, elbowN, elbowF, wristN, wristF, fan, ext(깃 길이)
     static final double[] STAND = {8, 8, 0, 8, 0, 6, 0, 1.0, 1.0};
-    public static final double[] WALK = {-20, 62, 10, 35, 0, 30, 0, 0.55, 0.8};
+    public static final double[] WALK = {0, 85, 0, 30, 0, 25, 0, 0.4, 0.75};
     static final double[] GLIDE = {-6, 10, -12, 6, 0, 10, 0, 1.0, 1.0};
-    static final double[] BOOST = {-34, 16, -6, 24, 0, 32, 0, 0.55, 0.95};
+    static final double[] BOOST = {-18, 12, -6, 12, 0, 18, 0, 0.8, 1.0};
     static final double[] DIVE = {-72, 30, 0, 56, 0, 70, 0, 0.22, 0.8};
     static final double[] HOVER = {22, -14, 30, 10, 0, -12, 0, 1.0, 1.0};
     public static final double[] GUARD = {18, -60, 20, 0, 78, 0, 34, 0.95, 1.0};
@@ -265,7 +265,7 @@ public final class WingGeo {
     }
 
     public static V3 nozzleDir() {
-        return V3.of(0, 1, 0.42).norm();
+        return V3.of(0, 1, 0.25).norm();
     }
 
     /** 분사 불꽃 (가산). thrust 0~1 */

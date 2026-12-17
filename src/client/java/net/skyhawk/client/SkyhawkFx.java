@@ -81,7 +81,7 @@ public final class SkyhawkFx {
         Vec3d up = right.crossProduct(fwd).normalize();
         Vec3d eye = p.getCameraPosVec(td);
         if (p == c.player && c.options.getPerspective().isFirstPerson()) {
-            return eye.add(right.multiply(side * 0.32)).add(up.multiply(-0.2)).add(fwd.multiply(0.62));
+            return eye.add(right.multiply(side * 0.27)).add(up.multiply(-0.17)).add(fwd.multiply(0.7));
         }
         return eye.add(right.multiply(side * 0.36)).add(up.multiply(-0.22)).add(fwd.multiply(0.9));
     }

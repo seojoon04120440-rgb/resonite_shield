@@ -166,7 +166,7 @@ public final class FlightController {
         Input in = p.input;
         double fwd = in.movementForward, side = in.movementSideways;
         boolean jump = in.jumping, sneak = in.sneaking;
-        boolean sprint = mc.options.sprintKey.isPressed() || p.isSprinting();
+        boolean sprint = mc.options.sprintKey.isPressed();
         Vec3d look = p.getRotationVector();
         double tgtThrust = 0, tgtBank = 0;
         boolean diving = false;

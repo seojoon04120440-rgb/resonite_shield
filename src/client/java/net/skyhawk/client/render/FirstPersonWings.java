@@ -34,6 +34,8 @@ public final class FirstPersonWings {
         m.scale(0.9375f, 0.9375f, 0.9375f);
         m.translate(0, -1.501f, 0);
         m.scale(1 / 16f, 1 / 16f, 1 / 16f);
+        // 1인칭: 시야를 가리지 않게 조금 아래·앞으로 (방패를 든 것처럼 화면 아래쪽을 감쌈)
+        m.translate(0, 7, -3);
         int light = WorldRenderer.getLightmapCoordinates(c.world, p.getBlockPos().up());
         VertexConsumerProvider.Immediate imm = c.getBufferBuilders().getEntityVertexConsumers();
         GeoRender.draw(m, imm, light, s -> {
