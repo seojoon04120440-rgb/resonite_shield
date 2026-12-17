@@ -302,7 +302,7 @@
   "tooltip.skyhawk.ctrl.takeoff": "Jump with wings open: jet hop → keep holding to hover",
   "tooltip.skyhawk.ctrl.glide": "In air: glide (look to trade height/speed), W cruise thrust, S air brake",
   "tooltip.skyhawk.ctrl.boost": "Ctrl+W: jet boost",
-  "tooltip.skyhawk.ctrl.turn": "A/D: banking turn",
+  "tooltip.skyhawk.ctrl.turn": "A/D: sidestep (body and wings lean), steer with the mouse",
   "tooltip.skyhawk.ctrl.hover": "Hold Space: hover (W+look up climbs, add Shift to descend)",
   "tooltip.skyhawk.ctrl.dive": "Shift: dive / left-click in air: strike dive → hit the ground fast for a shockwave",
   "tooltip.skyhawk.ctrl.guard": "Hold right-click with an empty hand or Left Alt: wing guard (front damage reduced, projectiles deflected)",

@@ -302,7 +302,7 @@
   "tooltip.skyhawk.ctrl.takeoff": "날개 편 채 점프: 제트 도약 → 계속 누르면 호버링",
   "tooltip.skyhawk.ctrl.glide": "공중: 활공 (시선으로 고도·속도 조절), W 순항 분사, S 공기 제동",
   "tooltip.skyhawk.ctrl.boost": "Ctrl+W: 제트 가속",
-  "tooltip.skyhawk.ctrl.turn": "A/D: 급선회 (몸과 날개가 기울어짐)",
+  "tooltip.skyhawk.ctrl.turn": "A/D: 옆으로 이동 (몸과 날개가 기울어짐), 방향은 마우스로",
   "tooltip.skyhawk.ctrl.hover": "스페이스 누르기: 호버링 (W+위 보기 상승, Shift 같이 하강)",
   "tooltip.skyhawk.ctrl.dive": "Shift: 급강하 / 공중 좌클릭: 강습 → 빠르게 착지하면 충격파",
   "tooltip.skyhawk.ctrl.guard": "빈손 우클릭 또는 왼쪽 Alt 누르기: 날개 가드 (앞을 감싸 정면 피해 감소·투사체 반사)",

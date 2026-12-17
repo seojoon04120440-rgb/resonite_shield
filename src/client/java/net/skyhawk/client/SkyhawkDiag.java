@@ -25,6 +25,23 @@ public final class SkyhawkDiag {
     private static int idleTicks;
     private static long lastCreepLog, lastHitchLog, lastFrame, lastGc;
 
+    private static long lastAirTick = -10, lastAirLog;
+
+    /** 비행 계산이 시작되는 순간, 바닥에서 0.6 블록 안이면 그때 상태를 남긴다 (땅 위에서 비행 계산이 도는지 확인용) */
+    public static void airborne(ClientPlayerEntity p, Vec3d v) {
+        long t = p.getWorld().getTime();
+        boolean start = t - lastAirTick > 1;
+        lastAirTick = t;
+        if (!start) return;
+        long now = System.currentTimeMillis();
+        if (now - lastAirLog < 5000) return;
+        if (p.getWorld().isSpaceEmpty(p, p.getBoundingBox().offset(0, -0.6, 0))) return;
+        lastAirLog = now;
+        LOG.warn("[스카이호크 진단] 바닥 근처에서 비행 계산 시작: onGround={} vel=({}, {}, {}) y={} jump={} sneak={}",
+                p.isOnGround(), String.format("%.4f", v.x), String.format("%.4f", v.y), String.format("%.4f", v.z),
+                String.format("%.4f", p.getY()), p.input.jumping, p.input.sneaking);
+    }
+
     public static void idleGround(ClientPlayerEntity p, boolean idle) {
         if (!idle) {
             idleStart = null;
@@ -38,7 +55,7 @@ public final class SkyhawkDiag {
         if (++idleTicks < 60) return;
         double moved = p.getPos().subtract(idleStart).horizontalLength();
         long now = System.currentTimeMillis();
-        if (moved > 0.4 && now - lastCreepLog > 10000) {
+        if (moved > 0.15 && now - lastCreepLog > 10000) {
             lastCreepLog = now;
             Vec3d v = p.getVelocity();
             LOG.warn("[스카이호크 진단] 가만히 있는데 {}블록 이동: vel=({}, {}, {}) onGround={} sprint={} sneak={} mode={} block={} vehicle={}",

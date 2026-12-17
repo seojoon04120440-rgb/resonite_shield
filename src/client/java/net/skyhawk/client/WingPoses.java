@@ -89,8 +89,10 @@ public final class WingPoses {
                 thrust = FlightController.thrust;
                 s.burst = Math.max(s.burst, FlightController.burst);
             } else {
-                double dy = MathHelper.wrapDegrees(p.getYaw() - p.prevYaw);
-                bank = s.cur[8] + (MathHelper.clamp(dy / 4.0, -1, 1) - s.cur[8]) * 0.2;
+                // 다른 플레이어: 몸 기준 옆으로 움직이는 속도로 기울기 (A/D 옆 이동)
+                double yr = Math.toRadians(p.bodyYaw);
+                double lat = (p.getX() - p.prevX) * Math.cos(yr) + (p.getZ() - p.prevZ) * Math.sin(yr);
+                bank = s.cur[8] + (MathHelper.clamp(-lat / 0.35, -1, 1) - s.cur[8]) * 0.2;
                 thrust = switch (mode) {
                     case SkyhawkLogic.M_BOOST -> 1.0;
                     case SkyhawkLogic.M_HOVER -> guard ? 0.1 : 0.6;

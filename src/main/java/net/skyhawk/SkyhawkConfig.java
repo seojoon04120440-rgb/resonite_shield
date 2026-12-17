@@ -8,7 +8,7 @@ public final class SkyhawkConfig {
     public static final double GRAVITY_GLIDE = 0.055;
     public static final double CRUISE_ACCEL = 0.038, CRUISE_MAX = 1.1;
     public static final double BOOST_ACCEL = 0.09, BOOST_TARGET = 2.3, BOOST_PULL = 0.08;
-    public static final double TURN_RATE = 4.2;            // A/D 선회 (도/틱)
+    public static final double STRAFE_ACCEL = 0.035, STRAFE_MAX = 0.6; // A/D 옆 이동
     public static final double HOVER_SPEED = 0.34, HOVER_RESPONSE = 0.18;
     public static final double DIVE_GRAVITY = 0.11, DIVE_MAX = 3.4;
     public static final double MAX_SPEED = 3.4;

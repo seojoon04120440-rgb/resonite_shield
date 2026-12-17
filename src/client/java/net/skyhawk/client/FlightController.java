@@ -25,7 +25,7 @@ import net.tempestmaul.client.render.CameraShake;
  *  - 땅에서 날개 편 채 점프 → 제트 도약 (높이 뜸), 계속 누르고 있으면 그대로 호버링
  *  - 공중 기본 = 활공 (겉날개 물리 바탕, 더 큰 날개라 덜 가라앉음). 시선으로 고도·속도를 바꾼다
  *  - W = 순항 분사, Ctrl+W = 제트 가속(최고 2.3), S = 공기 제동
- *  - A/D = 급선회 (몸이 기울고 안쪽 날개를 접는다)
+ *  - A/D = 옆으로 미끄러지듯 이동 (시점은 그대로, 몸·날개가 그쪽으로 기울어짐). 방향 전환은 마우스로
  *  - 스페이스 누르고 있기 = 호버링 (날개를 세워 브레이크, 제자리 체공, WASD 로 천천히 이동, W+위를 보면 상승, Shift 같이 = 하강)
  *  - Shift = 급강하 (날개를 접고 내리꽂음). 공중에서 빈 곳 좌클릭 = 강습 (시선 방향으로 꽂힘)
  *  - 급강하 속도로 땅에 닿으면 다이브 슬램 충격파
@@ -42,7 +42,6 @@ public final class FlightController {
     private static boolean sentGuard;
     private static int hopWindow, hopGrace, diveLock;
     private static boolean prevJump, prevAttack;
-    private static double turnRate;
 
     private static void send(int op) {
         PacketByteBuf b = PacketByteBufs.create();
@@ -162,7 +161,10 @@ public final class FlightController {
             CameraShake.add(0.07f);
         }
         Input in = p.input;
-        if (p.isOnGround()) {
+        // 땅 판정: onGround 플래그만 믿지 않고 발밑 0.12 블록 안에 바닥이 있는지 직접 본다 (솟구치는 중이 아니면).
+        // 땅 위인데 비행 계산이 돌아 A/D 에 몸이 돌고 앞으로 슬금슬금 가던 것 방지.
+        boolean grounded = v.y <= 0.05 && (p.isOnGround() || !p.getWorld().isSpaceEmpty(p, p.getBoundingBox().offset(0, -0.12, 0)));
+        if (grounded) {
             // 날개를 편 채 땅에 가만히 있으면 남은 속도가 조금도 미끄러지지 않게 (앞으로 슬금슬금 움직이던 것)
             boolean idle = Math.abs(in.movementForward) < 1.0E-3 && Math.abs(in.movementSideways) < 1.0E-3 && !in.jumping;
             if (idle) {
@@ -174,6 +176,7 @@ public final class FlightController {
             return false;
         }
         SkyhawkDiag.idleGround(p, false);
+        SkyhawkDiag.airborne(p, v);
         double fwd = in.movementForward, side = in.movementSideways;
         boolean jump = in.jumping, sneak = in.sneaking;
         boolean sprint = mc.options.sprintKey.isPressed();
@@ -225,20 +228,14 @@ public final class FlightController {
                     v = v.multiply(0.95, 1, 0.95);
                 }
             }
-            // 선회: 회전 속도를 서서히 올리고 내려서 화면이 뚝뚝 끊기지 않게
-            double want = Math.abs(side) > 0.05 ? -Math.signum(side) * SkyhawkConfig.TURN_RATE : 0;
-            turnRate += (want - turnRate) * 0.3;
-            if (Math.abs(turnRate) > 0.02) {
-                double rate = turnRate;
-                p.setYaw(p.getYaw() + (float) rate);
-                // 속도 방향도 같이 돌려서 미끄러지지 않게
-                double r = Math.toRadians(rate);
-                double c = Math.cos(r), s = Math.sin(r);
-                v = new Vec3d(v.x * c - v.z * s, v.y, v.x * s + v.z * c);
-                tgtBank = turnRate / SkyhawkConfig.TURN_RATE;
+            // A/D: 시점은 그대로 두고 옆으로 미끄러지듯 이동 (몸과 날개는 그쪽으로 기울어짐). 방향은 마우스로.
+            if (Math.abs(side) > 0.05) {
+                Vec3d left = horiz(p, 0, Math.signum(side));
+                double lat = v.dotProduct(left);
+                if (lat < SkyhawkConfig.STRAFE_MAX) v = v.add(left.multiply(SkyhawkConfig.STRAFE_ACCEL));
+                tgtBank = -Math.signum(side);
             }
         }
-        if (mode != SkyhawkLogic.M_GLIDE && mode != SkyhawkLogic.M_BOOST) turnRate *= 0.6;
         if (v.length() > SkyhawkConfig.MAX_SPEED) v = v.normalize().multiply(SkyhawkConfig.MAX_SPEED);
         Vec3d before = v;
         p.setVelocity(v);
@@ -271,7 +268,6 @@ public final class FlightController {
 
     private static void settle() {
         mode = SkyhawkLogic.M_GROUND;
-        turnRate = 0;
         bank *= 0.8;
         thrust += (burst - thrust) * 0.3;
         speed *= 0.8;
