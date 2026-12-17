@@ -28,7 +28,7 @@ import net.tempestmaul.client.render.CameraShake;
  *  - 스페이스 누르고 있기 = 호버링 (날개를 세워 브레이크, 제자리 체공, WASD 로 천천히 이동, W+위를 보면 상승, Shift 같이 = 하강)
  *  - Shift = 급강하 (날개를 접고 내리꽂음). 공중에서 빈 곳 좌클릭 = 강습 (시선 방향으로 꽂힘)
  *  - 급강하 속도로 땅에 닿으면 다이브 슬램 충격파
- *  - Alt 누르고 있기 = 날개 가드 (앞으로 감싸 방패, 공중에선 낙하산처럼 천천히 내려감)
+ *  - Alt 또는 빈손 우클릭 누르고 있기 = 날개 가드 (앞으로 감싸 방패, 공중에선 낙하산처럼 천천히 내려감)
  */
 public final class FlightController {
     private FlightController() {}
@@ -41,6 +41,7 @@ public final class FlightController {
     private static boolean sentGuard;
     private static int hopWindow, hopGrace, diveLock;
     private static boolean prevJump, prevAttack;
+    private static double turnRate;
 
     private static void send(int op) {
         PacketByteBuf b = PacketByteBufs.create();
@@ -66,7 +67,9 @@ public final class FlightController {
         if (worn && !open && jumpEdge && !p.isOnGround() && p.getVelocity().y < -0.25 && !p.getAbilities().flying
                 && !p.hasVehicle() && !p.isTouchingWater() && !p.isClimbing()) send(SkyhawkNet.OP_TOGGLE);
         if (open && jumpEdge && p.isOnGround()) hopWindow = 4;
-        guard = open && free && KeyEdge.held(SkyhawkClient.guardKey) && !p.isSpectator();
+        // 가드: 왼쪽 Alt 누르기, 또는 빈손으로 우클릭 누르기
+        boolean rmb = free && mc.options.useKey.isPressed() && p.getMainHandStack().isEmpty();
+        guard = open && free && (KeyEdge.held(SkyhawkClient.guardKey) || rmb) && !p.isSpectator();
         boolean atk = free && mc.options.attackKey.isPressed();
         boolean atkEdge = atk && !prevAttack;
         prevAttack = atk;
@@ -195,7 +198,7 @@ public final class FlightController {
                 v = v.add(want.subtract(v).multiply(SkyhawkConfig.HOVER_RESPONSE));
             }
             tgtThrust = 0.5 + 0.3 * Math.min(1, v.length() / SkyhawkConfig.HOVER_SPEED);
-            tgtBank = -side * 0.35;
+            tgtBank = -Math.signum(side) * 0.8;
         } else {
             // 활공
             v = glide(v, look, p.getPitch());
@@ -212,16 +215,20 @@ public final class FlightController {
                     v = v.multiply(0.95, 1, 0.95);
                 }
             }
-            if (Math.abs(side) > 0.05) {
-                double rate = -Math.signum(side) * SkyhawkConfig.TURN_RATE * Math.min(1, Math.abs(side) * 1.5);
+            // 선회: 회전 속도를 서서히 올리고 내려서 화면이 뚝뚝 끊기지 않게
+            double want = Math.abs(side) > 0.05 ? -Math.signum(side) * SkyhawkConfig.TURN_RATE : 0;
+            turnRate += (want - turnRate) * 0.3;
+            if (Math.abs(turnRate) > 0.02) {
+                double rate = turnRate;
                 p.setYaw(p.getYaw() + (float) rate);
                 // 속도 방향도 같이 돌려서 미끄러지지 않게
                 double r = Math.toRadians(rate);
                 double c = Math.cos(r), s = Math.sin(r);
                 v = new Vec3d(v.x * c - v.z * s, v.y, v.x * s + v.z * c);
-                tgtBank = -Math.signum(side);
+                tgtBank = turnRate / SkyhawkConfig.TURN_RATE;
             }
         }
+        if (mode != SkyhawkLogic.M_GLIDE && mode != SkyhawkLogic.M_BOOST) turnRate *= 0.6;
         if (v.length() > SkyhawkConfig.MAX_SPEED) v = v.normalize().multiply(SkyhawkConfig.MAX_SPEED);
         Vec3d before = v;
         p.setVelocity(v);
@@ -245,8 +252,16 @@ public final class FlightController {
         return true;
     }
 
+    /** 땅에서 날개 가드 중이면 거의 제자리 (방패처럼 버팀) */
+    public static Vec3d groundInput(PlayerEntity pe, Vec3d in) {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (pe == mc.player && guard && pe.isOnGround()) return in.multiply(0.25);
+        return in;
+    }
+
     private static void settle() {
         mode = SkyhawkLogic.M_GROUND;
+        turnRate = 0;
         bank *= 0.8;
         thrust += (burst - thrust) * 0.3;
         speed *= 0.8;

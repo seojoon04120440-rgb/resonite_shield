@@ -22,8 +22,8 @@ public final class WingPoses {
     private static final Map<Integer, St> ST = new HashMap<>();
 
     static final class St {
-        // open, ground, walk, glide, hover, dive, guard, boost, bank, flap, speed, thrust
-        final double[] cur = new double[12], prev = new double[12];
+        // open, ground, walk, glide, hover, dive, guard, boost, bank, flap, speed, thrust, tilt(몸 숙임 도), roll(몸 기울임 도)
+        final double[] cur = new double[14], prev = new double[14];
         double burst;
         long seen;
     }
@@ -52,7 +52,7 @@ public final class WingPoses {
                 return n;
             });
             s.seen = now;
-            System.arraycopy(s.cur, 0, s.prev, 0, 12);
+            System.arraycopy(s.cur, 0, s.prev, 0, 14);
             boolean local = p == c.player;
             int mode;
             boolean guard;
@@ -102,6 +102,40 @@ public final class WingPoses {
             s.cur[9] += 0.22 * s.cur[4] + 0.02;
             s.cur[10] = s.cur[10] + (MathHelper.clamp(vs / 2.2, 0, 1) - s.cur[10]) * 0.2;
             s.cur[11] = Math.max(thrust, s.burst);
+            // 몸 자세: 활공·가속·급강하는 진행 방향에 맞춰 엎드리고(진행 각 따라), 호버는 살짝 숙임, 가드·땅은 꼿꼿
+            double vx, vy, vz;
+            if (local) {
+                vx = p.getVelocity().x;
+                vy = p.getVelocity().y;
+                vz = p.getVelocity().z;
+            } else {
+                vx = p.getX() - p.prevX;
+                vy = p.getY() - p.prevY;
+                vz = p.getZ() - p.prevZ;
+            }
+            double hv = Math.sqrt(vx * vx + vz * vz);
+            double velPitch = hv + Math.abs(vy) < 0.12 ? 20 : Math.toDegrees(Math.atan2(-vy, hv));
+            boolean air = !p.isOnGround() && dep && !p.hasVehicle() && !p.isTouchingWater();
+            double tiltT = 0, rollT = 0;
+            if (air && !guard) {
+                switch (mode) {
+                    case SkyhawkLogic.M_GLIDE, SkyhawkLogic.M_BOOST -> {
+                        tiltT = MathHelper.clamp(90 + velPitch, 35, 165);
+                        rollT = bank * 34;
+                    }
+                    case SkyhawkLogic.M_DIVE -> {
+                        tiltT = MathHelper.clamp(90 + velPitch, 60, 175);
+                        rollT = bank * 14;
+                    }
+                    case SkyhawkLogic.M_HOVER -> {
+                        tiltT = 8 + MathHelper.clamp(hv * 40, 0, 18);
+                        rollT = bank * 14;
+                    }
+                    default -> { }
+                }
+            }
+            s.cur[12] += (tiltT - s.cur[12]) * 0.16;
+            s.cur[13] += (rollT - s.cur[13]) * 0.2;
             s.burst = Math.max(0, s.burst - 0.07);
         }
         ST.entrySet().removeIf(e -> now - e.getValue().seen > 40);
@@ -116,8 +150,8 @@ public final class WingPoses {
         St s = ST.get(p.getId());
         if (s == null) return null;
         WingGeo.Pose q = new WingGeo.Pose();
-        double[] v = new double[12];
-        for (int i = 0; i < 12; i++) v[i] = s.prev[i] + (s.cur[i] - s.prev[i]) * td;
+        double[] v = new double[14];
+        for (int i = 0; i < 14; i++) v[i] = s.prev[i] + (s.cur[i] - s.prev[i]) * td;
         q.open = Math.max(0, Math.min(1, v[0]));
         q.ground = v[1];
         q.walk = v[2];
@@ -130,6 +164,8 @@ public final class WingPoses {
         q.flap = v[9];
         q.speed = v[10];
         q.thrust = v[11];
+        q.tilt = v[12];
+        q.roll = v[13];
         q.time = p.age + td;
         return q;
     }

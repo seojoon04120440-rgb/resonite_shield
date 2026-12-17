@@ -46,6 +46,13 @@ public class BlasterItemRenderer implements BuiltinItemRendererRegistry.DynamicI
             m.multiply(RotationAxis.POSITIVE_X.rotationDegrees((mode.isFirstPerson() ? 9 : 6) * r));
             m.translate(-0.5, -0.36, -0.6);
         }
+        // 3인칭: 평소엔 총구가 앞을 보게 쥐고(모델 표시값 75도), 겨눌 때는 손목을 꺾어 팔과 나란히
+        if (who != null && !mode.isFirstPerson() && net.skyhawk.client.anim.SkyhawkAnimations.aiming(who)) {
+            float gx = (float) (BlasterGeo.GRIP.x / 16), gy = (float) (BlasterGeo.GRIP.y / 16), gz = (float) (BlasterGeo.GRIP.z / 16);
+            m.translate(gx, gy, gz);
+            m.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-75f));
+            m.translate(-gx, -gy, -gz);
+        }
         m.scale(1 / 16f, 1 / 16f, 1 / 16f);
         GeoRender.draw(m, vcp, light, overlay, s -> {
             BlasterGeo.gun(s, ht);

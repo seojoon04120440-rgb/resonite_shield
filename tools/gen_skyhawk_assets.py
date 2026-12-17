@@ -48,15 +48,15 @@ def wings_texture():
     for v in range(64):
         for u in range(16, 32):
             t = (u - 16) / 15
-            base = 160 + 26 * (1 - abs(t - 0.45) * 2) + 7 * np.sin(v * 2.1 + u * 0.3)
-            img[v, u, 0:3] = (base - 4, base, base + 7)
+            base = 196 + 28 * (1 - abs(t - 0.45) * 2) + 6 * np.sin(v * 2.1 + u * 0.3)
+            img[v, u, 0:3] = (base - 6, base - 1, base + 6)
     img[:, 16, 0:3] = 92
     img[:, 17, 0:3] = 128
     img[:, 31, 0:3] = 96
     for v in (15, 31, 47):
-        img[v, 18:31, 0:3] = 112
-        img[v + 1, 18:31, 0:3] = 200
-    img[0:6, 16:32, 0:3] -= 30
+        img[v, 18:31, 0:3] = (120, 126, 138)
+        img[v + 1, 18:31, 0:3] = 235
+    img[0:6, 16:32, 0:3] -= 45
     img[:, 23, 0:3] -= 12
     # 뼈대 (중간 회색 + 갈비 홈 + 볼트)
     fill(32, 0, 40, 32, (118, 121, 129), 7)
@@ -280,10 +280,14 @@ AIR = {
 
 GROUND_LOOPS = {
     # 땅에서 가드: 팔만 (다리는 바닐라 걸음 그대로)
+    # 땅에서 가드: 몸을 숙여 버티고 두 팔로 날개를 앞으로 끌어당김 (가드 중엔 거의 못 움직이므로 다리도 버팀 자세)
     "guard_ground": [
-        (0, "EASEINOUTSINE", {"rightArm": A(-1.25, -0.55, 0.0), "leftArm": A(-1.25, 0.55, 0.0), "torso": {"pitch": 0.08, "yaw": 0.0}}),
-        (16, "EASEINOUTSINE", {"rightArm": A(-1.3, -0.58, 0.0), "leftArm": A(-1.2, 0.55, 0.0), "torso": {"pitch": 0.1}}),
-        (32, "EASEINOUTSINE", {"rightArm": A(-1.25, -0.55, 0.0), "leftArm": A(-1.25, 0.55, 0.0), "torso": {"pitch": 0.08, "yaw": 0.0}}),
+        (0, "EASEINOUTSINE", {"rightArm": A(-1.3, -0.6, 0.0), "leftArm": A(-1.3, 0.6, 0.0), "torso": {"pitch": 0.14, "yaw": 0.0},
+                              "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.12}}),
+        (16, "EASEINOUTSINE", {"rightArm": A(-1.36, -0.62, 0.0), "leftArm": A(-1.26, 0.58, 0.0), "torso": {"pitch": 0.14},
+                               "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.12}}),
+        (32, "EASEINOUTSINE", {"rightArm": A(-1.3, -0.6, 0.0), "leftArm": A(-1.3, 0.6, 0.0), "torso": {"pitch": 0.14, "yaw": 0.0},
+                               "rightLeg": {"pitch": -0.12}, "leftLeg": {"pitch": 0.12}}),
     ],
 }
 
@@ -347,8 +351,6 @@ def make_animations():
         write_anim(out, "skyhawk_" + key + "_legs", end, True, legs)
         n += 2
     for key, spec in GROUND_LOOPS.items():
-        for _, _, p in spec:
-            assert not any("Leg" in k for k in p)
         write_anim(out, "skyhawk_" + key, spec[-1][0], True, spec)
         n += 1
     for key, (end, spec) in ACTIONS.items():
@@ -375,7 +377,7 @@ def models():
     d = os.path.join(ASSETS, "models", "item")
     items = {
         "skyhawk_wings": display((10, 0, 0), 1.0, (60, 0, 0), (0, 2, 2), 0.5, (0, 20, 0), (0, 2, 0), 0.5),
-        "twin_blasters": display((15, -90, 0), 1.25, (0, 0, 0), (0, 1.5, -1.5), 0.85, (0, 0, 0), (-1, 3.2, 1.5), 0.8,
+        "twin_blasters": display((15, -90, 0), 1.25, (75, 0, 0), (0, 1.0, -0.5), 0.85, (0, 0, 0), (-1, 3.2, 1.5), 0.8,
                                  fixed_rot=(0, -90, 0)),
         "wingman_drone": display((25, 30, 0), 1.0, (60, 0, 0), (0, 3, 1), 0.6, (0, 15, 0), (0, 4, 0), 0.7),
     }
@@ -451,7 +453,7 @@ LANG = {
         "tooltip.skyhawk.ctrl.turn": "A/D: 급선회 (몸과 날개가 기울어짐)",
         "tooltip.skyhawk.ctrl.hover": "스페이스 누르기: 호버링 (W+위 보기 상승, Shift 같이 하강)",
         "tooltip.skyhawk.ctrl.dive": "Shift: 급강하 / 공중 좌클릭: 강습 → 빠르게 착지하면 충격파",
-        "tooltip.skyhawk.ctrl.guard": "왼쪽 Alt 누르기: 날개 가드 (정면 피해 감소·투사체 반사)",
+        "tooltip.skyhawk.ctrl.guard": "빈손 우클릭 또는 왼쪽 Alt 누르기: 날개 가드 (앞을 감싸 정면 피해 감소·투사체 반사)",
         "tooltip.skyhawk.ctrl.fall": "입고 있으면 낙하 피해 없음",
         "tooltip.skyhawk.ctrl.slot": "장신구 모드가 있으면 등 칸에 껴도 됨",
         "tooltip.skyhawk.blasters": "양손에 한 정씩 쥐는 경량 연사 화기",
@@ -486,7 +488,7 @@ LANG = {
         "tooltip.skyhawk.ctrl.turn": "A/D: banking turn",
         "tooltip.skyhawk.ctrl.hover": "Hold Space: hover (W+look up climbs, add Shift to descend)",
         "tooltip.skyhawk.ctrl.dive": "Shift: dive / left-click in air: strike dive → hit the ground fast for a shockwave",
-        "tooltip.skyhawk.ctrl.guard": "Hold Left Alt: wing guard (front damage reduced, projectiles deflected)",
+        "tooltip.skyhawk.ctrl.guard": "Hold right-click with an empty hand or Left Alt: wing guard (front damage reduced, projectiles deflected)",
         "tooltip.skyhawk.ctrl.fall": "No fall damage while worn",
         "tooltip.skyhawk.ctrl.slot": "Can be worn in a back accessory slot if an accessory mod is installed",
         "tooltip.skyhawk.blasters": "Lightweight rapid-fire pair, one in each hand",

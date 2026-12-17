@@ -33,17 +33,18 @@ public final class WingGeo {
         public double speed;             // 비행 속도 0~1
         public double thrust;            // 분사 세기 0~1
         public double time;              // 틱 (떨림·불꽃 깜빡임)
+        public double tilt, roll;        // 몸 자세 (도): 앞으로 숙임, 옆으로 기울임 (렌더러가 몸 전체에 적용)
     }
 
     // 자세표: raise, sweep, twist, elbowN, elbowF, wristN, wristF, fan, ext(깃 길이)
-    private static final double[] STAND = {8, 8, 0, 8, 0, 6, 0, 1.0, 1.0};
-    private static final double[] WALK = {-68, 28, 0, 24, 0, 18, 0, 0.12, 0.6};
-    private static final double[] GLIDE = {-6, 10, -12, 6, 0, 10, 0, 1.0, 1.0};
-    private static final double[] BOOST = {-34, 16, -6, 24, 0, 32, 0, 0.55, 0.95};
-    private static final double[] DIVE = {-72, 30, 0, 56, 0, 70, 0, 0.22, 0.8};
-    private static final double[] HOVER = {22, -14, 30, 10, 0, -12, 0, 1.0, 1.0};
-    private static final double[] GUARD = {14, -60, 20, 0, 78, 0, 34, 0.95, 1.0};
-    private static final double[] STOW = {-92, 10, 0, 18, 0, 10, 0, 0.0, 0.3};
+    static final double[] STAND = {8, 8, 0, 8, 0, 6, 0, 1.0, 1.0};
+    public static final double[] WALK = {-20, 62, 10, 35, 0, 30, 0, 0.55, 0.8};
+    static final double[] GLIDE = {-6, 10, -12, 6, 0, 10, 0, 1.0, 1.0};
+    static final double[] BOOST = {-34, 16, -6, 24, 0, 32, 0, 0.55, 0.95};
+    static final double[] DIVE = {-72, 30, 0, 56, 0, 70, 0, 0.22, 0.8};
+    static final double[] HOVER = {22, -14, 30, 10, 0, -12, 0, 1.0, 1.0};
+    public static final double[] GUARD = {18, -60, 20, 0, 78, 0, 34, 0.95, 1.0};
+    static final double[] STOW = {-92, 10, 0, 18, 0, 10, 0, 0.0, 0.3};
 
     // 날개 뼈대 길이 (px)
     private static final double LA = 6.5, LB = 8.5, LC = 6.5;
@@ -155,15 +156,19 @@ public final class WingGeo {
             V3 W = V3.rot(sg.s, F, -ang).norm();                 // 폭 방향 (날개 끝 쪽)
             V3 N = D.cross(W).norm();
             if (N.dot(sg.n) < 0) N = N.mul(-1);
+            // 비늘처럼 겹치게: 깃마다 긴 축을 중심으로 살짝 비틀어(바깥 가장자리가 등 쪽으로) 서로 같은 면에 놓이지 않게
+            double shingle = (ft.covert ? 7 : 11) * rad;
+            V3 Ws = V3.rot(W, N, shingle), Ns = V3.rot(N, W, -shingle);
             double L = ft.len * ext, w = ft.w * (0.55 + 0.45 * ext);
-            double lift = ft.covert ? 0.75 : 0.05 + 0.08 * order;
-            V3 org = at.add(N.mul(lift)).add(D.mul(ft.covert ? 0.4 : 0.9));
-            plate(sk, org, D.mul(L), W.mul(w), N, BLADE, 0.45, 1, -0.36, 0.68, FEATHER, FEATHER_EDGE, SOLID, WHITE);
+            double lift = ft.covert ? 1.0 + 0.12 * order : 0.1 + 0.3 * order;
+            V3 org = at.add(sg.n.mul(lift)).add(D.mul(ft.covert ? 0.4 : 0.9));
+            int col = (i % 2 == 0) ? WHITE : 0xFFE4E7EE;
+            plate(sk, org, D.mul(L), Ws.mul(w), Ns, BLADE, ft.covert ? 0.5 : 0.6, 1, -0.36, 0.68, FEATHER, FEATHER_EDGE, SOLID, col);
             if (!ft.covert) {
                 // 가운데 보강 골 (기계 깃 느낌)
-                V3 r0 = org.add(D.mul(L * 0.08)).add(W.mul(w * 0.12)).add(N.mul(0.3));
-                V3 r1 = org.add(D.mul(L * 0.7)).add(W.mul(w * 0.18)).add(N.mul(0.3));
-                bar(sk, r0, r1, W, 0.7, 0.35, SPAR, SPAR);
+                V3 r0 = org.add(D.mul(L * 0.06)).add(Ws.mul(w * 0.1)).add(Ns.mul(0.45));
+                V3 r1 = org.add(D.mul(L * 0.72)).add(Ws.mul(w * 0.16)).add(Ns.mul(0.45));
+                bar(sk, r0, r1, Ws, 0.65, 0.4, SPAR, SPAR);
             }
         }
 
@@ -177,6 +182,9 @@ public final class WingGeo {
             // 윗면 장갑판 (조금 넓게)
             box(sk, f.p.add(end).mul(0.5).add(f.f.mul(-cs[k][1] / 2 - 0.1)).add(f.n.mul(0.15)), f.s, f.f, f.n,
                     lens[k] / 2 - 0.4, 0.3, cs[k][0] / 2 + 0.25, PACK_EDGE, PACK_EDGE, SOLID, WHITE);
+            // 앞전 붉은 줄
+            box(sk, f.p.add(end).mul(0.5).add(f.f.mul(-cs[k][1] / 2 - 0.45)).add(f.n.mul(0.15)), f.s, f.f, f.n,
+                    lens[k] / 2 - 0.9, 0.12, cs[k][0] / 2 - 0.2, RED_PAINT, RED_PAINT, SOLID, WHITE);
         }
         // 관절 원통
         disc(sk, fa.p, fa.n, 1.55, 2.6, 10, JOINT, SOLID, WHITE);
@@ -222,7 +230,7 @@ public final class WingGeo {
             disc(s, nz.sub(nd.mul(0.2)), nd, 0.85, 0.3, 10, NOZZLE, SOLID, WHITE);
         }
         // 가운데 척추 (포드 사이 홈)
-        aabb(s, -0.6, -1.6, 2.3, 0.6, 10.4, 5.3, PACK_DARK, PACK_EDGE);
+        aabb(s, -0.4, -1.6, 2.3, 0.4, 10.4, 5.3, PACK_DARK, PACK_EDGE);
         box(s, V3.of(0, 6.6, 5.35), V3.X, V3.Y, V3.Z, 0.45, 0.35, 0.12, RED_LIGHT, RED_LIGHT, GLOW, WHITE);
         if (!straps) return;
         // ── 하네스 ──
@@ -235,8 +243,8 @@ public final class WingGeo {
             Geo.bar(s, V3.of(x * 0.92, 2.2, -2.2), V3.of(x * 0.8, 10.4, -2.2), V3.X, 1.6, 0.35, STRAP, STRAP);
             // 가슴 장갑판
             V3[] chest = {
-                    V3.of(side * 0.7, 0.8, -2.35), V3.of(side * 3.7, 0.4, -2.35), V3.of(side * 3.7, 0.4, -2.85), V3.of(side * 0.7, 0.8, -2.95),
-                    V3.of(side * 0.7, 4.3, -2.35), V3.of(side * 3.5, 3.9, -2.35), V3.of(side * 3.5, 3.9, -2.8), V3.of(side * 0.7, 4.3, -2.9)};
+                    V3.of(side * 0.7, 0.8, -2.45), V3.of(side * 3.7, 0.4, -2.45), V3.of(side * 3.7, 0.4, -2.85), V3.of(side * 0.7, 0.8, -2.95),
+                    V3.of(side * 0.7, 4.3, -2.45), V3.of(side * 3.5, 3.9, -2.45), V3.of(side * 3.5, 3.9, -2.8), V3.of(side * 0.7, 4.3, -2.9)};
             hexa(s, chest, PACK, PACK_EDGE, SOLID, WHITE);
             // 겨드랑이 끈 (팩 옆 → 가슴)
             Geo.bar(s, V3.of(side * 4.15, 6.2, 2.3), V3.of(side * 4.15, 6.2, -2.2), V3.Y, 1.4, 0.3, STRAP, STRAP);
@@ -247,8 +255,8 @@ public final class WingGeo {
         // 허리띠
         aabb(s, -4.3, 10.4, -2.35, 4.3, 12.0, -2.05, STRAP, STRAP);
         aabb(s, -4.3, 10.4, 2.05, 4.3, 12.0, 2.35, STRAP, STRAP);
-        aabb(s, -4.35, 10.4, -2.35, -4.05, 12.0, 2.35, STRAP, STRAP);
-        aabb(s, 4.05, 10.4, -2.35, 4.35, 12.0, 2.35, STRAP, STRAP);
+        aabb(s, -4.35, 10.4, -2.3, -4.05, 12.0, 2.3, STRAP, STRAP);
+        aabb(s, 4.05, 10.4, -2.3, 4.35, 12.0, 2.3, STRAP, STRAP);
         aabb(s, -1.0, 10.2, -2.65, 1.0, 12.2, -2.25, BUCKLE, BUCKLE);
     }
 

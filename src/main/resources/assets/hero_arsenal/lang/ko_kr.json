@@ -305,7 +305,7 @@
   "tooltip.skyhawk.ctrl.turn": "A/D: 급선회 (몸과 날개가 기울어짐)",
   "tooltip.skyhawk.ctrl.hover": "스페이스 누르기: 호버링 (W+위 보기 상승, Shift 같이 하강)",
   "tooltip.skyhawk.ctrl.dive": "Shift: 급강하 / 공중 좌클릭: 강습 → 빠르게 착지하면 충격파",
-  "tooltip.skyhawk.ctrl.guard": "왼쪽 Alt 누르기: 날개 가드 (정면 피해 감소·투사체 반사)",
+  "tooltip.skyhawk.ctrl.guard": "빈손 우클릭 또는 왼쪽 Alt 누르기: 날개 가드 (앞을 감싸 정면 피해 감소·투사체 반사)",
   "tooltip.skyhawk.ctrl.fall": "입고 있으면 낙하 피해 없음",
   "tooltip.skyhawk.ctrl.slot": "장신구 모드가 있으면 등 칸에 껴도 됨",
   "tooltip.skyhawk.blasters": "양손에 한 정씩 쥐는 경량 연사 화기",

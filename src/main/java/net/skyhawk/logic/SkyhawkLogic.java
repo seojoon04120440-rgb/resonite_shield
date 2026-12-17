@@ -34,7 +34,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * 서버: 날개 펴기/접기, 비행 상태(클라이언트가 보고) 보관·중계, 엘리트라식 활공 자세 유지, 낙하 피해 면제,
+ * 서버: 날개 펴기/접기, 비행 상태(클라이언트가 보고) 보관·중계, 낙하 피해 면제,
  * 날개 가드(정면 피해 감소·투사체 반사), 다이브 슬램 충격파.
  */
 public final class SkyhawkLogic {
@@ -114,15 +114,6 @@ public final class SkyhawkLogic {
         ((ServerWorld) p.getWorld()).spawnParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.1, p.getZ(), 10, 0.4, 0.05, 0.4, 0.06);
     }
 
-    /** 엘리트라식 활공 자세(엎드림·충돌 상자 0.6)를 유지할지: 날개 펴고 공중에서 활공·가속·급강하 중 */
-    public static boolean wantsGlide(PlayerEntity p) {
-        if (p.getWorld().isClient) return false;
-        St st = STATES.get(p.getUuid());
-        if (st == null) return false;
-        return (st.mode == M_GLIDE || st.mode == M_BOOST || st.mode == M_DIVE) && !st.guard
-                && !p.isOnGround() && !p.hasVehicle() && !p.isTouchingWater() && WingRigItem.deployed(p);
-    }
-
     /** 날개를 입고 있으면 낙하 피해 없음 (날개가 알아서 펼쳐져 받친다) */
     public static boolean ignoresFall(LivingEntity e) {
         return e instanceof PlayerEntity && WingRigItem.wearing(e);
@@ -142,11 +133,6 @@ public final class SkyhawkLogic {
                 st.mode = M_GROUND;
                 st.guard = false;
                 SkyhawkNet.broadcastState(p, st.mode, st.guard);
-            }
-            if (wantsGlide(p)) {
-                if (!p.isFallFlying()) p.startFallFlying();
-            } else if (p.isFallFlying() && !p.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)) {
-                p.stopFallFlying();
             }
             if (dep && !p.isOnGround()) p.fallDistance = 0;
         }

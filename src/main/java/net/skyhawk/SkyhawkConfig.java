@@ -26,8 +26,8 @@ public final class SkyhawkConfig {
 
     // ── 쌍연사 블래스터 ──
     public static final int SHOT_INTERVAL = 2;             // 2틱마다 좌우 번갈아 = 초당 10발
-    public static final float SHOT_DAMAGE = 1.5f;
-    public static final double SHOT_RANGE = 42, SHOT_SPREAD = 0.012;
+    public static final float SHOT_DAMAGE = 3.0f, HEADSHOT = 1.5f;
+    public static final double SHOT_RANGE = 48, SHOT_SPREAD = 0.01;
     public static final int HEAT_MAX = 60, HEAT_LOCK = 30, HEAT_COOL = 2;
 
     // ── 윙맨 드론 ──

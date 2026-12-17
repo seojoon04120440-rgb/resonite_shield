@@ -32,7 +32,7 @@ import net.tempestmaul.client.render.CameraShake;
 import org.lwjgl.glfw.GLFW;
 
 public class SkyhawkClient implements ClientModInitializer {
-    /** C = 날개 펴기/접기, 왼쪽 Alt(누르고 있기) = 날개 가드, M = 드론 띄우기/불러들이기 */
+    /** C = 날개 펴기/접기, 왼쪽 Alt(누르고 있기, 또는 빈손 우클릭) = 날개 가드, M = 드론 띄우기/불러들이기 */
     public static KeyBinding deployKey, guardKey, droneKey;
 
     @Override
@@ -52,9 +52,12 @@ public class SkyhawkClient implements ClientModInitializer {
                 helper.register(new OffhandBlasterFeature(pr));
             }
         });
+        WorldRenderEvents.AFTER_ENTITIES.register(net.skyhawk.client.render.FirstPersonWings::render);
         WorldRenderEvents.AFTER_TRANSLUCENT.register(SkyhawkFx::render);
         HudRenderCallback.EVENT.register(BlasterHud::render);
         SkyhawkAnimations.init();
+        AccessoryRenderCompat.disableDefaultRender(SkyhawkItems.SKYHAWK_WINGS, net.kraken.registry.KrakenItems.KRAKEN_RIG,
+                net.kraken.registry.KrakenItems.REINFORCED_KRAKEN_RIG);
 
         ClientPlayNetworking.registerGlobalReceiver(SkyhawkNet.S2C_STATE, (client, handler, buf, sender) -> {
             int id = buf.readVarInt(), mode = buf.readVarInt();

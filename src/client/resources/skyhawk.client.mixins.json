@@ -8,7 +8,8 @@
     "BipedAimMixin",
     "HeldItemRendererSkyhawkInvoker",
     "HeldItemOffhandBlasterMixin",
-    "PlayerRendererCurrentMixin"
+    "PlayerRendererCurrentMixin",
+    "PlayerAttitudeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

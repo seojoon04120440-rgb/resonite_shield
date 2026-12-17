@@ -305,7 +305,7 @@
   "tooltip.skyhawk.ctrl.turn": "A/D: banking turn",
   "tooltip.skyhawk.ctrl.hover": "Hold Space: hover (W+look up climbs, add Shift to descend)",
   "tooltip.skyhawk.ctrl.dive": "Shift: dive / left-click in air: strike dive → hit the ground fast for a shockwave",
-  "tooltip.skyhawk.ctrl.guard": "Hold Left Alt: wing guard (front damage reduced, projectiles deflected)",
+  "tooltip.skyhawk.ctrl.guard": "Hold right-click with an empty hand or Left Alt: wing guard (front damage reduced, projectiles deflected)",
   "tooltip.skyhawk.ctrl.fall": "No fall damage while worn",
   "tooltip.skyhawk.ctrl.slot": "Can be worn in a back accessory slot if an accessory mod is installed",
   "tooltip.skyhawk.blasters": "Lightweight rapid-fire pair, one in each hand",

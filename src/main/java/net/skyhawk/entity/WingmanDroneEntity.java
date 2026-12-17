@@ -125,7 +125,7 @@ public class WingmanDroneEntity extends Entity {
                 Vec3d fwd = Vec3d.fromPolar(0, yaw), right = Vec3d.fromPolar(0, yaw + 90);
                 want = o.getPos().add(0, o.getHeight() + 0.9 + Math.sin(age * 0.11) * 0.18, 0)
                         .add(right.multiply(0.95)).add(fwd.multiply(-0.75));
-                if (o.isFallFlying() || o.getVelocity().lengthSquared() > 0.6) want = want.add(o.getVelocity().multiply(3));
+                if (net.skyhawk.logic.SkyhawkLogic.flying(o) || o.getVelocity().lengthSquared() > 0.6) want = want.add(o.getVelocity().multiply(3));
             }
         }
         Vec3d v = getVelocity();

@@ -82,9 +82,10 @@ public final class BlasterLogic {
             if (t instanceof LivingEntity le && Lightning.canPush(le, p)) {
                 Vec3d v = le.getVelocity();
                 le.timeUntilRegen = 0;
-                le.damage(p.getDamageSources().playerAttack(p), SkyhawkConfig.SHOT_DAMAGE);
-                // 넉백 대신 아주 약한 밀림만
-                le.setVelocity(v.add(dir.multiply(0.035)));
+                boolean head = stop.y > le.getEyeY() - 0.28;
+                le.damage(p.getDamageSources().playerAttack(p), SkyhawkConfig.SHOT_DAMAGE * (head ? SkyhawkConfig.HEADSHOT : 1f));
+                // 넉백 대신 맞을 때마다 살짝 밀림 (연사로 밀려나며 빗나가지 않을 정도)
+                le.setVelocity(v.add(dir.multiply(0.06)).add(0, 0.01, 0));
                 le.velocityModified = true;
             } else if (!(t instanceof LivingEntity)) {
                 t.damage(p.getDamageSources().playerAttack(p), SkyhawkConfig.SHOT_DAMAGE);
