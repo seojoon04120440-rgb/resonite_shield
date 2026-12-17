@@ -31,7 +31,7 @@ public class WingFeature extends FeatureRenderer<AbstractClientPlayerEntity, Pla
         getContextModel().body.rotate(m);
         m.scale(1 / 16f, 1 / 16f, 1 / 16f);
         GeoRender.draw(m, vcp, light, OverlayTexture.DEFAULT_UV, WingCache.pack(lod));
-        if (pose.open >= 0.02) GeoRender.draw(m, vcp, light, OverlayTexture.DEFAULT_UV, WingCache.wings(p.getId(), pose, lod));
+        WingCache.draw(m, vcp, light, p, td, lod);
         if (pose.thrust >= 0.02) GeoRender.draw(m, vcp, light, s -> WingGeo.flames(s, pose));
         m.pop();
     }

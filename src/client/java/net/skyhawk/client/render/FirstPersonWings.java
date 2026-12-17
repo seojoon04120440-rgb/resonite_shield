@@ -38,7 +38,7 @@ public final class FirstPersonWings {
         m.translate(0, 7, -3);
         int light = WorldRenderer.getLightmapCoordinates(c.world, p.getBlockPos().up());
         VertexConsumerProvider.Immediate imm = c.getBufferBuilders().getEntityVertexConsumers();
-        GeoRender.draw(m, imm, light, WingCache.wings(p.getId(), q, false));
+        WingCache.draw(m, imm, light, p, td, false);
         m.pop();
         imm.draw();
     }

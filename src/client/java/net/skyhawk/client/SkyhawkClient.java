@@ -54,6 +54,7 @@ public class SkyhawkClient implements ClientModInitializer {
         });
         WorldRenderEvents.AFTER_ENTITIES.register(net.skyhawk.client.render.FirstPersonWings::render);
         WorldRenderEvents.AFTER_TRANSLUCENT.register(SkyhawkFx::render);
+        WorldRenderEvents.END.register(SkyhawkDiag::frame);
         HudRenderCallback.EVENT.register(BlasterHud::render);
         SkyhawkAnimations.init();
         AccessoryRenderCompat.disableDefaultRender(SkyhawkItems.SKYHAWK_WINGS, net.kraken.registry.KrakenItems.KRAKEN_RIG,

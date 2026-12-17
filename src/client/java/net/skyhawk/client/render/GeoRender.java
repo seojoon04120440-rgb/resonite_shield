@@ -104,6 +104,40 @@ public final class GeoRender {
         }
     }
 
+    /**
+     * 두 자세(틱 시작·끝)로 구운 도형 사이를 꼭짓점마다 보간해서 그린다 — 도형 계산은 틱당 한 번, 움직임은 프레임마다 부드럽게.
+     * 꼭짓점 수가 다르면(펼침 시작 등) b 만 그린다.
+     */
+    public static void drawLerp(MatrixStack m, VertexConsumerProvider vcp, int light, int overlay, Baked a, Baked b, float t) {
+        if (a == b || a.ns != b.ns || a.ng != b.ng || a.na != b.na) {
+            draw(m, vcp, light, overlay, b);
+            return;
+        }
+        Matrix4f pos = m.peek().getPositionMatrix();
+        Matrix3f nrm = m.peek().getNormalMatrix();
+        if (b.ns > 0) emitLerp(vcp.getBuffer(RenderLayer.getEntityCutoutNoCull(TEX)), pos, nrm, a.solid, b.solid, b.ns, t, light, overlay);
+        if (b.ng > 0) emitLerp(vcp.getBuffer(RenderLayer.getEyes(TEX)), pos, nrm, a.glow, b.glow, b.ng, t, 0xF000F0, overlay);
+        if (b.na > 0) {
+            VertexConsumer vc = vcp.getBuffer(ModRenderLayers.ENERGY_RIBBON);
+            float[] x = a.add, y = b.add;
+            for (int k = 0; k < b.na; k += AV) {
+                int col = Float.floatToRawIntBits(y[k + 3]);
+                vc.vertex(pos, x[k] + (y[k] - x[k]) * t, x[k + 1] + (y[k + 1] - x[k + 1]) * t, x[k + 2] + (y[k + 2] - x[k + 2]) * t)
+                        .color(((col >> 16) & 255) / 255f, ((col >> 8) & 255) / 255f, (col & 255) / 255f, ((col >>> 24) & 255) / 255f).next();
+            }
+        }
+    }
+
+    private static void emitLerp(VertexConsumer vc, Matrix4f pos, Matrix3f nrm, float[] a, float[] b, int n, float t, int light, int overlay) {
+        for (int k = 0; k < n; k += SV) {
+            int col = Float.floatToRawIntBits(b[k + 8]);
+            vc.vertex(pos, a[k] + (b[k] - a[k]) * t, a[k + 1] + (b[k + 1] - a[k + 1]) * t, a[k + 2] + (b[k + 2] - a[k + 2]) * t)
+                    .color((col >> 16) & 255, (col >> 8) & 255, col & 255, (col >>> 24) & 255)
+                    .texture(b[k + 3], b[k + 4]).overlay(overlay).light(light)
+                    .normal(nrm, a[k + 5] + (b[k + 5] - a[k + 5]) * t, a[k + 6] + (b[k + 6] - a[k + 6]) * t, a[k + 7] + (b[k + 7] - a[k + 7]) * t).next();
+        }
+    }
+
     private static void emit(VertexConsumer vc, Matrix4f pos, Matrix3f nrm, float[] a, int n, int light, int overlay) {
         for (int k = 0; k < n; k += SV) {
             int col = Float.floatToRawIntBits(a[k + 8]);

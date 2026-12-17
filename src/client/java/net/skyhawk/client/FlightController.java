@@ -161,11 +161,19 @@ public final class FlightController {
             send(SkyhawkNet.OP_HOP);
             CameraShake.add(0.07f);
         }
+        Input in = p.input;
         if (p.isOnGround()) {
+            // 날개를 편 채 땅에 가만히 있으면 남은 속도가 조금도 미끄러지지 않게 (앞으로 슬금슬금 움직이던 것)
+            boolean idle = Math.abs(in.movementForward) < 1.0E-3 && Math.abs(in.movementSideways) < 1.0E-3 && !in.jumping;
+            if (idle) {
+                Vec3d v0 = p.getVelocity();
+                if (v0.horizontalLengthSquared() < 0.08 * 0.08) p.setVelocity(0, v0.y, 0);
+            }
+            SkyhawkDiag.idleGround(p, idle);
             settle();
             return false;
         }
-        Input in = p.input;
+        SkyhawkDiag.idleGround(p, false);
         double fwd = in.movementForward, side = in.movementSideways;
         boolean jump = in.jumping, sneak = in.sneaking;
         boolean sprint = mc.options.sprintKey.isPressed();
